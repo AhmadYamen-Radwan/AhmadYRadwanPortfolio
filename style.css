@@ -478,10 +478,12 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: auto;
+  margin-top: auto;      /* pushes to bottom of the flex column */
+  align-self: flex-start; /* keeps it on the left */
+  width: 100%;
 }
 .web-project-links .web-project-link {
-  margin-top: 0;
+  margin-top: 0;          /* override the old margin-top: auto */
 }
 .web-project-link {
   display: inline-flex; align-items: center; gap: 6px;
