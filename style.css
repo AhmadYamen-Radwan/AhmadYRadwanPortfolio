@@ -474,7 +474,7 @@ h1 {
   background: rgba(192, 132, 252, .06); font-family: monospace;
 }
 .web-project-link {
-  display: flex; flex-direction: row; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 6px;
   margin-top: auto; color: var(--accent);
   font-weight: 650; text-decoration: none; font-size: .85rem;
 }
