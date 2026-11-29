@@ -457,9 +457,13 @@ h1 {
   color: var(--accent); font-size: 0.7rem; backdrop-filter: blur(6px); font-family: monospace;
 }
 .web-project-content {
-  display: flex; flex: 1; flex-direction: column;
-  align-items: flex-start; padding: 16px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
 }
+
 .web-project-category {
   margin-bottom: 6px; color: var(--accent);
   font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; font-family: monospace;
@@ -474,17 +478,29 @@ h1 {
   background: rgba(192, 132, 252, .06); font-family: monospace;
 }
 
+/* Remove margin-top: auto from the link itself */
+.web-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+  font-size: .85rem;
+  margin-top: 0;
+}
+.web-project-link:hover { text-decoration: underline; }
+
+/* Wrapper pins to bottom-left */
 .web-project-links {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: auto;      /* pushes to bottom of the flex column */
-  align-self: flex-start; /* keeps it on the left */
   width: 100%;
+  margin-top: auto;
+  justify-content: flex-start;
 }
-.web-project-links .web-project-link {
-  margin-top: 0;          /* override the old margin-top: auto */
-}
+
 .web-project-link {
   display: inline-flex; align-items: center; gap: 6px;
   margin-top: auto; color: var(--accent);
