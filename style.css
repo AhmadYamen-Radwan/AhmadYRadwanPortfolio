@@ -491,6 +491,17 @@ h1 {
 }
 .web-project-link:hover { text-decoration: underline; }
 
+/* Engineering project GitHub link */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+}
+.project-links .web-project-link {
+  margin-top: 0;
+}
+
 /* Wrapper pins to bottom-left */
 .web-project-links {
   display: flex;
