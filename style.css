@@ -473,6 +473,16 @@ h1 {
   border-radius: 6px; font-size: 0.72rem;
   background: rgba(192, 132, 252, .06); font-family: monospace;
 }
+
+.web-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+}
+.web-project-links .web-project-link {
+  margin-top: 0;
+}
 .web-project-link {
   display: inline-flex; align-items: center; gap: 6px;
   margin-top: auto; color: var(--accent);
