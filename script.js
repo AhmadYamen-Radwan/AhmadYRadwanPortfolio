@@ -396,9 +396,35 @@ function buildHeadingHtml(field, language) {
   return `${mainHtml} <span class="gradient-text">${accentHtml}</span>`;
 }
 
+function applyBranding(content) {
+  const branding = content && content.branding;
+  if (!branding || typeof branding !== 'object') return;
+  const clean = (value) => (typeof value === 'string' && value.trim() ? value.trim() : '');
+  const logoPath = clean(branding.logo) || 'assets/images/ay-logo.svg';
+  const faviconPath = clean(branding.favicon) || logoPath;
+  document.querySelectorAll('img.brand-logo').forEach((image) => {
+    if (image.getAttribute('src') !== logoPath) image.src = logoPath;
+  });
+  const faviconType = (path) => {
+    if (/\.svg(\?.*)?$/i.test(path)) return 'image/svg+xml';
+    if (/\.png(\?.*)?$/i.test(path)) return 'image/png';
+    if (/\.ico(\?.*)?$/i.test(path)) return 'image/x-icon';
+    if (/\.webp(\?.*)?$/i.test(path)) return 'image/webp';
+    if (/\.gif(\?.*)?$/i.test(path)) return 'image/gif';
+    return '';
+  };
+  const type = faviconType(faviconPath);
+  document.querySelectorAll('link[rel~="icon"]').forEach((link) => {
+    link.setAttribute('href', faviconPath);
+    if (type) link.setAttribute('type', type);
+    else link.removeAttribute('type');
+  });
+}
+
 function applySiteContent(language) {
   const content = portfolioData && portfolioData.content;
   if (!content) return;
+  applyBranding(content);
   const setHtml = (selector, value) => {
     const node = document.querySelector(selector);
     const text = pickField(value, language);

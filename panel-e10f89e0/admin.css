@@ -134,6 +134,14 @@ input[type="checkbox"] { width: auto; accent-color: var(--accent); }
 .token-fallback .field { margin-top: 10px; }
 .status { margin-top: 12px; font-size: .82rem; min-height: 1.4em; color: var(--muted); }
 .status.is-error { color: #fecaca; }
+
+.content-image-row { display: flex; gap: 14px; align-items: flex-start; }
+.content-image-preview { width: 72px; height: 72px; flex: none; object-fit: contain; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-strong); display: grid; place-items: center; color: var(--muted); font-size: .7rem; text-align: center; }
+.content-image-controls { flex: 1; min-width: 0; }
+.content-image-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.upload-label { cursor: pointer; }
+.content-image-status { font-size: .78rem; }
+
 .status.is-success { color: #a7f3d0; }
 
 .editor-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 20px; }

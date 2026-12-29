@@ -91,6 +91,13 @@ const DEFAULT_TYPES = [
 
 const CONTENT_SCHEMA = [
   {
+    title: 'Branding images',
+    fields: [
+      { path: 'branding.logo', label: 'Website logo (header and footer)', type: 'image', uploadKind: 'logo' },
+      { path: 'branding.favicon', label: 'Website icon (browser tab, PNG/ICO/SVG)', type: 'image', uploadKind: 'favicon' }
+    ]
+  },
+  {
     title: 'Page metadata',
     fields: [
       { path: 'meta.title', label: 'Page title (browser tab and social shares)', type: 'bi' },
@@ -106,7 +113,7 @@ const CONTENT_SCHEMA = [
       { path: 'profile.status', label: 'Status line on the photo', type: 'bi' },
       { path: 'profile.hello', label: 'Greeting line', type: 'bi' },
       { path: 'profile.availability', label: 'Availability badge', type: 'bi' },
-      { path: 'profile.image', label: 'Profile image path', type: 'text' },
+      { path: 'profile.image', label: 'Profile image', type: 'image', uploadKind: 'profile' },
       { path: 'profile.imageAlt', label: 'Profile image alt text', type: 'bi' },
       { path: 'profile.location', label: 'Location', type: 'bi' },
       { path: 'profile.disciplines', label: 'Disciplines', type: 'bi' },
@@ -748,6 +755,10 @@ function setByPath(root, path, value) {
 function ensureContent() {
   if (!data) return;
   if (!data.content || typeof data.content !== 'object' || Array.isArray(data.content)) data.content = {};
+  const branding = data.content.branding;
+  if (!branding || typeof branding !== 'object' || Array.isArray(branding)) data.content.branding = {};
+  if (data.content.branding.logo === undefined || data.content.branding.logo === null) data.content.branding.logo = 'assets/images/ay-logo.svg';
+  if (data.content.branding.favicon === undefined || data.content.branding.favicon === null) data.content.branding.favicon = 'assets/images/ay-logo.svg';
 }
 
 function findContentList(path) {
@@ -783,6 +794,24 @@ function renderContentField(field, value, path) {
     return `<div class="field full content-bi"><span class="content-label">${escapeHtml(field.label)}</span><div class="content-bi-grid">${inputs}</div></div>`;
   }
   const text = value === undefined || value === null ? '' : String(value);
+  if (field.type === 'image') {
+    const preview = text
+      ? `<img alt="" class="content-image-preview" src="${escapeHtml(assetUrl(text))}"/>`
+      : '<span class="content-image-preview is-empty">No image</span>';
+    return `<div class="field full content-image" data-content-image-field="" data-upload-kind="${escapeHtml(field.uploadKind || 'image')}">
+      <span class="content-label">${escapeHtml(field.label)}</span>
+      <div class="content-image-row">
+        ${preview}
+        <div class="content-image-controls">
+          <input aria-label="${escapeHtml(field.label)} path" data-content-path="${attribute}" data-content-type="text" type="text" value="${escapeHtml(text)}"/>
+          <div class="content-image-actions">
+            <label class="btn btn-ghost btn-small upload-label">Upload image<input accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/svg+xml,image/x-icon" data-content-image-file="" type="file" hidden=""/></label>
+            <span class="content-image-status status" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
   return `<label class="field full">${escapeHtml(field.label)}<input data-content-path="${attribute}" data-content-type="text" type="text" value="${escapeHtml(text)}"/></label>`;
 }
 
@@ -1300,6 +1329,85 @@ async function uploadProjectImage(file) {
   }
 }
 
+const CONTENT_IMAGE_TYPES = {
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+  'image/avif': 'avif',
+  'image/svg+xml': 'svg',
+  'image/x-icon': 'ico',
+  'image/vnd.microsoft.icon': 'ico'
+};
+
+async function uploadContentImage(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  const wrapper = input.closest('[data-content-image-field]');
+  const status = wrapper && wrapper.querySelector('.content-image-status');
+  const pathInput = wrapper && wrapper.querySelector('[data-content-path]');
+  const setStatus = (message, isError) => {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.toggle('is-error', Boolean(isError));
+  };
+  if (!token || !data || !wrapper || !pathInput) {
+    showToast('Connect to GitHub before uploading an image.', true);
+    input.value = '';
+    return;
+  }
+  const ext = CONTENT_IMAGE_TYPES[file.type];
+  if (!ext) {
+    setStatus('Use a PNG, JPEG, WebP, GIF, AVIF, SVG, or ICO image.', true);
+    input.value = '';
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    setStatus('Image is too large. Keep uploads under 5 MB.', true);
+    input.value = '';
+    return;
+  }
+  const kind = wrapper.dataset.uploadKind || 'image';
+  setStatus(`Uploading ${file.name} to GitHub...`);
+  input.disabled = true;
+  try {
+    const filename = `${kind}-${Date.now()}.${ext}`;
+    const path = `assets/images/uploads/${filename}`;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+    const response = await apiFetch(`/repos/${OWNER}/${REPO}/contents/${encodedPath}`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        message: `Upload ${kind} image ${filename}`,
+        content: bytesToBase64Chunked(bytes),
+        branch: BRANCH
+      })
+    });
+    const savedPath = response && response.content && response.content.path ? response.content.path : path;
+    setByPath(data.content, pathInput.dataset.contentPath, savedPath);
+    pathInput.value = savedPath;
+    const preview = wrapper.querySelector('.content-image-preview');
+    if (preview && preview.tagName === 'IMG') {
+      preview.src = assetUrl(savedPath);
+    } else if (preview) {
+      const image = document.createElement('img');
+      image.alt = '';
+      image.className = 'content-image-preview';
+      image.src = assetUrl(savedPath);
+      preview.replaceWith(image);
+    }
+    markDirty();
+    setStatus(`Uploaded ${savedPath}. Click Save changes to publish.`);
+    showToast('Image uploaded to GitHub. Click Save changes to publish it.');
+  } catch (error) {
+    setStatus(friendlyError(error, 'uploading the image'), true);
+    showToast(friendlyError(error, 'uploading the image'), true);
+  } finally {
+    input.disabled = false;
+    input.value = '';
+  }
+}
+
 function openTypeModal(index) {
   editingTypeIndex = typeof index === 'number' ? index : null;
   typeForm.reset();
@@ -1555,6 +1663,11 @@ tabButtons.forEach((button) => {
 if (contentForm) {
   contentForm.addEventListener('input', handleContentInput);
   contentForm.addEventListener('click', handleContentClick);
+  contentForm.addEventListener('change', (event) => {
+    const target = event.target;
+    const fileInput = target && target.closest ? target.closest('[data-content-image-file]') : null;
+    if (fileInput) uploadContentImage(fileInput);
+  });
 }
 
 addProjectBtn.addEventListener('click', () => openProjectModal(null));

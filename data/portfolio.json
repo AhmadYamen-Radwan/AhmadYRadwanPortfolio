@@ -31,6 +31,10 @@
         "ar": "أحمد يامن رضوان — مهندس ميكاترونيك مهتم بالروبوتات والأتمتة والأنظمة المضمنة وتطوير مواقع ووردبريس."
       }
     },
+    "branding": {
+      "logo": "assets/images/ay-logo.svg",
+      "favicon": "assets/images/ay-logo.svg"
+    },
     "profile": {
       "firstName": {
         "en": "Ahmad Yamen",
