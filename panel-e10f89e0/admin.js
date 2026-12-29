@@ -9,6 +9,13 @@ const BRANCH = 'main';
 const DATA_PATH = 'data/portfolio.json';
 const TOKEN_KEY = 'portfolio-admin-token';
 
+/* GitHub OAuth (popup) sign-in. The client ID is public; the client secret lives only in the worker. */
+const OAUTH_CLIENT_ID = '';
+const OAUTH_PROXY_URL = '';
+const OAUTH_CALLBACK_PAGE = 'oauth-callback.html';
+const OAUTH_STATE_KEY = 'portfolio-admin-oauth-state';
+const OAUTH_SCOPE = 'public_repo';
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -19,6 +26,9 @@ const connectStatus = $('#connect-status');
 const tokenInput = $('#token-input');
 const rememberToken = $('#remember-token');
 const connectBtn = $('#connect-btn');
+const githubSigninBtn = $('#github-signin-btn');
+const githubSigninHint = $('#github-signin-hint');
+const githubSigninUnconfigured = $('#github-signin-unconfigured');
 const disconnectBtn = $('#disconnect-btn');
 const connectedAs = $('#connected-as');
 const saveBtn = $('#save-btn');
@@ -460,6 +470,120 @@ async function showAdminShell() {
   adminShell.hidden = false;
   lockNowBtn.hidden = false;
   await startAdmin();
+}
+
+/* ---------- GitHub OAuth popup sign-in ---------- */
+function oauthConfigured() {
+  return Boolean(OAUTH_CLIENT_ID && OAUTH_PROXY_URL);
+}
+
+function oauthRedirectUri() {
+  return new URL(OAUTH_CALLBACK_PAGE, window.location.href).href;
+}
+
+function base64UrlFromBytes(bytes) {
+  let binary = '';
+  for (let index = 0; index < bytes.length; index += 1) binary += String.fromCharCode(bytes[index]);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function randomUrlSafeString(byteLength) {
+  const bytes = new Uint8Array(byteLength);
+  crypto.getRandomValues(bytes);
+  return base64UrlFromBytes(bytes);
+}
+
+async function pkceChallenge(verifier) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+  return base64UrlFromBytes(new Uint8Array(digest));
+}
+
+function setupOAuthUi() {
+  if (!githubSigninBtn) return;
+  if (oauthConfigured()) return;
+  githubSigninBtn.disabled = true;
+  if (githubSigninHint) githubSigninHint.hidden = true;
+  if (githubSigninUnconfigured) githubSigninUnconfigured.hidden = false;
+}
+
+async function startGithubSignIn() {
+  if (!oauthConfigured()) {
+    setConnectStatus('GitHub sign-in is not configured on this deployment yet. Use a personal access token below.', 'error');
+    return;
+  }
+  githubSigninBtn.disabled = true;
+  try {
+    const verifier = randomUrlSafeString(48);
+    const state = randomUrlSafeString(24);
+    const challenge = await pkceChallenge(verifier);
+    try {
+      sessionStorage.setItem(OAUTH_STATE_KEY, JSON.stringify({ state, verifier }));
+    } catch (error) { /* storage unavailable */ }
+    const url = new URL('https://github.com/login/oauth/authorize');
+    url.search = new URLSearchParams({
+      client_id: OAUTH_CLIENT_ID,
+      redirect_uri: oauthRedirectUri(),
+      scope: OAUTH_SCOPE,
+      state,
+      code_challenge: challenge,
+      code_challenge_method: 'S256'
+    }).toString();
+    const width = 720;
+    const height = 820;
+    const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
+    const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
+    const popup = window.open(url.toString(), 'portfolio-github-signin', `popup=yes,width=${width},height=${height},left=${left},top=${top}`);
+    if (!popup) {
+      setConnectStatus('The sign-in popup was blocked. Allow popups for this page and try again.', 'error');
+      return;
+    }
+    popup.focus();
+    setConnectStatus('Waiting for you to approve access on GitHub...');
+  } catch (error) {
+    setConnectStatus('Could not start GitHub sign-in.', 'error');
+  } finally {
+    githubSigninBtn.disabled = false;
+  }
+}
+
+async function handleOAuthMessage(event) {
+  if (event.origin !== window.location.origin) return;
+  const payload = event.data;
+  if (!payload || payload.type !== 'portfolio-oauth') return;
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(OAUTH_STATE_KEY) || 'null'); } catch (error) { saved = null; }
+  try { sessionStorage.removeItem(OAUTH_STATE_KEY); } catch (error) { /* storage unavailable */ }
+  if (!saved || !payload.state || payload.state !== saved.state) {
+    setConnectStatus('Sign-in could not be verified. Please try again.', 'error');
+    return;
+  }
+  if (payload.error) {
+    setConnectStatus(payload.error === 'access_denied' ? 'GitHub sign-in was cancelled.' : `GitHub sign-in failed: ${payload.error}`, 'error');
+    return;
+  }
+  if (!payload.code) {
+    setConnectStatus('GitHub did not send an authorization code.', 'error');
+    return;
+  }
+  setConnectStatus('Finishing sign-in...');
+  try {
+    const endpoint = `${String(OAUTH_PROXY_URL).replace(/\/+$/, '')}/exchange`;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: payload.code, code_verifier: saved.verifier, redirect_uri: oauthRedirectUri() })
+    });
+    let result = null;
+    try { result = await response.json(); } catch (error) { result = null; }
+    if (!response.ok || !result || !result.access_token) {
+      const detail = result && (result.error_description || result.error) ? ` (${result.error_description || result.error})` : '';
+      throw new Error(`Sign-in exchange failed${detail}`);
+    }
+    tokenInput.value = '';
+    await connectWithToken(result.access_token, rememberToken.checked);
+  } catch (error) {
+    setConnectStatus(error && error.message ? error.message : 'GitHub sign-in failed.', 'error');
+  }
 }
 
 /* ---------- token storage + API ---------- */
@@ -1385,6 +1509,14 @@ connectForm.addEventListener('submit', (event) => {
   connectWithToken(tokenInput.value.trim(), rememberToken.checked);
 });
 
+githubSigninBtn.addEventListener('click', () => {
+  startGithubSignIn();
+});
+
+window.addEventListener('message', (event) => {
+  handleOAuthMessage(event);
+});
+
 disconnectBtn.addEventListener('click', () => {
   if (dirty && !window.confirm('Discard unsaved changes and disconnect?')) return;
   token = '';
@@ -1586,6 +1718,7 @@ window.addEventListener('beforeunload', (event) => {
 });
 
 /* ---------- boot ---------- */
+setupOAuthUi();
 updateSaveUi();
 if (isSessionUnlocked()) {
   showAdminShell();

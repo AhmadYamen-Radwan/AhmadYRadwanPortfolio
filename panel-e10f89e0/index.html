@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0e0517"/>
 <title>Portfolio Manager | Ahmad Yamen Radwan</title>
 <link rel="icon" type="image/svg+xml" href="../assets/images/ay-logo.svg"/>
-<link rel="stylesheet" href="admin.css?v=20261229-1"/>
-<script defer src="admin.js?v=20261229-1"></script>
+<link rel="stylesheet" href="admin.css?v=20261229-2"/>
+<script defer src="admin.js?v=20261229-2"></script>
 </head>
 <body>
 <header class="admin-header">
@@ -57,17 +57,25 @@
     <p class="eyebrow">ADMIN ONLY</p>
     <h1>Manage <span class="gradient-text">projects &amp; skills.</span></h1>
     <p class="lede">This page edits the public portfolio content. Changes are committed to the GitHub repository and go live after Pages rebuilds, usually under a minute.</p>
-    <form id="connect-form" autocomplete="off">
-      <label class="field">GitHub fine-grained personal access token
-        <input id="token-input" type="password" required placeholder="github_pat_..." autocomplete="off" spellcheck="false"/>
-      </label>
-      <p class="hint">Create a fine-grained token scoped to <code>AhmadYamen-Radwan/AhmadYRadwanPortfolio</code> with <strong>Contents: Read and write</strong>. The token stays in this browser only and is never committed or shown on the public site.</p>
-      <label class="check"><input id="remember-token" type="checkbox" checked/> Remember this token on this browser (recommended)</label>
-      <div class="connect-actions">
-        <button class="btn btn-primary" id="connect-btn" type="submit">Connect to GitHub</button>
-      </div>
-      <p class="status" id="connect-status" role="status"></p>
-    </form>
+    <div class="connect-actions">
+      <button class="btn btn-primary" id="github-signin-btn" type="button">Sign in with GitHub</button>
+    </div>
+    <p class="hint" id="github-signin-hint">Approve access in the GitHub popup that opens. Nothing to paste; the sign-in stays in this browser only.</p>
+    <p class="hint" id="github-signin-unconfigured" hidden>GitHub sign-in is not configured for this deployment yet. Use a personal access token below.</p>
+    <label class="check"><input id="remember-token" type="checkbox" checked/> Remember this sign-in on this browser (recommended)</label>
+    <details class="token-fallback" id="token-fallback">
+      <summary>Use a personal access token instead</summary>
+      <form id="connect-form" autocomplete="off">
+        <label class="field">GitHub fine-grained personal access token
+          <input id="token-input" type="password" required placeholder="github_pat_..." autocomplete="off" spellcheck="false"/>
+        </label>
+        <p class="hint">Create a fine-grained token scoped to <code>AhmadYamen-Radwan/AhmadYRadwanPortfolio</code> with <strong>Contents: Read and write</strong>. The token stays in this browser only and is never committed or shown on the public site.</p>
+        <div class="connect-actions">
+          <button class="btn" id="connect-btn" type="submit">Connect with token</button>
+        </div>
+      </form>
+    </details>
+    <p class="status" id="connect-status" role="status"></p>
   </section>
 
   <section id="editor" hidden>
