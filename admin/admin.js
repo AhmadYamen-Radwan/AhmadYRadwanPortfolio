@@ -1,0 +1,744 @@
+/* ========================================
+   PORTFOLIO ADMIN — GitHub-backed content editor
+   Writes data/portfolio.json through the GitHub Contents API.
+   The token only ever lives in this browser.
+   ======================================== */
+const OWNER = 'AhmadYamen-Radwan';
+const REPO = 'AhmadYRadwanPortfolio';
+const BRANCH = 'main';
+const DATA_PATH = 'data/portfolio.json';
+const TOKEN_KEY = 'portfolio-admin-token';
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+const connectPanel = $('#connect-panel');
+const editor = $('#editor');
+const connectForm = $('#connect-form');
+const connectStatus = $('#connect-status');
+const tokenInput = $('#token-input');
+const rememberToken = $('#remember-token');
+const connectBtn = $('#connect-btn');
+const disconnectBtn = $('#disconnect-btn');
+const connectedAs = $('#connected-as');
+const saveBtn = $('#save-btn');
+const reloadBtn = $('#reload-btn');
+const saveStatus = $('#save-status');
+const tabButtons = $$('.tab');
+const tabPanels = { projects: $('#tab-projects'), skills: $('#tab-skills') };
+const projectList = $('#project-list');
+const projectEmpty = $('#project-empty');
+const projectCount = $('#project-count');
+const skillList = $('#skill-list');
+const skillEmpty = $('#skill-empty');
+const skillCount = $('#skill-count');
+const addProjectBtn = $('#add-project-btn');
+const addSkillBtn = $('#add-skill-btn');
+const projectModal = $('#project-modal');
+const skillModal = $('#skill-modal');
+const projectForm = $('#project-form');
+const skillForm = $('#skill-form');
+const projectModalTitle = $('#project-modal-title');
+const skillModalTitle = $('#skill-modal-title');
+const pKind = $('#p-kind');
+const engineeringFields = $('#engineering-fields');
+const webFields = $('#web-fields');
+const toast = $('#toast');
+
+let token = '';
+let fileSha = '';
+let data = null;
+let dirty = false;
+let activeTab = 'projects';
+let editingProjectId = null;
+let editingSkillIndex = null;
+let toastTimer = null;
+
+/* ---------- small helpers ---------- */
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[character]));
+}
+
+function fieldText(field, language) {
+  if (field === undefined || field === null) return '';
+  if (typeof field === 'string') return field;
+  return field[language] || field.en || field.ar || '';
+}
+
+function slugify(text) {
+  return String(text || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'item';
+}
+
+function uniqueId(base, existingIds) {
+  let id = base;
+  let suffix = 2;
+  while (existingIds.includes(id)) {
+    id = `${base}-${suffix}`;
+    suffix += 1;
+  }
+  return id;
+}
+
+function bi(en, ar) {
+  return { en: en || ar || '', ar: ar || en || '' };
+}
+
+function parseList(text) {
+  return String(text || '').split(',').map((part) => part.trim()).filter(Boolean);
+}
+
+function parseLines(text) {
+  return String(text || '').split('\n').map((part) => part.trim()).filter(Boolean);
+}
+
+function assetUrl(path) {
+  const value = String(path || '');
+  if (!value) return '';
+  if (/^https?:\/\//i.test(value)) return value;
+  return `../${value.replace(/^\.?\//, '')}`;
+}
+
+function isHttpUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch (error) {
+    return false;
+  }
+}
+
+function setConnectStatus(message, type) {
+  if (!connectStatus) return;
+  connectStatus.textContent = message || '';
+  connectStatus.classList.toggle('is-error', type === 'error');
+  connectStatus.classList.toggle('is-success', type === 'success');
+}
+
+function showToast(message, isError) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.toggle('is-error', Boolean(isError));
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 3800);
+}
+
+function friendlyError(error, action) {
+  const status = error && error.status;
+  if (status === 401) return 'GitHub rejected the token (401). Check that it is correct and not expired.';
+  if (status === 403) return `GitHub denied ${action || 'this action'} (403). The token needs Contents: Read and write on ${OWNER}/${REPO}.`;
+  if (status === 404) return `GitHub could not find ${REPO} or ${DATA_PATH} (404). Check that the token has access to this repository.`;
+  if (status === 409) return 'The file changed on GitHub since you loaded it (409). Reload from GitHub before saving again.';
+  if (status === 422) return 'GitHub rejected the update (422). Check the repository branch and try again.';
+  return (error && error.message) || 'Something went wrong while talking to GitHub.';
+}
+
+/* ---------- token storage + API ---------- */
+function readStoredToken() {
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '';
+  } catch (error) { return ''; }
+}
+
+function storeToken(value, remember) {
+  try {
+    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    if (!value) return;
+    (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, value);
+  } catch (error) { /* storage unavailable */ }
+}
+
+async function apiFetch(path, options = {}) {
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (options.body) headers['Content-Type'] = 'application/json';
+  const response = await fetch(`https://api.github.com${path}`, { ...options, headers });
+  let payload = null;
+  try { payload = await response.json(); } catch (error) { payload = null; }
+  if (!response.ok) {
+    const message = payload && payload.message ? payload.message : `GitHub request failed (${response.status})`;
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
+  }
+  return payload;
+}
+
+function decodeBase64(content) {
+  const binary = atob(String(content || '').replace(/\s/g, ''));
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeBase64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let index = 0; index < bytes.length; index += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + chunkSize));
+  }
+  return btoa(binary);
+}
+
+/* ---------- connect / load / save ---------- */
+async function connectWithToken(candidate, remember) {
+  if (!candidate) {
+    setConnectStatus('Paste a GitHub fine-grained token first.', 'error');
+    return false;
+  }
+  connectBtn.disabled = true;
+  setConnectStatus('Checking token with GitHub...');
+  token = candidate;
+  try {
+    const user = await apiFetch('/user');
+    await apiFetch(`/repos/${OWNER}/${REPO}`);
+    await loadDataFromGithub();
+    storeToken(token, remember);
+    setConnectStatus(`Connected as ${user.login}.`, 'success');
+    connectedAs.textContent = `CONNECTED AS ${String(user.login || '').toUpperCase()} · ${OWNER}/${REPO}`;
+    connectPanel.hidden = true;
+    editor.hidden = false;
+    disconnectBtn.hidden = false;
+    dirty = false;
+    renderAll();
+    return true;
+  } catch (error) {
+    token = '';
+    storeToken('', false);
+    setConnectStatus(friendlyError(error, 'reading the repository'), 'error');
+    connectPanel.hidden = false;
+    editor.hidden = true;
+    disconnectBtn.hidden = true;
+    return false;
+  } finally {
+    connectBtn.disabled = false;
+  }
+}
+
+async function loadDataFromGithub() {
+  const file = await apiFetch(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}?ref=${encodeURIComponent(BRANCH)}`);
+  if (!file || typeof file.content !== 'string') throw new Error('The portfolio data file has no content.');
+  const parsed = JSON.parse(decodeBase64(file.content));
+  if (!parsed || !Array.isArray(parsed.projects) || !Array.isArray(parsed.skills)) {
+    throw new Error('The portfolio data file is missing projects or skills arrays.');
+  }
+  data = parsed;
+  if (!data.schema) data.schema = 1;
+  fileSha = file.sha;
+}
+
+async function saveDataToGithub() {
+  if (!data) return;
+  saveBtn.disabled = true;
+  saveStatus.textContent = 'Saving to GitHub...';
+  try {
+    const content = `${JSON.stringify(data, null, 2)}\n`;
+    const response = await apiFetch(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        message: 'Update portfolio projects and skills',
+        content: encodeBase64(content),
+        sha: fileSha,
+        branch: BRANCH
+      })
+    });
+    if (response && response.content && response.content.sha) fileSha = response.content.sha;
+    dirty = false;
+    updateSaveUi();
+    showToast('Saved to GitHub. GitHub Pages will rebuild in about a minute.');
+  } catch (error) {
+    updateSaveUi();
+    showToast(friendlyError(error, 'saving'), true);
+  }
+}
+
+function updateSaveUi() {
+  if (!saveBtn || !saveStatus) return;
+  saveBtn.disabled = !dirty || !data;
+  saveStatus.textContent = dirty ? 'Unsaved changes. Click Save to GitHub to publish.' : 'All changes saved';
+  saveStatus.classList.toggle('is-dirty', dirty);
+}
+
+function markDirty() {
+  dirty = true;
+  updateSaveUi();
+}
+
+/* ---------- rendering ---------- */
+function renderAll() {
+  renderProjectList();
+  renderSkillList();
+  updateSaveUi();
+}
+
+function renderProjectList() {
+  const projects = Array.isArray(data && data.projects) ? data.projects : [];
+  if (projectCount) projectCount.textContent = String(projects.length);
+  if (projectEmpty) projectEmpty.hidden = projects.length !== 0;
+  if (!projectList) return;
+  projectList.innerHTML = projects.map((project, index) => {
+    const titleEn = fieldText(project.title, 'en');
+    const titleAr = fieldText(project.title, 'ar');
+    const description = fieldText(project.description, 'en') || fieldText(project.description, 'ar');
+    const title = titleEn || titleAr || 'Untitled project';
+    const kind = project.kind === 'web' ? 'web' : 'engineering';
+    const subParts = [];
+    if (titleAr && titleAr !== titleEn) subParts.push(titleAr);
+    if (description) subParts.push(description);
+    return `<div class="admin-item">
+      <div class="admin-item-thumb"><img alt="" loading="lazy" src="${escapeHtml(assetUrl(project.image))}"/></div>
+      <div class="admin-item-info">
+        <div class="admin-item-title">${escapeHtml(title)} <span class="badge ${kind === 'web' ? 'badge-web' : ''}">${kind === 'web' ? 'Web' : 'Engineering'}</span></div>
+        <div class="admin-item-sub" dir="auto">${escapeHtml(subParts.join(' · '))}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn btn-ghost btn-small order-btn" type="button" data-action="up" data-id="${escapeHtml(project.id)}" ${index === 0 ? 'disabled' : ''} aria-label="Move project up">↑</button>
+        <button class="btn btn-ghost btn-small order-btn" type="button" data-action="down" data-id="${escapeHtml(project.id)}" ${index === projects.length - 1 ? 'disabled' : ''} aria-label="Move project down">↓</button>
+        <button class="btn btn-ghost btn-small" type="button" data-action="edit" data-id="${escapeHtml(project.id)}">Edit</button>
+        <button class="btn btn-danger btn-small" type="button" data-action="delete" data-id="${escapeHtml(project.id)}">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSkillList() {
+  const groups = Array.isArray(data && data.skills) ? data.skills : [];
+  if (skillCount) skillCount.textContent = String(groups.length);
+  if (skillEmpty) skillEmpty.hidden = groups.length !== 0;
+  if (!skillList) return;
+  skillList.innerHTML = groups.map((group, groupIndex) => {
+    const titleEn = fieldText(group.title, 'en');
+    const titleAr = fieldText(group.title, 'ar');
+    const items = Array.isArray(group.items) ? group.items : [];
+    const chips = items.map((item, itemIndex) => {
+      const en = fieldText(item, 'en');
+      const ar = fieldText(item, 'ar');
+      const aria = `Remove ${en || ar || 'item'} from ${titleEn || titleAr || 'this group'}`;
+      return `<span class="skill-chip">${escapeHtml(en || ar)}${ar && ar !== en ? `<span class="skill-chip-ar" dir="rtl">${escapeHtml(ar)}</span>` : ''}<button type="button" data-action="remove-item" data-group="${groupIndex}" data-item="${itemIndex}" aria-label="${escapeHtml(aria)}">×</button></span>`;
+    }).join('');
+    return `<div class="admin-item">
+      <div class="admin-item-info">
+        <div class="skill-admin-summary">
+          <div class="skill-admin-title">${escapeHtml(titleEn || titleAr || 'Untitled group')}${titleAr && titleAr !== titleEn ? `<span class="ar" dir="rtl">${escapeHtml(titleAr)}</span>` : ''} <span class="badge">${items.length} item${items.length === 1 ? '' : 's'}</span></div>
+          <div class="skill-admin-items">${chips || '<span class="hint">No skill items yet.</span>'}</div>
+        </div>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn btn-ghost btn-small order-btn" type="button" data-action="up" data-index="${groupIndex}" ${groupIndex === 0 ? 'disabled' : ''} aria-label="Move skill group up">↑</button>
+        <button class="btn btn-ghost btn-small order-btn" type="button" data-action="down" data-index="${groupIndex}" ${groupIndex === groups.length - 1 ? 'disabled' : ''} aria-label="Move skill group down">↓</button>
+        <button class="btn btn-ghost btn-small" type="button" data-action="edit" data-index="${groupIndex}">Edit</button>
+        <button class="btn btn-danger btn-small" type="button" data-action="delete" data-index="${groupIndex}">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setActiveTab(name) {
+  activeTab = name;
+  tabButtons.forEach((button) => {
+    const isActive = button.dataset.tab === name;
+    button.classList.toggle('is-active', isActive);
+    button.setAttribute('aria-selected', String(isActive));
+  });
+  Object.entries(tabPanels).forEach(([key, panel]) => {
+    if (panel) panel.hidden = key !== name;
+  });
+}
+
+/* ---------- project modal ---------- */
+function setValue(selector, value) {
+  const field = $(selector);
+  if (field) field.value = value === undefined || value === null ? '' : value;
+}
+
+function architectureToText(rows, language) {
+  return (Array.isArray(rows) ? rows : []).map((row) => (Array.isArray(row) ? row : []).map((node) => {
+    const label = typeof node === 'string' ? node : fieldText(node.label, language);
+    const tone = node && node.tone ? `${node.tone}:` : '';
+    return `${tone}${label}`;
+  }).join(' | ')).join('\n');
+}
+
+function syncKindFields() {
+  const kind = pKind.value;
+  if (engineeringFields) engineeringFields.hidden = kind !== 'engineering';
+  if (webFields) webFields.hidden = kind !== 'web';
+}
+
+function openProjectModal(project) {
+  editingProjectId = project ? project.id : null;
+  projectForm.reset();
+  pKind.value = project && project.kind === 'web' ? 'web' : 'engineering';
+  if (project) {
+    setValue('#p-image', project.image);
+    setValue('#p-alt-en', fieldText(project.imageAlt, 'en'));
+    setValue('#p-alt-ar', fieldText(project.imageAlt, 'ar'));
+    setValue('#p-title-en', fieldText(project.title, 'en'));
+    setValue('#p-title-ar', fieldText(project.title, 'ar'));
+    setValue('#p-desc-en', fieldText(project.description, 'en'));
+    setValue('#p-desc-ar', fieldText(project.description, 'ar'));
+    const tags = Array.isArray(project.tags) ? project.tags : [];
+    setValue('#p-tags-en', tags.map((tag) => fieldText(tag, 'en')).join(', '));
+    setValue('#p-tags-ar', tags.map((tag) => fieldText(tag, 'ar')).join(', '));
+    setValue('#p-label-en', fieldText(project.visualLabel, 'en'));
+    setValue('#p-label-ar', fieldText(project.visualLabel, 'ar'));
+    setValue('#p-meta-en', fieldText(project.meta, 'en'));
+    setValue('#p-meta-ar', fieldText(project.meta, 'ar'));
+    setValue('#p-pill-en', fieldText(project.pill, 'en'));
+    setValue('#p-pill-ar', fieldText(project.pill, 'ar'));
+    const rows = project.arch && Array.isArray(project.arch.rows) ? project.arch.rows : [];
+    setValue('#p-arch-en', architectureToText(rows, 'en'));
+    setValue('#p-arch-ar', architectureToText(rows, 'ar'));
+    setValue('#p-details-en', fieldText(project.details, 'en'));
+    setValue('#p-details-ar', fieldText(project.details, 'ar'));
+    setValue('#p-badge-en', fieldText(project.badge, 'en'));
+    setValue('#p-badge-ar', fieldText(project.badge, 'ar'));
+    setValue('#p-category-en', fieldText(project.category, 'en'));
+    setValue('#p-category-ar', fieldText(project.category, 'ar'));
+    const links = Array.isArray(project.links) ? project.links : [];
+    const github = links.find((link) => link.type === 'github');
+    const demo = links.find((link) => link.type === 'demo');
+    setValue('#p-github', github ? github.url : '');
+    setValue('#p-demo', demo ? demo.url : '');
+  }
+  syncKindFields();
+  projectModalTitle.textContent = project ? 'Edit project' : 'Add project';
+  projectModal.hidden = false;
+  document.body.classList.add('modal-open');
+  const titleField = $('#p-title-en');
+  if (titleField) titleField.focus();
+}
+
+function parseArchRow(line) {
+  return line.split('|').map((part) => part.trim()).filter(Boolean).map((raw) => {
+    const match = raw.match(/^(vis|hw):\s*(.+)$/i);
+    if (match) return { label: match[2].trim(), tone: match[1].toLowerCase() };
+    return { label: raw, tone: '' };
+  });
+}
+
+function parseArchitecture(enText, arText) {
+  const enRows = parseLines(enText).map(parseArchRow);
+  const arRows = parseLines(arText).map(parseArchRow);
+  const rowCount = Math.max(enRows.length, arRows.length);
+  const rows = [];
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
+    const enRow = enRows[rowIndex] || [];
+    const arRow = arRows[rowIndex] || [];
+    const nodeCount = Math.max(enRow.length, arRow.length);
+    const nodes = [];
+    for (let nodeIndex = 0; nodeIndex < nodeCount; nodeIndex += 1) {
+      const enNode = enRow[nodeIndex] || arRow[nodeIndex];
+      const arNode = arRow[nodeIndex] || enNode;
+      if (!enNode || !arNode) continue;
+      const node = { label: bi(enNode.label, arNode.label) };
+      const tone = enNode.tone || arNode.tone;
+      if (tone) node.tone = tone;
+      nodes.push(node);
+    }
+    if (nodes.length) rows.push(nodes);
+  }
+  return rows;
+}
+
+function handleProjectSubmit(event) {
+  event.preventDefault();
+  if (!data) return;
+  const value = (selector) => String(($(selector) && $(selector).value) || '').trim();
+  const kind = value('#p-kind') === 'web' ? 'web' : 'engineering';
+  const titleEn = value('#p-title-en');
+  const titleAr = value('#p-title-ar');
+  const descEn = value('#p-desc-en');
+  const descAr = value('#p-desc-ar');
+  if (!titleEn || !descEn) return;
+
+  const tagEnList = parseList(value('#p-tags-en'));
+  const tagArList = parseList(value('#p-tags-ar'));
+  const tags = tagEnList.map((en, index) => ({ en, ar: tagArList[index] || en }));
+  const links = [];
+  const githubUrl = value('#p-github');
+  const demoUrl = value('#p-demo');
+  if (githubUrl && !isHttpUrl(githubUrl)) {
+    showToast('GitHub URL must start with http:// or https://', true);
+    $('#p-github').focus();
+    return;
+  }
+  if (demoUrl && !isHttpUrl(demoUrl)) {
+    showToast('Demo URL must start with http:// or https://', true);
+    $('#p-demo').focus();
+    return;
+  }
+  if (githubUrl) links.push({ type: 'github', url: githubUrl });
+  if (demoUrl) links.push({ type: 'demo', url: demoUrl });
+
+  let id = editingProjectId;
+  if (!id) {
+    const existingIds = data.projects.map((project) => project.id);
+    id = uniqueId(slugify(titleEn), existingIds);
+  }
+
+  const project = {
+    id,
+    kind,
+    title: bi(titleEn, titleAr),
+    description: bi(descEn, descAr),
+    tags,
+    image: value('#p-image'),
+    imageAlt: bi(value('#p-alt-en'), value('#p-alt-ar')),
+    links
+  };
+
+  if (kind === 'engineering') {
+    project.visualLabel = bi(value('#p-label-en'), value('#p-label-ar'));
+    project.meta = bi(value('#p-meta-en'), value('#p-meta-ar'));
+    const pillEn = value('#p-pill-en');
+    const pillAr = value('#p-pill-ar');
+    if (pillEn || pillAr) project.pill = bi(pillEn, pillAr);
+    const rows = parseArchitecture(value('#p-arch-en'), value('#p-arch-ar'));
+    if (rows.length) {
+      project.arch = {
+        caption: {
+          en: 'System architecture',
+          ar: 'بنية النظام'
+        },
+        rows
+      };
+    }
+    const detailsEn = value('#p-details-en');
+    const detailsAr = value('#p-details-ar');
+    if (detailsEn || detailsAr) project.details = bi(detailsEn, detailsAr);
+  } else {
+    project.badge = bi(value('#p-badge-en') || 'WordPress Project', value('#p-badge-ar') || 'مشروع ووردبريس');
+    project.category = bi(value('#p-category-en') || 'WEBSITE DEVELOPMENT', value('#p-category-ar') || 'تطوير المواقع');
+  }
+
+  if (editingProjectId) {
+    const index = data.projects.findIndex((item) => item.id === editingProjectId);
+    if (index !== -1) data.projects[index] = project;
+  } else {
+    data.projects.push(project);
+  }
+  editingProjectId = null;
+  closeModal(projectModal);
+  markDirty();
+  renderAll();
+  showToast('Project saved locally. Click Save to GitHub to publish.');
+}
+
+/* ---------- skill modal ---------- */
+function openSkillModal(groupIndex) {
+  editingSkillIndex = typeof groupIndex === 'number' ? groupIndex : null;
+  skillForm.reset();
+  if (editingSkillIndex !== null) {
+    const group = data.skills[editingSkillIndex];
+    if (group) {
+      setValue('#s-title-en', fieldText(group.title, 'en'));
+      setValue('#s-title-ar', fieldText(group.title, 'ar'));
+      const items = Array.isArray(group.items) ? group.items : [];
+      setValue('#s-items-en', items.map((item) => fieldText(item, 'en')).join('\n'));
+      setValue('#s-items-ar', items.map((item) => fieldText(item, 'ar')).join('\n'));
+    }
+  }
+  skillModalTitle.textContent = editingSkillIndex !== null ? 'Edit skill group' : 'Add skill group';
+  skillModal.hidden = false;
+  document.body.classList.add('modal-open');
+  const titleField = $('#s-title-en');
+  if (titleField) titleField.focus();
+}
+
+function handleSkillSubmit(event) {
+  event.preventDefault();
+  if (!data) return;
+  const value = (selector) => String(($(selector) && $(selector).value) || '').trim();
+  const titleEn = value('#s-title-en');
+  const titleAr = value('#s-title-ar');
+  const itemsEn = parseLines(value('#s-items-en'));
+  const itemsAr = parseLines(value('#s-items-ar'));
+  if (!titleEn || !itemsEn.length) return;
+  const count = Math.max(itemsEn.length, itemsAr.length);
+  const items = [];
+  for (let index = 0; index < count; index += 1) {
+    const en = itemsEn[index] || itemsAr[index];
+    const ar = itemsAr[index] || en;
+    items.push(bi(en, ar));
+  }
+  let group;
+  if (editingSkillIndex !== null && data.skills[editingSkillIndex]) {
+    group = data.skills[editingSkillIndex];
+    group.title = bi(titleEn, titleAr);
+    group.items = items;
+    if (!group.id) group.id = uniqueId(slugify(titleEn), data.skills.map((item) => item.id).filter(Boolean));
+  } else {
+    const existingIds = data.skills.map((item) => item.id).filter(Boolean);
+    group = { id: uniqueId(slugify(titleEn), existingIds), title: bi(titleEn, titleAr), items };
+    data.skills.push(group);
+  }
+  editingSkillIndex = null;
+  closeModal(skillModal);
+  markDirty();
+  renderAll();
+  showToast('Skill group saved locally. Click Save to GitHub to publish.');
+}
+
+/* ---------- modal utilities ---------- */
+function closeModal(modal) {
+  if (!modal) return;
+  modal.hidden = true;
+  if (projectModal.hidden && skillModal.hidden) document.body.classList.remove('modal-open');
+}
+
+/* ---------- event listeners ---------- */
+connectForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  connectWithToken(tokenInput.value.trim(), rememberToken.checked);
+});
+
+disconnectBtn.addEventListener('click', () => {
+  if (dirty && !window.confirm('Discard unsaved changes and disconnect?')) return;
+  token = '';
+  storeToken('', false);
+  data = null;
+  fileSha = '';
+  dirty = false;
+  editingProjectId = null;
+  editingSkillIndex = null;
+  tokenInput.value = '';
+  setConnectStatus('Disconnected.');
+  connectPanel.hidden = false;
+  editor.hidden = true;
+  disconnectBtn.hidden = true;
+  updateSaveUi();
+});
+
+saveBtn.addEventListener('click', saveDataToGithub);
+reloadBtn.addEventListener('click', async () => {
+  if (dirty && !window.confirm('Discard unsaved changes and reload from GitHub?')) return;
+  try {
+    await loadDataFromGithub();
+    dirty = false;
+    renderAll();
+    showToast('Reloaded from GitHub.');
+  } catch (error) {
+    showToast(friendlyError(error, 'reloading'), true);
+  }
+});
+
+tabButtons.forEach((button) => {
+  button.addEventListener('click', () => setActiveTab(button.dataset.tab));
+});
+
+addProjectBtn.addEventListener('click', () => openProjectModal(null));
+addSkillBtn.addEventListener('click', () => openSkillModal(null));
+
+pKind.addEventListener('change', syncKindFields);
+
+projectForm.addEventListener('submit', handleProjectSubmit);
+skillForm.addEventListener('submit', handleSkillSubmit);
+
+$('#close-project-modal').addEventListener('click', () => closeModal(projectModal));
+$('#cancel-project-btn').addEventListener('click', () => closeModal(projectModal));
+$('#close-skill-modal').addEventListener('click', () => closeModal(skillModal));
+$('#cancel-skill-btn').addEventListener('click', () => closeModal(skillModal));
+
+[projectModal, skillModal].forEach((modal) => {
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal(modal);
+  });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if (!projectModal.hidden) closeModal(projectModal);
+  if (!skillModal.hidden) closeModal(skillModal);
+});
+
+projectList.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || !data) return;
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+  const index = data.projects.findIndex((project) => project.id === id);
+  if (index === -1) return;
+  if (action === 'edit') {
+    openProjectModal(data.projects[index]);
+  } else if (action === 'delete') {
+    const title = fieldText(data.projects[index].title, 'en') || fieldText(data.projects[index].title, 'ar') || 'this project';
+    if (!window.confirm(`Delete "${title}"? This removes it from the public portfolio after saving.`)) return;
+    data.projects.splice(index, 1);
+    markDirty();
+    renderAll();
+    showToast('Project deleted locally. Click Save to GitHub to publish.');
+  } else if (action === 'up' && index > 0) {
+    [data.projects[index - 1], data.projects[index]] = [data.projects[index], data.projects[index - 1]];
+    markDirty();
+    renderAll();
+  } else if (action === 'down' && index < data.projects.length - 1) {
+    [data.projects[index + 1], data.projects[index]] = [data.projects[index], data.projects[index + 1]];
+    markDirty();
+    renderAll();
+  }
+});
+
+skillList.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || !data) return;
+  const action = button.dataset.action;
+  if (action === 'remove-item') {
+    const groupIndex = Number(button.dataset.group);
+    const itemIndex = Number(button.dataset.item);
+    const group = data.skills[groupIndex];
+    if (!group || !Array.isArray(group.items) || !group.items[itemIndex]) return;
+    const label = fieldText(group.items[itemIndex], 'en') || fieldText(group.items[itemIndex], 'ar') || 'this item';
+    if (!window.confirm(`Remove "${label}" from this skill group?`)) return;
+    group.items.splice(itemIndex, 1);
+    markDirty();
+    renderAll();
+    showToast('Skill removed locally. Click Save to GitHub to publish.');
+    return;
+  }
+  const index = Number(button.dataset.index);
+  if (!Number.isInteger(index) || !data.skills[index]) return;
+  if (action === 'edit') {
+    openSkillModal(index);
+  } else if (action === 'delete') {
+    const title = fieldText(data.skills[index].title, 'en') || fieldText(data.skills[index].title, 'ar') || 'this skill group';
+    if (!window.confirm(`Delete the "${title}" skill group?`)) return;
+    data.skills.splice(index, 1);
+    markDirty();
+    renderAll();
+    showToast('Skill group deleted locally. Click Save to GitHub to publish.');
+  } else if (action === 'up' && index > 0) {
+    [data.skills[index - 1], data.skills[index]] = [data.skills[index], data.skills[index - 1]];
+    markDirty();
+    renderAll();
+  } else if (action === 'down' && index < data.skills.length - 1) {
+    [data.skills[index + 1], data.skills[index]] = [data.skills[index], data.skills[index + 1]];
+    markDirty();
+    renderAll();
+  }
+});
+
+window.addEventListener('beforeunload', (event) => {
+  if (!dirty) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
+
+/* ---------- boot ---------- */
+updateSaveUi();
+const storedToken = readStoredToken();
+if (storedToken) {
+  rememberToken.checked = Boolean(localStorage.getItem(TOKEN_KEY));
+  tokenInput.value = storedToken;
+  connectWithToken(storedToken, rememberToken.checked);
+} else {
+  connectPanel.hidden = false;
+  editor.hidden = true;
+}

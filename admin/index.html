@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow, noarchive"/>
+<meta name="theme-color" content="#0e0517"/>
+<title>Portfolio Admin | Ahmad Yamen Radwan</title>
+<link rel="icon" type="image/svg+xml" href="../assets/images/ay-logo.svg"/>
+<link rel="stylesheet" href="admin.css"/>
+<script defer src="admin.js"></script>
+</head>
+<body>
+<header class="admin-header">
+  <div class="admin-nav container">
+    <a class="brand" href="../" aria-label="Back to portfolio">
+      <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="AY logo" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="ayGradientAdmin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00f5ff"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+        <rect width="100" height="100" rx="22" fill="#0e0517"/>
+        <path d="M19 72 39 27h10l20 45H56l-4-10H36l-4 10zm21-20h8l-4-11z" fill="url(#ayGradientAdmin)"/>
+        <path d="M62 27h12L63 50v22H52V50z" fill="#f7f3ff" opacity=".95"/>
+        <path d="M77 27h5L61 72h-5z" fill="url(#ayGradientAdmin)"/>
+      </svg>
+      <span>Portfolio Admin</span>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-small" href="../" target="_blank" rel="noopener">View live site ↗</a>
+      <button class="btn btn-ghost btn-small" id="disconnect-btn" type="button" hidden>Disconnect</button>
+    </div>
+  </div>
+</header>
+
+<main class="container admin-main">
+  <section class="panel connect-panel" id="connect-panel">
+    <p class="eyebrow">ADMIN ONLY</p>
+    <h1>Manage <span class="gradient-text">projects &amp; skills.</span></h1>
+    <p class="lede">This page edits the public portfolio content. Changes are committed to the GitHub repository and go live after Pages rebuilds, usually under a minute.</p>
+    <form id="connect-form" autocomplete="off">
+      <label class="field">GitHub fine-grained personal access token
+        <input id="token-input" type="password" required placeholder="github_pat_..." autocomplete="off" spellcheck="false"/>
+      </label>
+      <p class="hint">Create a fine-grained token scoped to <code>AhmadYamen-Radwan/AhmadYRadwanPortfolio</code> with <strong>Contents: Read and write</strong>. The token stays in this browser only and is never committed or shown on the public site.</p>
+      <label class="check"><input id="remember-token" type="checkbox"/> Remember this token on this browser</label>
+      <div class="connect-actions">
+        <button class="btn btn-primary" id="connect-btn" type="submit">Connect to GitHub</button>
+      </div>
+      <p class="status" id="connect-status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="editor" hidden>
+    <div class="editor-bar panel">
+      <div>
+        <p class="eyebrow" id="connected-as">CONNECTED</p>
+        <h2>Portfolio content</h2>
+      </div>
+      <div class="editor-actions">
+        <button class="btn btn-ghost" id="reload-btn" type="button">Reload from GitHub</button>
+        <button class="btn btn-primary" id="save-btn" type="button" disabled>Save to GitHub</button>
+      </div>
+    </div>
+    <p class="save-status" id="save-status" role="status">All changes saved</p>
+
+    <div class="tabs" role="tablist" aria-label="Content type">
+      <button class="tab is-active" id="tab-btn-projects" type="button" role="tab" aria-selected="true" aria-controls="tab-projects" data-tab="projects">Projects</button>
+      <button class="tab" id="tab-btn-skills" type="button" role="tab" aria-selected="false" aria-controls="tab-skills" data-tab="skills">Skills</button>
+    </div>
+
+    <section class="tab-panel" id="tab-projects" role="tabpanel" aria-labelledby="tab-btn-projects">
+      <div class="section-head">
+        <div>
+          <h3>Projects <span class="count" id="project-count"></span></h3>
+          <p class="hint">Engineering and web projects appear in the same order as this list.</p>
+        </div>
+        <button class="btn btn-primary" id="add-project-btn" type="button">+ Add project</button>
+      </div>
+      <div class="item-list" id="project-list"></div>
+      <p class="empty" id="project-empty" hidden>No projects yet. Add your first one.</p>
+    </section>
+
+    <section class="tab-panel" id="tab-skills" role="tabpanel" aria-labelledby="tab-btn-skills" hidden>
+      <div class="section-head">
+        <div>
+          <h3>Skills <span class="count" id="skill-count"></span></h3>
+          <p class="hint">Each group becomes one panel in the skills grid.</p>
+        </div>
+        <button class="btn btn-primary" id="add-skill-btn" type="button">+ Add skill group</button>
+      </div>
+      <div class="item-list" id="skill-list"></div>
+      <p class="empty" id="skill-empty" hidden>No skill groups yet. Add your first one.</p>
+    </section>
+  </section>
+</main>
+
+<div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" hidden>
+  <div class="modal-card panel">
+    <div class="modal-head">
+      <h3 id="project-modal-title">Add project</h3>
+      <button class="icon-btn" id="close-project-modal" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="project-form">
+      <div class="form-grid">
+        <label class="field">Project type
+          <select id="p-kind">
+            <option value="engineering">Engineering / robotics</option>
+            <option value="web">Web project</option>
+          </select>
+        </label>
+        <label class="field">Image path or URL
+          <input id="p-image" required placeholder="assets/images/project.webp"/>
+        </label>
+        <label class="field">Image alt (English)
+          <input id="p-alt-en" placeholder="Project preview"/>
+        </label>
+        <label class="field">Image alt (Arabic)
+          <input id="p-alt-ar" dir="auto" placeholder="معاينة المشروع"/>
+        </label>
+        <label class="field full">Title (English) *
+          <input id="p-title-en" required/>
+        </label>
+        <label class="field full">Title (Arabic)
+          <input id="p-title-ar" dir="auto" placeholder="اتركه فارغاً لاستخدام الإنجليزية"/>
+        </label>
+        <label class="field full">Description (English) *
+          <textarea id="p-desc-en" rows="3" required></textarea>
+        </label>
+        <label class="field full">Description (Arabic)
+          <textarea id="p-desc-ar" dir="auto" rows="3" placeholder="اتركه فارغاً لاستخدام الإنجليزية"></textarea>
+        </label>
+        <label class="field">Tags (English, comma separated)
+          <input id="p-tags-en" placeholder="ESP32, Python, OpenFace"/>
+        </label>
+        <label class="field">Tags (Arabic, comma separated, same order)
+          <input id="p-tags-ar" dir="auto" placeholder="اتركه فارغاً لاستخدام الإنجليزية"/>
+        </label>
+      </div>
+
+      <fieldset class="conditional" data-kind="engineering" id="engineering-fields">
+        <legend>Engineering card details</legend>
+        <div class="form-grid">
+          <label class="field">Visual label (English)
+            <input id="p-label-en" placeholder="ROBOTICS / COMPUTER VISION"/>
+          </label>
+          <label class="field">Visual label (Arabic)
+            <input id="p-label-ar" dir="auto" placeholder="الروبوتات / الرؤية الحاسوبية"/>
+          </label>
+          <label class="field">Meta line (English)
+            <input id="p-meta-en" placeholder="03 / ROBOTICS"/>
+          </label>
+          <label class="field">Meta line (Arabic)
+            <input id="p-meta-ar" dir="auto" placeholder="03 / الروبوتات"/>
+          </label>
+          <label class="field">Pill / badge (English)
+            <input id="p-pill-en" placeholder="Optional short highlight"/>
+          </label>
+          <label class="field">Pill / badge (Arabic)
+            <input id="p-pill-ar" dir="auto" placeholder="اختياري"/>
+          </label>
+          <label class="field full">Architecture rows (English, one row per line, nodes separated by | )
+            <textarea id="p-arch-en" rows="3" placeholder="ESP32-CAM | SSD + OpenFace | JSON attendance log"></textarea>
+          </label>
+          <label class="field full">Architecture rows (Arabic, optional, same layout)
+            <textarea id="p-arch-ar" dir="auto" rows="3" placeholder="اتركه فارغاً لاستخدام الصفوف الإنجليزية"></textarea>
+          </label>
+          <p class="hint full">Optional node tone: prefix a node with <code>vis:</code> (cyan) or <code>hw:</code> (purple), e.g. <code>vis:ESP32-CAM | OpenFace | hw:Motors</code>.</p>
+          <label class="field full">Project overview (English)
+            <textarea id="p-details-en" rows="4"></textarea>
+          </label>
+          <label class="field full">Project overview (Arabic)
+            <textarea id="p-details-ar" dir="auto" rows="4" placeholder="اتركه فارغاً لاستخدام الإنجليزية"></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="conditional" data-kind="web" id="web-fields" hidden>
+        <legend>Web card details</legend>
+        <div class="form-grid">
+          <label class="field">Image badge (English)
+            <input id="p-badge-en" placeholder="WordPress Project"/>
+          </label>
+          <label class="field">Image badge (Arabic)
+            <input id="p-badge-ar" dir="auto" placeholder="مشروع ووردبريس"/>
+          </label>
+          <label class="field">Category (English)
+            <input id="p-category-en" placeholder="WEBSITE DEVELOPMENT"/>
+          </label>
+          <label class="field">Category (Arabic)
+            <input id="p-category-ar" dir="auto" placeholder="تطوير المواقع"/>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="form-grid">
+        <label class="field">GitHub URL
+          <input id="p-github" type="url" placeholder="https://github.com/..."/>
+        </label>
+        <label class="field">Demo URL
+          <input id="p-demo" type="url" placeholder="https://..."/>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancel-project-btn" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="skill-modal" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title" hidden>
+  <div class="modal-card panel">
+    <div class="modal-head">
+      <h3 id="skill-modal-title">Add skill group</h3>
+      <button class="icon-btn" id="close-skill-modal" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="skill-form">
+      <div class="form-grid">
+        <label class="field">Group title (English) *
+          <input id="s-title-en" required placeholder="Programming &amp; embedded"/>
+        </label>
+        <label class="field">Group title (Arabic)
+          <input id="s-title-ar" dir="auto" placeholder="البرمجة والأنظمة المضمنة"/>
+        </label>
+        <label class="field full">Skill items (English, one per line) *
+          <textarea id="s-items-en" rows="6" required placeholder="Python&#10;C++&#10;Arduino / ESP32"></textarea>
+        </label>
+        <label class="field full">Skill items (Arabic, optional, same line order)
+          <textarea id="s-items-ar" dir="auto" rows="6" placeholder="اتركه فارغاً لاستخدام العناصر الإنجليزية"></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancel-skill-btn" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save group</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -19,6 +19,8 @@ const translations = {
     attendanceLabel: 'ROBOTICS / COMPUTER VISION', attendanceMeta: '01 / THESIS PROJECT', attendanceTitle: 'Attendance Tracking Robot', attendanceDescription: 'An autonomous 4-wheeled robot that follows a line route between offices, stops at each one to scan faces with an ESP32-CAM + OpenFace pipeline, and logs attendance with timestamps.', attendanceDetails: 'Built on an Arduino Uno with an L298D motor shield, TCRT5000 line sensors and an HC-SR04 obstacle sensor. Faces are detected with SSD and converted to 128-D embeddings via OpenFace, then matched by cosine similarity against a JSON employee database. Navigation uses fuzzy logic and magnetic stop markers, and a Tkinter GUI lets admins manage profiles and review the attendance log. Tested to 92% recognition accuracy under normal office lighting.',
     deliveryLabel: 'AUTONOMY / NAVIGATION', deliveryMeta: '02 / ROBOTICS', deliveryTitle: 'StoreBot. Store Delivery Robot', deliveryDescription: 'A mall delivery robot that carries products from the store to the customer, coordinated by a web page and database, with GPS navigation, obstacle avoidance, and RFID access control.', deliveryDetails: 'An ESP32 handles connectivity and forwards client requests to an Arduino Mega, which drives the motors and reads ultrasonic, tilt, flame, and Ublox NEO GPS sensors. A web page and database assign an available robot or ask the client to wait 30 minutes, while an RFID + servo mechanism releases the purchase only for authorized cards. The project vision proposes upgrading to a Raspberry Pi with ROS, computer vision, and solar charging.',
     projectOverview1: 'Project overview <span class="project-details-icon" aria-hidden="true">＋</span>', projectOverview2: 'Project overview <span class="project-details-icon" aria-hidden="true">＋</span>',
+    projectOverview: 'Project overview <span class="project-details-icon" aria-hidden="true">＋</span>',
+    openRepoAria: 'Open the {title} repository on GitHub',
     webEyebrow: 'MY WEB DEVELOPMENT WORK', webHeading: 'Web <span class="gradient-text">Projects</span>', webDescription: 'Websites and digital experiences built with modern web technologies.', webOverlay: 'WordPress Project', webCategory: 'WEBSITE DEVELOPMENT',
     webRamitaTitle: 'Ramita Tour', webRamitaDescription: 'A tourism website developed with WordPress, featuring reusable content layouts and dynamic Courses and Testimonials sections.', webRamitaAlt: 'Ramita Tour website preview', webRamitaAria: 'Open the Ramita Tour repository on GitHub',
     webApolloTitle: 'Apollo Photography Academy', webApolloDescription: 'A platform for teaching photography fundamentals, essentials and how to become a master at photography. It supports requesting customized presets for your designs.', webApolloAlt: 'Apollo Photography Academy website preview', webApolloAria: 'Open the Apollo Photography Academy repository on GitHub',
@@ -48,6 +50,8 @@ const translations = {
     attendanceLabel: 'الروبوتات / الرؤية الحاسوبية', attendanceMeta: '01 / مشروع التخرج', attendanceTitle: 'روبوت تتبّع الحضور', attendanceDescription: 'روبوت ذاتي الحركة بأربع عجلات يتبع مساراً محدداً بين المكاتب، ويتوقف عند كل مكتب لمسح الوجوه باستخدام <bdi lang="en">ESP32-CAM</bdi> و<bdi lang="en">OpenFace</bdi>، ثم يسجّل الحضور مع الطوابع الزمنية.', attendanceDetails: 'يعتمد المشروع على <bdi lang="en">Arduino Uno</bdi> مع درع قيادة المحركات <bdi lang="en">L298D</bdi> وحساسات تتبّع الخط <bdi lang="en">TCRT5000</bdi> وحساس العوائق <bdi lang="en">HC-SR04</bdi>. تُكتشف الوجوه باستخدام <bdi lang="en">SSD</bdi> وتُحوّل إلى متجهات تمثيل ذات 128 بُعداً عبر <bdi lang="en">OpenFace</bdi>، ثم تُطابق باستخدام التشابه الكوني مع قاعدة بيانات الموظفين بصيغة <bdi lang="en">JSON</bdi>. يستخدم التنقّل المنطق الضبابي وعلامات توقف مغناطيسية، وتتيح واجهة <bdi lang="en">Tkinter</bdi> للمسؤولين إدارة الملفات ومراجعة سجل الحضور. بلغت دقة التعرّف المختبرة 92% في ظروف الإضاءة المكتبية المعتادة.',
     deliveryLabel: 'الاستقلالية / الملاحة', deliveryMeta: '02 / الروبوتات', deliveryTitle: 'StoreBot — روبوت توصيل داخل المتاجر', deliveryDescription: 'روبوت توصيل في مركز تجاري ينقل المنتجات من المتجر إلى العميل، وتنسّق عمله صفحة ويب وقاعدة بيانات، مع ملاحة <bdi lang="en">GPS</bdi> وتجنّب للعوائق والتحكم في الوصول باستخدام <bdi lang="en">RFID</bdi>.', deliveryDetails: 'يتولى <bdi lang="en">ESP32</bdi> الاتصال وإرسال طلبات العملاء إلى <bdi lang="en">Arduino Mega</bdi>، الذي يتحكم بالمحركات ويقرأ بيانات حساسات الموجات فوق الصوتية والميل واللهب ونظام تحديد المواقع <bdi lang="en">Ublox NEO</bdi>. تُعيّن صفحة ويب وقاعدة بيانات روبوتاً متاحاً أو تطلب من العميل الانتظار 30 دقيقة، بينما تتيح آلية <bdi lang="en">RFID</bdi> ومحرك مؤازر استلام المشتريات للبطاقات المصرّح بها فقط. وتتضمن الرؤية المستقبلية تطوير المشروع باستخدام <bdi lang="en">Raspberry Pi</bdi> و<bdi lang="en">ROS</bdi> والرؤية الحاسوبية والشحن بالطاقة الشمسية.',
     projectOverview1: 'نظرة عامة على المشروع <span class="project-details-icon" aria-hidden="true">＋</span>', projectOverview2: 'نظرة عامة على المشروع <span class="project-details-icon" aria-hidden="true">＋</span>',
+    projectOverview: 'نظرة عامة على المشروع <span class="project-details-icon" aria-hidden="true">＋</span>',
+    openRepoAria: 'فتح مستودع {title} على GitHub',
     webEyebrow: 'أعمالي في تطوير الويب', webHeading: 'مشاريع <span class="gradient-text">الويب</span>', webDescription: 'مواقع وتجارب رقمية طُوّرت باستخدام تقنيات ويب حديثة.', webOverlay: 'مشروع ووردبريس', webCategory: 'تطوير المواقع',
     webRamitaTitle: 'راميتا تور', webRamitaDescription: 'موقع سياحي طُوّر باستخدام ووردبريس، ويضم قوالب محتوى قابلة لإعادة الاستخدام وأقساماً ديناميكية للدورات وآراء العملاء.', webRamitaAlt: 'معاينة موقع راميتا تور', webRamitaAria: 'فتح مستودع راميتا تور على GitHub',
     webApolloTitle: 'أكاديمية أبولو للتصوير الفوتوغرافي', webApolloDescription: 'منصة لتعليم أساسيات التصوير الفوتوغرافي وأهم أدواته، وكيفية إتقانه للوصول إلى مستوى الاحتراف، وتتيح أيضاً طلب إعدادات مسبقة (<bdi lang="en">Presets</bdi>) مخصصة لتصاميمك.', webApolloAlt: 'معاينة موقع أكاديمية أبولو للتصوير الفوتوغرافي', webApolloAria: 'فتح مستودع أكاديمية أبولو للتصوير الفوتوغرافي على GitHub',
@@ -65,6 +69,9 @@ const translations = {
 const languageToggle = document.querySelector('#language-toggle');
 const LANGUAGE_STORAGE_KEY = 'portfolio-language';
 let currentLanguage = 'en';
+let portfolioData = null;
+const openOverviewIds = new Set();
+const DATA_URL = 'data/portfolio.json';
 
 function applyLanguage(language) {
   currentLanguage = language;
@@ -117,13 +124,7 @@ function applyLanguage(language) {
   if (menuButton) {
     menuButton.textContent = menuButton.getAttribute('aria-expanded') === 'true' ? t.close : t.menu;
   }
-  document.querySelectorAll('.project-details-toggle').forEach((button, index) => {
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    const isOpen = button.getAttribute('aria-expanded') === 'true';
-    button.innerHTML = `${t[`projectOverview${index + 1}`]}`;
-    button.setAttribute('aria-expanded', String(isOpen));
-    if (panel) panel.classList.toggle('is-open', isOpen);
-  });
+  if (portfolioData) renderPortfolio();
 }
 
 function updateLanguageUrl(language) {
@@ -168,15 +169,203 @@ if (menuButton && navLinks) {
 }
 
 /* PROJECT OVERVIEW TOGGLES */
-document.querySelectorAll('.project-details-toggle').forEach((button) => {
-  button.addEventListener('click', () => {
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    if (!panel) return;
-    const isOpen = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!isOpen));
-    panel.classList.toggle('is-open', !isOpen);
+function bindProjectToggles() {
+  document.querySelectorAll('.project-details-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+      const panelId = button.getAttribute('aria-controls');
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      panel.classList.toggle('is-open', !isOpen);
+      if (isOpen) {
+        openOverviewIds.delete(panelId);
+      } else {
+        openOverviewIds.add(panelId);
+      }
+    });
   });
-});
+}
+bindProjectToggles();
+
+/* ========================================
+   DATA-DRIVEN PROJECTS & SKILLS (ADMIN EDITABLE)
+   ======================================== */
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[character]));
+}
+
+function formatText(value, language) {
+  const text = String(value ?? '');
+  if (language !== 'ar') return escapeHtml(text);
+  const latinRun = /([A-Za-z][A-Za-z0-9+#./-]*(?:[ \u00A0]+[A-Za-z0-9+#./-]+)*)/g;
+  return text.split(latinRun).map((part, index) => (
+    index % 2 === 1 ? `<bdi lang="en">${escapeHtml(part)}</bdi>` : escapeHtml(part)
+  )).join('');
+}
+
+function pickField(field, language) {
+  if (field === undefined || field === null) return '';
+  if (typeof field === 'string') return field;
+  return field[language] || field.en || field.ar || '';
+}
+
+function safeId(value, fallback) {
+  return String(value || fallback).replace(/[^a-zA-Z0-9_-]/g, '-');
+}
+
+function renderProjectCount(count, language) {
+  const note = document.querySelector('#projects .section-note');
+  if (!note) return;
+  if (language === 'ar') {
+    note.textContent = count === 0 ? 'لا مشاريع مميزة' : count === 1 ? 'مشروع مميز' : count === 2 ? 'مشروعان مميزان' : count >= 3 && count <= 10 ? `${count} مشاريع مميزة` : `${count} مشروعاً مميزاً`;
+  } else {
+    note.textContent = `${count} featured project${count === 1 ? '' : 's'}`;
+  }
+}
+
+function safeUrl(value, fallback = '') {
+  try {
+    const url = new URL(String(value), window.location.href);
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function renderLinks(links, language) {
+  const t = translations[language];
+  return (Array.isArray(links) ? links : [])
+    .filter((link) => link && link.url)
+    .map((link) => {
+      const href = safeUrl(link.url);
+      if (!href) return '';
+      const isGithub = link.type === 'github';
+      const label = isGithub ? t.githubLink : t.demoLink;
+      return `<a class="web-project-link" href="${escapeHtml(href)}" rel="noopener noreferrer" target="_blank">${label}</a>`;
+    }).join('');
+}
+
+function renderTags(tags, language) {
+  const list = (Array.isArray(tags) ? tags : []).filter(Boolean);
+  if (!list.length) return '';
+  return `<div class="tag-list">${list.map((tag) => `<span>${formatText(pickField(tag, language), language)}</span>`).join('')}</div>`;
+}
+
+function renderEngineeringCard(project, language) {
+  const t = translations[language];
+  const panelId = `project-overview-${safeId(project.id, 'project')}`;
+  const isOpen = openOverviewIds.has(panelId);
+  const label = pickField(project.visualLabel, language);
+  const meta = pickField(project.meta, language);
+  const pill = pickField(project.pill, language);
+  const title = pickField(project.title, language);
+  const description = pickField(project.description, language);
+  const image = safeUrl(project.image || 'assets/images/og-image.jpg', 'assets/images/og-image.jpg');
+  const imageAlt = pickField(project.imageAlt, language) || title;
+  const arch = project.arch && Array.isArray(project.arch.rows) ? project.arch.rows.filter((row) => Array.isArray(row) && row.length) : [];
+  const archCaption = pickField(project.arch && project.arch.caption, language) || t.archCaption;
+  const details = pickField(project.details, language);
+  const links = renderLinks(project.links, language);
+  const archHtml = arch.length ? `
+        <figure class="arch">
+          <figcaption>${formatText(archCaption, language)}</figcaption>
+          ${arch.map((row) => `<div class="arch-row">${row.map((node) => {
+            const nodeLabel = typeof node === 'string' ? node : pickField(node.label, language);
+            const tone = node && (node.tone === 'vis' || node.tone === 'hw') ? ` ${node.tone}` : '';
+            return `<span class="arch-node${tone}">${formatText(nodeLabel, language)}</span>`;
+          }).join('<span aria-hidden="true" class="arch-arrow">→</span>')}</div>`).join('')}
+        </figure>` : '';
+  const detailsHtml = details ? `
+        <div class="project-details">
+          <button aria-controls="${panelId}" aria-expanded="${isOpen}" class="project-details-toggle" type="button">${t.projectOverview}</button>
+          <div class="project-details-body${isOpen ? ' is-open' : ''}" id="${panelId}">
+            <p>${formatText(details, language)}</p>
+          </div>
+        </div>` : '';
+  const linksHtml = links ? `
+        <div class="project-links">${links}</div>` : '';
+  return `<article class="project-card">
+        <div class="project-visual">
+          <img alt="${escapeHtml(imageAlt)}" class="project-image" decoding="async" loading="lazy" src="${escapeHtml(image)}"/>
+          ${label ? `<span class="visual-label">${formatText(label, language)}</span>` : ''}
+        </div>
+        <div class="project-body">
+          <div class="project-meta">${meta ? `<span>${formatText(meta, language)}</span>` : '<span></span>'}${pill ? `<span class="pill">${formatText(pill, language)}</span>` : ''}</div>
+          <h3>${formatText(title, language)}</h3>
+          <p>${formatText(description, language)}</p>
+          ${renderTags(project.tags, language)}${archHtml}${detailsHtml}${linksHtml}
+        </div>
+      </article>`;
+}
+
+function renderWebCard(project, language) {
+  const t = translations[language];
+  const title = pickField(project.title, language);
+  const description = pickField(project.description, language);
+  const badge = pickField(project.badge, language) || t.webOverlay;
+  const category = pickField(project.category, language) || t.webCategory;
+  const image = safeUrl(project.image || 'assets/images/og-image.jpg', 'assets/images/og-image.jpg');
+  const imageAlt = pickField(project.imageAlt, language) || title;
+  const links = Array.isArray(project.links) ? project.links.filter((link) => link && link.url && safeUrl(link.url)) : [];
+  const github = links.find((link) => link.type === 'github');
+  const imageInner = `<img alt="${escapeHtml(imageAlt)}" decoding="async" loading="lazy" src="${escapeHtml(image)}"/>${badge ? `<span class="web-project-overlay">${formatText(badge, language)}</span>` : ''}`;
+  const githubHref = github ? safeUrl(github.url) : '';
+  const visual = githubHref
+    ? `<a aria-label="${escapeHtml(t.openRepoAria.replace('{title}', title))}" class="web-project-image" href="${escapeHtml(githubHref)}" rel="noopener noreferrer" target="_blank">${imageInner}</a>`
+    : `<div class="web-project-image">${imageInner}</div>`;
+  const tags = renderTags(project.tags, language).replace('tag-list', 'web-project-tags');
+  const linksHtml = renderLinks(links, language);
+  return `<article class="web-project-card">
+        ${visual}
+        <div class="web-project-content">
+          ${category ? `<span class="web-project-category">${formatText(category, language)}</span>` : ''}
+          <h3>${formatText(title, language)}</h3>
+          <p>${formatText(description, language)}</p>
+          ${tags}
+          ${linksHtml ? `<div class="web-project-links">${linksHtml}</div>` : ''}
+        </div>
+      </article>`;
+}
+
+function renderSkillPanel(group, index, language) {
+  const items = Array.isArray(group.items) ? group.items.filter(Boolean) : [];
+  return `<div class="skill-panel"><span class="skill-number">${String(index + 1).padStart(2, '0')}</span>
+        <h3>${formatText(pickField(group.title, language), language)}</h3>
+        <div class="skill-items">${items.map((item) => `<span>${formatText(pickField(item, language), language)}</span>`).join('')}</div>
+      </div>`;
+}
+
+function renderPortfolio() {
+  if (!portfolioData) return;
+  const language = currentLanguage;
+  const projects = Array.isArray(portfolioData.projects) ? portfolioData.projects : [];
+  const engineering = projects.filter((project) => project && project.kind === 'engineering');
+  const web = projects.filter((project) => project && project.kind === 'web');
+  const skills = Array.isArray(portfolioData.skills) ? portfolioData.skills : [];
+  const engineeringGrid = document.querySelector('#engineering-grid');
+  const webGrid = document.querySelector('#web-grid');
+  const skillsGrid = document.querySelector('#skills-grid');
+  if (engineeringGrid) engineeringGrid.innerHTML = engineering.map((project) => renderEngineeringCard(project, language)).join('');
+  if (webGrid) webGrid.innerHTML = web.map((project) => renderWebCard(project, language)).join('');
+  if (skillsGrid) skillsGrid.innerHTML = skills.map((group, index) => renderSkillPanel(group, index, language)).join('');
+  renderProjectCount(engineering.length, language);
+  bindProjectToggles();
+}
+
+async function loadPortfolioData() {
+  try {
+    const response = await fetch(DATA_URL, { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!data || !Array.isArray(data.projects) || !Array.isArray(data.skills)) return;
+    portfolioData = data;
+    renderPortfolio();
+  } catch (error) { /* keep static fallback content */ }
+}
+loadPortfolioData();
 
 /* SCROLL REVEAL ANIMATIONS */
 const sections = document.querySelectorAll('.section, .proof-strip, .contact-inner');

@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "id": "attendance-robot",
+      "kind": "engineering",
+      "visualLabel": {
+        "en": "ROBOTICS / COMPUTER VISION",
+        "ar": "الروبوتات / الرؤية الحاسوبية"
+      },
+      "meta": {
+        "en": "01 / THESIS PROJECT",
+        "ar": "01 / مشروع التخرج"
+      },
+      "pill": {
+        "en": "92% accuracy",
+        "ar": "دقة 92%"
+      },
+      "title": {
+        "en": "Attendance Tracking Robot",
+        "ar": "روبوت تتبّع الحضور"
+      },
+      "description": {
+        "en": "An autonomous 4-wheeled robot that follows a line route between offices, stops at each one to scan faces with an ESP32-CAM + OpenFace pipeline, and logs attendance with timestamps.",
+        "ar": "روبوت ذاتي الحركة بأربع عجلات يتبع مساراً محدداً بين المكاتب، ويتوقف عند كل مكتب لمسح الوجوه باستخدام ESP32-CAM وOpenFace، ثم يسجّل الحضور مع الطوابع الزمنية."
+      },
+      "tags": [
+        { "en": "ESP32-CAM", "ar": "ESP32-CAM" },
+        { "en": "Python", "ar": "Python" },
+        { "en": "OpenFace", "ar": "OpenFace" },
+        { "en": "Computer Vision", "ar": "Computer Vision" }
+      ],
+      "image": "assets/images/attendance-robot.webp",
+      "imageAlt": {
+        "en": "Attendance tracking robot project",
+        "ar": "مشروع روبوت تتبّع الحضور"
+      },
+      "arch": {
+        "caption": {
+          "en": "System architecture",
+          "ar": "بنية النظام"
+        },
+        "rows": [
+          [
+            { "label": { "en": "ESP32-CAM", "ar": "ESP32-CAM" }, "tone": "vis" },
+            { "label": { "en": "SSD + OpenFace", "ar": "SSD + OpenFace" } },
+            { "label": { "en": "JSON attendance log", "ar": "JSON attendance log" } }
+          ],
+          [
+            { "label": { "en": "Arduino Uno", "ar": "Arduino Uno" }, "tone": "hw" },
+            { "label": { "en": "TCRT5000 · HC-SR04", "ar": "TCRT5000 · HC-SR04" } },
+            { "label": { "en": "L298D motors", "ar": "L298D motors" }, "tone": "hw" }
+          ]
+        ]
+      },
+      "details": {
+        "en": "Built on an Arduino Uno with an L298D motor shield, TCRT5000 line sensors and an HC-SR04 obstacle sensor. Faces are detected with SSD and converted to 128-D embeddings via OpenFace, then matched by cosine similarity against a JSON employee database. Navigation uses fuzzy logic and magnetic stop markers, and a Tkinter GUI lets admins manage profiles and review the attendance log. Tested to 92% recognition accuracy under normal office lighting.",
+        "ar": "يعتمد المشروع على Arduino Uno مع درع قيادة المحركات L298D وحساسات تتبّع الخط TCRT5000 وحساس العوائق HC-SR04. تُكتشف الوجوه باستخدام SSD وتُحوّل إلى متجهات تمثيل ذات 128 بُعداً عبر OpenFace، ثم تُطابق باستخدام التشابه الكوني مع قاعدة بيانات الموظفين بصيغة JSON. يستخدم التنقّل المنطق الضبابي وعلامات توقف مغناطيسية، وتتيح واجهة Tkinter للمسؤولين إدارة الملفات ومراجعة سجل الحضور. بلغت دقة التعرّف المختبرة 92% في ظروف الإضاءة المكتبية المعتادة."
+      },
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/AhmadYamen-Radwan/Surveillance-Robot-Employees-Attendance"
+        }
+      ]
+    },
+    {
+      "id": "storebot",
+      "kind": "engineering",
+      "visualLabel": {
+        "en": "AUTONOMY / NAVIGATION",
+        "ar": "الاستقلالية / الملاحة"
+      },
+      "meta": {
+        "en": "02 / ROBOTICS",
+        "ar": "02 / الروبوتات"
+      },
+      "pill": {
+        "en": "StoreBot",
+        "ar": "StoreBot"
+      },
+      "title": {
+        "en": "StoreBot. Store Delivery Robot",
+        "ar": "StoreBot — روبوت توصيل داخل المتاجر"
+      },
+      "description": {
+        "en": "A mall delivery robot that carries products from the store to the customer, coordinated by a web page and database, with GPS navigation, obstacle avoidance, and RFID access control.",
+        "ar": "روبوت توصيل في مركز تجاري ينقل المنتجات من المتجر إلى العميل، وتنسّق عمله صفحة ويب وقاعدة بيانات، مع ملاحة GPS وتجنّب للعوائق والتحكم في الوصول باستخدام RFID."
+      },
+      "tags": [
+        { "en": "ESP32", "ar": "ESP32" },
+        { "en": "Arduino Mega", "ar": "Arduino Mega" },
+        { "en": "GPS (NEO)", "ar": "GPS (NEO)" },
+        { "en": "RFID", "ar": "RFID" }
+      ],
+      "image": "assets/images/delivery-robot.webp",
+      "imageAlt": {
+        "en": "StoreBot delivery robot project",
+        "ar": "مشروع روبوت التوصيل StoreBot"
+      },
+      "arch": {
+        "caption": {
+          "en": "System architecture",
+          "ar": "بنية النظام"
+        },
+        "rows": [
+          [
+            { "label": { "en": "Web page + database", "ar": "Web page + database" }, "tone": "vis" },
+            { "label": { "en": "ESP32", "ar": "ESP32" } },
+            { "label": { "en": "Arduino Mega", "ar": "Arduino Mega" }, "tone": "hw" },
+            { "label": { "en": "Motors & sensors", "ar": "Motors & sensors" } }
+          ],
+          [
+            { "label": { "en": "RFID + servo", "ar": "RFID + servo" } },
+            { "label": { "en": "GPS (NEO)", "ar": "GPS (NEO)" } }
+          ]
+        ]
+      },
+      "details": {
+        "en": "An ESP32 handles connectivity and forwards client requests to an Arduino Mega, which drives the motors and reads ultrasonic, tilt, flame, and Ublox NEO GPS sensors. A web page and database assign an available robot or ask the client to wait 30 minutes, while an RFID + servo mechanism releases the purchase only for authorized cards. The project vision proposes upgrading to a Raspberry Pi with ROS, computer vision, and solar charging.",
+        "ar": "يتولى ESP32 الاتصال وإرسال طلبات العملاء إلى Arduino Mega، الذي يتحكم بالمحركات ويقرأ بيانات حساسات الموجات فوق الصوتية والميل واللهب ونظام تحديد المواقع Ublox NEO. تُعيّن صفحة ويب وقاعدة بيانات روبوتاً متاحاً أو تطلب من العميل الانتظار 30 دقيقة، بينما تتيح آلية RFID ومحرك مؤازر استلام المشتريات للبطاقات المصرّح بها فقط. وتتضمن الرؤية المستقبلية تطوير المشروع باستخدام Raspberry Pi وROS والرؤية الحاسوبية والشحن بالطاقة الشمسية."
+      },
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/AhmadYamen-Radwan/StoreBot"
+        }
+      ]
+    },
+    {
+      "id": "ramita-tour",
+      "kind": "web",
+      "badge": {
+        "en": "WordPress Project",
+        "ar": "مشروع ووردبريس"
+      },
+      "category": {
+        "en": "WEBSITE DEVELOPMENT",
+        "ar": "تطوير المواقع"
+      },
+      "title": {
+        "en": "Ramita Tour",
+        "ar": "راميتا تور"
+      },
+      "description": {
+        "en": "A tourism website developed with WordPress, featuring reusable content layouts and dynamic Courses and Testimonials sections.",
+        "ar": "موقع سياحي طُوّر باستخدام ووردبريس، ويضم قوالب محتوى قابلة لإعادة الاستخدام وأقساماً ديناميكية للدورات وآراء العملاء."
+      },
+      "tags": [
+        { "en": "WordPress", "ar": "WordPress" },
+        { "en": "Elementor Free", "ar": "Elementor Free" },
+        { "en": "ACF", "ar": "ACF" },
+        { "en": "ACF Views", "ar": "ACF Views" },
+        { "en": "CSS", "ar": "CSS" }
+      ],
+      "image": "assets/images/latakia-travel-agency-website.webp",
+      "imageAlt": {
+        "en": "Ramita Tour website preview",
+        "ar": "معاينة موقع راميتا تور"
+      },
+      "links": [
+        {
+          "type": "demo",
+          "url": "https://drive.google.com/file/d/1UXvxqoFnOOFrmzv9VTLVUTh-GNvOOPfT/view?usp=drive_link"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/AhmadYamen-Radwan/Ramita"
+        }
+      ]
+    },
+    {
+      "id": "apollo-photography-academy",
+      "kind": "web",
+      "badge": {
+        "en": "WordPress Project",
+        "ar": "مشروع ووردبريس"
+      },
+      "category": {
+        "en": "WEBSITE DEVELOPMENT",
+        "ar": "تطوير المواقع"
+      },
+      "title": {
+        "en": "Apollo Photography Academy",
+        "ar": "أكاديمية أبولو للتصوير الفوتوغرافي"
+      },
+      "description": {
+        "en": "A platform for teaching photography fundamentals, essentials and how to become a master at photography. It supports requesting customized presets for your designs.",
+        "ar": "منصة لتعليم أساسيات التصوير الفوتوغرافي وأهم أدواته، وكيفية إتقانه للوصول إلى مستوى الاحتراف، وتتيح أيضاً طلب إعدادات مسبقة (Presets) مخصصة لتصاميمك."
+      },
+      "tags": [
+        { "en": "WordPress", "ar": "WordPress" },
+        { "en": "Elementor Free", "ar": "Elementor Free" },
+        { "en": "ACF", "ar": "ACF" },
+        { "en": "ACF Views", "ar": "ACF Views" },
+        { "en": "CSS", "ar": "CSS" },
+        { "en": "Custom Apollo Learning Core Plugin", "ar": "Custom Apollo Learning Core Plugin" }
+      ],
+      "image": "assets/images/apollo-photography-academy-website.webp",
+      "imageAlt": {
+        "en": "Apollo Photography Academy website preview",
+        "ar": "معاينة موقع أكاديمية أبولو للتصوير الفوتوغرافي"
+      },
+      "links": [
+        {
+          "type": "demo",
+          "url": "https://drive.google.com/file/d/1gwMds9RgqY70jJ4_Ilm00ihiBMoCw3NA/view?usp=sharing"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/AhmadYamen-Radwan/Apollo-Photography-Academy"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "programming-embedded",
+      "title": {
+        "en": "Programming & embedded",
+        "ar": "البرمجة والأنظمة المضمنة"
+      },
+      "items": [
+        { "en": "Python", "ar": "Python" },
+        { "en": "C++", "ar": "C++" },
+        { "en": "Arduino / ESP32", "ar": "Arduino / ESP32" },
+        { "en": "Microcontrollers", "ar": "المتحكمات الدقيقة" }
+      ]
+    },
+    {
+      "id": "robotics-automation",
+      "title": {
+        "en": "Robotics & automation",
+        "ar": "الروبوتات والأتمتة"
+      },
+      "items": [
+        { "en": "PLC Ladder Logic", "ar": "برمجة المتحكمات المنطقية PLC" },
+        { "en": "Fuzzy Logic", "ar": "المنطق الضبابي" },
+        { "en": "PID Control", "ar": "التحكم PID" },
+        { "en": "Sensors & Actuators", "ar": "الحساسات والمشغّلات" },
+        { "en": "GPS / RFID", "ar": "GPS / RFID" }
+      ]
+    },
+    {
+      "id": "ai-computer-vision",
+      "title": {
+        "en": "AI & computer vision",
+        "ar": "الذكاء الاصطناعي والرؤية الحاسوبية"
+      },
+      "items": [
+        { "en": "OpenFace", "ar": "OpenFace" },
+        { "en": "Computer Vision", "ar": "الرؤية الحاسوبية" },
+        { "en": "PyTorch", "ar": "PyTorch" },
+        { "en": "TensorFlow", "ar": "TensorFlow" }
+      ]
+    },
+    {
+      "id": "web-technical-tools",
+      "title": {
+        "en": "Web & technical tools",
+        "ar": "الويب والأدوات التقنية"
+      },
+      "items": [
+        { "en": "WordPress", "ar": "WordPress" },
+        { "en": "HTML / CSS", "ar": "HTML / CSS" },
+        { "en": "SolidWorks", "ar": "SolidWorks" },
+        { "en": "Linux", "ar": "Linux" },
+        { "en": "Hardware troubleshooting", "ar": "تشخيص أعطال الأجهزة" }
+      ]
+    }
+  ]
+}
