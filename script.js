@@ -3,6 +3,8 @@
    ======================================== */
 const translations = {
   en: {
+    metaTitle: 'Ahmad Yamen Radwan | Mechatronics & Robotics',
+    metaDescription: 'Ahmad Yamen Radwan — Mechatronics Engineer focused on robotics, automation, embedded systems, and WordPress web development.',
     skip: 'Skip to content', navAbout: 'About', navProjects: 'Projects', navWeb: 'Web Development', navSkills: 'Skills', navContact: 'Contact',
     downloadCV: 'Download CV', emailSocial: 'Email ↗', accuracyPill: '92% accuracy', skillMicrocontrollers: 'Microcontrollers', skillSensors: 'Sensors &amp; Actuators', skillComputerVision: 'Computer Vision', skillHardwareTroubleshooting: 'Hardware troubleshooting', skillPLC: 'PLC Ladder Logic', skillFuzzyLogic: 'Fuzzy Logic', skillPID: 'PID Control', logoAlt: 'AY logo', menu: 'Menu', close: 'Close', openToWork: '<span class="status-dot"></span> Open to entry-level opportunities', hello: "Hello, I'm", heroRole: 'Mechatronics Engineer',
     heroTags: 'Robotics <span>·</span> Automation <span>·</span> Embedded Systems <span>·</span> Web Development',
@@ -30,30 +32,32 @@ const translations = {
     mainNavigation: 'Main navigation', brandHome: 'Ahmad Yamen Radwan home', professionalFocus: 'Professional focus', profileAlt: 'Ahmad Yamen Radwan', attendanceAlt: 'Attendance tracking robot project', deliveryAlt: 'StoreBot delivery robot project'
   },
   ar: {
+    metaTitle: 'أحمد يامن رضوان | ميكاترونيك وروبوتات',
+    metaDescription: 'أحمد يامن رضوان — مهندس ميكاترونيك مهتم بالروبوتات والأتمتة والأنظمة المضمنة وتطوير مواقع ووردبريس.',
     skip: 'انتقل إلى المحتوى', navAbout: 'نبذة عني', navProjects: 'المشاريع', navWeb: 'تطوير الويب', navSkills: 'المهارات', navContact: 'تواصل معي',
-    downloadCV: 'تحميل السيرة الذاتية', emailSocial: 'البريد الإلكتروني ↗', accuracyPill: 'دقة 92٪', skillMicrocontrollers: 'المتحكّمات الدقيقة', skillSensors: 'الحساسات والمشغّلات', skillComputerVision: 'الرؤية الحاسوبية', skillHardwareTroubleshooting: 'تشخيص أعطال الأجهزة', skillPLC: 'برمجة المتحكّمات المنطقية PLC', skillFuzzyLogic: 'المنطق الضبابي', skillPID: 'التحكّم PID', logoAlt: 'شعار AY', menu: 'القائمة', close: 'إغلاق', openToWork: '<span class="status-dot"></span> متاح للفرص الوظيفية للمبتدئين', hello: 'مرحباً، أنا', heroRole: 'خريج هندسة الميكاترونيك',
+    downloadCV: 'تحميل السيرة الذاتية', emailSocial: 'البريد الإلكتروني ↗', accuracyPill: 'دقة 92%', skillMicrocontrollers: 'المتحكمات الدقيقة', skillSensors: 'الحساسات والمشغّلات', skillComputerVision: 'الرؤية الحاسوبية', skillHardwareTroubleshooting: 'تشخيص أعطال الأجهزة', skillPLC: 'برمجة المتحكمات المنطقية <bdi lang="en">PLC</bdi>', skillFuzzyLogic: 'المنطق الضبابي', skillPID: 'التحكم <bdi lang="en">PID</bdi>', logoAlt: 'شعار AY', menu: 'القائمة', close: 'إغلاق', openToWork: '<span class="status-dot"></span> متاح للفرص الوظيفية للمبتدئين', hello: 'مرحباً، أنا', heroRole: 'خريج هندسة الميكاترونيك',
     heroTags: 'الروبوتات <span>·</span> الأتمتة <span>·</span> الأنظمة المضمنة <span>·</span> تطوير الويب',
     heroDescription: 'أطوّر حلولاً عملية تجمع بين الأجهزة والبرمجيات والأنظمة الذكية، بدءاً من مشاريع الروبوتات وصولاً إلى مواقع ووردبريس.',
     exploreProjects: 'استكشف مشاريعي <span aria-hidden="true">↗</span>', profileStatus: '<span class="status-dot"></span> مهندس ميكاترونيك', currentFocus: 'مجالات التركيز الحالية', focusHeading: 'أحوّل الأفكار إلى أنظمة عملية.',
     focusOne: '<span class="focus-icon">01</span><span>الروبوتات والرؤية الحاسوبية</span>', focusTwo: '<span class="focus-icon">02</span><span>أنظمة التحكم والأتمتة الصناعية</span>', focusThree: '<span class="focus-icon">03</span><span>مواقع مبنية باستخدام ووردبريس</span>',
     heroFooter: '<span>اللاذقية، سوريا</span><span>الميكاترونيك · الويب</span>', proofOne: 'دقة التعرّف على الوجوه<br>في مشروع التخرج', proofTwo: 'مشاريع روبوتات<br>أُنجزت خلال الدراسة', proofThree: 'حاسوب تم إصلاحه<br>ضمن الدعم الفني', proofFour: 'موقعا ووردبريس<br>تم تسليمهما',
     aboutEyebrow: 'نبذة مختصرة عني', aboutHeading: 'فضولي بطبيعتي.<br><span class="gradient-text">عملي في تصميم الحلول.</span>', aboutLead: 'أنا خريج هندسة الميكاترونيك من جامعة اللاذقية، وأهتم بالروبوتات وأنظمة التحكم وتطوير الأنظمة المضمنة والأتمتة.',
-    aboutDetail: 'جمعت مشاريعي الأكاديمية بين ESP32-CAM والرؤية الحاسوبية ونظام تحديد المواقع GPS وتقنية RFID ومنطق التحكم. وإلى جانب الهندسة، لدي خبرة في تطوير مواقع ووردبريس وأستمتع بتصميم تجارب رقمية واضحة ومفيدة.',
-    educationDegree: 'بكالوريوس في الهندسة الكهربائية والميكانيكية', educationMajor: 'اختصاص هندسة الميكاترونيك · جامعة اللاذقية', educationDate: 'أكتوبر 2021 - يونيو 2026', wordpressDegree: 'تطوير مواقع ووردبريس', wordpressMajor: 'معسكر دولاني التدريبي · WordPress وElementor وWooCommerce وACF وCSS', wordpressDate: 'سبتمبر 2026 - ديسمبر 2026',
+    aboutDetail: 'جمعت مشاريعي الأكاديمية بين <bdi lang="en">ESP32-CAM</bdi> والرؤية الحاسوبية ونظام تحديد المواقع <bdi lang="en">GPS</bdi> وتقنية <bdi lang="en">RFID</bdi> ومنطق التحكم. وإلى جانب الهندسة، لدي خبرة في تطوير مواقع ووردبريس وأستمتع بتصميم تجارب رقمية واضحة ومفيدة.',
+    educationDegree: 'بكالوريوس في الهندسة الكهربائية والميكانيكية', educationMajor: 'اختصاص هندسة الميكاترونيك · جامعة اللاذقية', educationDate: 'أكتوبر 2021 - يونيو 2026', wordpressDegree: 'تطوير مواقع ووردبريس', wordpressMajor: 'معسكر دولاني التدريبي · <bdi lang="en">WordPress</bdi>، <bdi lang="en">Elementor</bdi>، <bdi lang="en">WooCommerce</bdi>، <bdi lang="en">ACF</bdi>، <bdi lang="en">CSS</bdi>', wordpressDate: 'سبتمبر 2026 - ديسمبر 2026',
     engineeringEyebrow: 'المشاريع الهندسية', projectsHeading: 'مشاريع <span class="gradient-text">تحوّل الأفكار إلى واقع.</span>', projectsCount: 'مشروعان مميزان',
-    attendanceLabel: 'الروبوتات / الرؤية الحاسوبية', attendanceMeta: '01 / مشروع التخرج', attendanceTitle: 'روبوت تتبّع الحضور', attendanceDescription: 'روبوت ذاتي الحركة بأربع عجلات يتبع مساراً محدداً بين المكاتب، ويتوقف عند كل مكتب لمسح الوجوه باستخدام ESP32-CAM وOpenFace، ثم يسجّل الحضور مع الطوابع الزمنية.', attendanceDetails: 'يعتمد المشروع على Arduino Uno مع درع قيادة المحركات L298D وحساسات تتبّع الخط TCRT5000 وحساس العوائق HC-SR04. تُكتشف الوجوه باستخدام SSD وتُحوّل إلى متجهات تمثيل ذات 128 بُعداً عبر OpenFace، ثم تُطابق باستخدام التشابه الكوني مع قاعدة بيانات الموظفين بصيغة JSON. يستخدم التنقّل المنطق الضبابي وعلامات توقف مغناطيسية، وتتيح واجهة Tkinter للمسؤولين إدارة الملفات ومراجعة سجل الحضور. بلغت دقة التعرّف المختبرة 92% في ظروف الإضاءة المكتبية المعتادة.',
-    deliveryLabel: 'الاستقلالية / الملاحة', deliveryMeta: '02 / الروبوتات', deliveryTitle: 'StoreBot — روبوت توصيل داخل المتاجر', deliveryDescription: 'روبوت توصيل في مركز تجاري ينقل المنتجات من المتجر إلى العميل، وتنسّق عمله صفحة ويب وقاعدة بيانات، مع ملاحة GPS وتجنّب للعوائق والتحكم في الوصول باستخدام RFID.', deliveryDetails: 'يتولى ESP32 الاتصال وإرسال طلبات العملاء إلى Arduino Mega، الذي يتحكم بالمحركات ويقرأ بيانات حساسات الموجات فوق الصوتية والميل واللهب ونظام تحديد المواقع Ublox NEO. تُعيّن صفحة ويب وقاعدة بيانات روبوتاً متاحاً أو تطلب من العميل الانتظار 30 دقيقة، بينما تتيح آلية RFID ومحرك مؤازر استلام المشتريات للبطاقات المصرّح بها فقط. وتتضمن الرؤية المستقبلية تطوير المشروع باستخدام Raspberry Pi وROS والرؤية الحاسوبية والشحن بالطاقة الشمسية.',
+    attendanceLabel: 'الروبوتات / الرؤية الحاسوبية', attendanceMeta: '01 / مشروع التخرج', attendanceTitle: 'روبوت تتبّع الحضور', attendanceDescription: 'روبوت ذاتي الحركة بأربع عجلات يتبع مساراً محدداً بين المكاتب، ويتوقف عند كل مكتب لمسح الوجوه باستخدام <bdi lang="en">ESP32-CAM</bdi> و<bdi lang="en">OpenFace</bdi>، ثم يسجّل الحضور مع الطوابع الزمنية.', attendanceDetails: 'يعتمد المشروع على <bdi lang="en">Arduino Uno</bdi> مع درع قيادة المحركات <bdi lang="en">L298D</bdi> وحساسات تتبّع الخط <bdi lang="en">TCRT5000</bdi> وحساس العوائق <bdi lang="en">HC-SR04</bdi>. تُكتشف الوجوه باستخدام <bdi lang="en">SSD</bdi> وتُحوّل إلى متجهات تمثيل ذات 128 بُعداً عبر <bdi lang="en">OpenFace</bdi>، ثم تُطابق باستخدام التشابه الكوني مع قاعدة بيانات الموظفين بصيغة <bdi lang="en">JSON</bdi>. يستخدم التنقّل المنطق الضبابي وعلامات توقف مغناطيسية، وتتيح واجهة <bdi lang="en">Tkinter</bdi> للمسؤولين إدارة الملفات ومراجعة سجل الحضور. بلغت دقة التعرّف المختبرة 92% في ظروف الإضاءة المكتبية المعتادة.',
+    deliveryLabel: 'الاستقلالية / الملاحة', deliveryMeta: '02 / الروبوتات', deliveryTitle: 'StoreBot — روبوت توصيل داخل المتاجر', deliveryDescription: 'روبوت توصيل في مركز تجاري ينقل المنتجات من المتجر إلى العميل، وتنسّق عمله صفحة ويب وقاعدة بيانات، مع ملاحة <bdi lang="en">GPS</bdi> وتجنّب للعوائق والتحكم في الوصول باستخدام <bdi lang="en">RFID</bdi>.', deliveryDetails: 'يتولى <bdi lang="en">ESP32</bdi> الاتصال وإرسال طلبات العملاء إلى <bdi lang="en">Arduino Mega</bdi>، الذي يتحكم بالمحركات ويقرأ بيانات حساسات الموجات فوق الصوتية والميل واللهب ونظام تحديد المواقع <bdi lang="en">Ublox NEO</bdi>. تُعيّن صفحة ويب وقاعدة بيانات روبوتاً متاحاً أو تطلب من العميل الانتظار 30 دقيقة، بينما تتيح آلية <bdi lang="en">RFID</bdi> ومحرك مؤازر استلام المشتريات للبطاقات المصرّح بها فقط. وتتضمن الرؤية المستقبلية تطوير المشروع باستخدام <bdi lang="en">Raspberry Pi</bdi> و<bdi lang="en">ROS</bdi> والرؤية الحاسوبية والشحن بالطاقة الشمسية.',
     projectOverview1: 'نظرة عامة على المشروع <span class="project-details-icon" aria-hidden="true">＋</span>', projectOverview2: 'نظرة عامة على المشروع <span class="project-details-icon" aria-hidden="true">＋</span>',
     webEyebrow: 'أعمالي في تطوير الويب', webHeading: 'مشاريع <span class="gradient-text">الويب</span>', webDescription: 'مواقع وتجارب رقمية طُوّرت باستخدام تقنيات ويب حديثة.', webOverlay: 'مشروع ووردبريس', webCategory: 'تطوير المواقع',
     webRamitaTitle: 'راميتا تور', webRamitaDescription: 'موقع سياحي طُوّر باستخدام ووردبريس، ويضم قوالب محتوى قابلة لإعادة الاستخدام وأقساماً ديناميكية للدورات وآراء العملاء.', webRamitaAlt: 'معاينة موقع راميتا تور', webRamitaAria: 'فتح مستودع راميتا تور على GitHub',
-    webApolloTitle: 'أكاديمية أبولو للتصوير الفوتوغرافي', webApolloDescription: 'منصة لتعليم أساسيات التصوير الفوتوغرافي وأهم أدواته، وكيفية إتقانه للوصول إلى مستوى الاحتراف، وتتيح أيضاً طلب إعدادات مسبقة (Presets) مخصصة لتصاميمك.', webApolloAlt: 'معاينة موقع أكاديمية أبولو للتصوير الفوتوغرافي', webApolloAria: 'فتح مستودع أكاديمية أبولو للتصوير الفوتوغرافي على GitHub',
-    demoLink: 'عرض العرض التجريبي <span aria-hidden="true">↗</span>', githubLink: 'GitHub <span aria-hidden="true">↗</span>', switchToArabic: 'التبديل إلى العربية', switchToEnglish: 'التبديل إلى الإنجليزية',
+    webApolloTitle: 'أكاديمية أبولو للتصوير الفوتوغرافي', webApolloDescription: 'منصة لتعليم أساسيات التصوير الفوتوغرافي وأهم أدواته، وكيفية إتقانه للوصول إلى مستوى الاحتراف، وتتيح أيضاً طلب إعدادات مسبقة (<bdi lang="en">Presets</bdi>) مخصصة لتصاميمك.', webApolloAlt: 'معاينة موقع أكاديمية أبولو للتصوير الفوتوغرافي', webApolloAria: 'فتح مستودع أكاديمية أبولو للتصوير الفوتوغرافي على GitHub',
+    demoLink: 'عرض العرض التجريبي <span aria-hidden="true">↗</span>', githubLink: '<bdi lang="en">GitHub</bdi> <span aria-hidden="true">↗</span>', switchToArabic: 'التبديل إلى العربية', switchToEnglish: 'التبديل إلى الإنجليزية',
     skillsEyebrow: 'مجموعة الأدوات', skillsHeading: 'المهارات التي <span class="gradient-text">أقدّمها.</span>', skillOne: 'البرمجة والأنظمة المضمنة', skillTwo: 'الروبوتات والأتمتة', skillThree: 'الذكاء الاصطناعي والرؤية الحاسوبية', skillFour: 'الويب والأدوات التقنية',
     contactEyebrow: 'هل لديك فرصة عمل أو مشروع؟', contactHeading: 'لنبنِ شيئاً<br><span class="gradient-text">يعمل بكفاءة.</span>', contactDescription: 'أهتم بالفرص الوظيفية للمبتدئين في الروبوتات وأنظمة التحكم والأتمتة، إضافة إلى مشاريع تطوير الويب ذات الصلة.', emailMe: 'راسلني عبر البريد <span aria-hidden="true">↗</span>', footerTagline: 'تصميم يربط الهندسة بالعالم الرقمي.', backToTop: 'العودة إلى الأعلى ↑',
-    signalCaption: 'كيف أبني أعمالي', signalOne: 'الحساسات والمتحكّمات الدقيقة', signalTwo: 'الرؤية ومنطق التحكم', signalThree: 'الواجهات والويب', signalPathAria: 'من الحساسات إلى الواجهات',
+    signalCaption: 'كيف أبني أعمالي', signalOne: 'الحساسات والمتحكمات الدقيقة', signalTwo: 'الرؤية ومنطق التحكم', signalThree: 'الواجهات والويب', signalPathAria: 'من الحساسات إلى الواجهات',
     archCaption: 'بنية النظام',
-    journeyEyebrow: 'المسار المهني', journeyHeading: 'التعليم والتدريب <span class="gradient-text">في لمحة.</span>', journeyOneDate: 'أكتوبر 2021 - يونيو 2026', journeyOneTitle: 'بكالوريوس في الهندسة الكهربائية والميكانيكية', journeyOneDetail: 'اختصاص هندسة الميكاترونيك · جامعة اللاذقية', journeyTwoDate: 'خلال الدراسة', journeyTwoTitle: 'مشاريع الروبوتات', journeyTwoDetail: 'روبوت تتبّع الحضور (مشروع التخرج) وروبوت التوصيل StoreBot', journeyThreeDate: 'سبتمبر 2026 - ديسمبر 2026', journeyThreeTitle: 'تطوير مواقع ووردبريس', journeyThreeDetail: 'معسكر دولاني التدريبي · WordPress وElementor وWooCommerce وACF وCSS',
-    copyEmail: 'نسخ البريد الإلكتروني', copied: 'تم نسخ البريد ✓',
+    journeyEyebrow: 'الخلفية', journeyHeading: 'التعليم والتدريب <span class="gradient-text">في لمحة.</span>', journeyOneDate: 'أكتوبر 2021 - يونيو 2026', journeyOneTitle: 'بكالوريوس في الهندسة الكهربائية والميكانيكية', journeyOneDetail: 'اختصاص هندسة الميكاترونيك · جامعة اللاذقية', journeyTwoDate: 'خلال الدراسة', journeyTwoTitle: 'مشاريع الروبوتات', journeyTwoDetail: 'روبوت تتبّع الحضور (مشروع التخرج) وروبوت التوصيل <bdi lang="en">StoreBot</bdi>', journeyThreeDate: 'سبتمبر 2026 - ديسمبر 2026', journeyThreeTitle: 'تطوير مواقع ووردبريس', journeyThreeDetail: 'معسكر دولاني التدريبي · <bdi lang="en">WordPress</bdi>، <bdi lang="en">Elementor</bdi>، <bdi lang="en">WooCommerce</bdi>، <bdi lang="en">ACF</bdi>، <bdi lang="en">CSS</bdi>',
+    copyEmail: 'نسخ البريد الإلكتروني', copied: 'تم نسخ البريد الإلكتروني ✓',
     mainNavigation: 'التنقّل الرئيسي', brandHome: 'الصفحة الرئيسية لأحمد يامن رضوان', professionalFocus: 'مجالات التركيز المهني', profileAlt: 'أحمد يامن رضوان', attendanceAlt: 'مشروع روبوت تتبّع الحضور', deliveryAlt: 'مشروع روبوت التوصيل StoreBot'
   }
 };
@@ -69,6 +73,24 @@ function applyLanguage(language) {
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   document.body.classList.toggle('arabic', language === 'ar');
   try { localStorage.setItem(LANGUAGE_STORAGE_KEY, language); } catch (error) { /* storage unavailable */ }
+
+  /* Localize document metadata and social tags for the active language */
+  const setMeta = (selector, value) => {
+    const node = document.querySelector(selector);
+    if (node) node.setAttribute('content', value);
+  };
+  document.title = t.metaTitle;
+  setMeta('meta[name="description"]', t.metaDescription);
+  setMeta('meta[property="og:title"]', t.metaTitle);
+  setMeta('meta[property="og:description"]', t.metaDescription);
+  setMeta('meta[name="twitter:title"]', t.metaTitle);
+  setMeta('meta[name="twitter:description"]', t.metaDescription);
+  setMeta('meta[property="og:locale"]', language === 'ar' ? 'ar_AR' : 'en');
+  setMeta('meta[property="og:locale:alternate"]', language === 'ar' ? 'en' : 'ar');
+  const localizedUrl = `https://ahmadyamen-radwan.github.io/AhmadYRadwanPortfolio/${language === 'ar' ? '?lang=ar' : ''}`;
+  const canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (canonicalLink) canonicalLink.setAttribute('href', localizedUrl);
+  setMeta('meta[property="og:url"]', localizedUrl);
 
   document.querySelectorAll('[data-i18n]').forEach((element) => {
     const key = element.dataset.i18n;
@@ -104,9 +126,19 @@ function applyLanguage(language) {
   });
 }
 
+function updateLanguageUrl(language) {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', language);
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  } catch (error) { /* history unavailable */ }
+}
+
 if (languageToggle) {
   languageToggle.addEventListener('click', () => {
-    applyLanguage(currentLanguage === 'en' ? 'ar' : 'en');
+    const nextLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+    applyLanguage(nextLanguage);
+    updateLanguageUrl(nextLanguage);
   });
 }
 
@@ -115,6 +147,7 @@ let savedLanguage = null;
 try { savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY); } catch (error) { /* storage unavailable */ }
 const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
 applyLanguage((requestedLanguage || savedLanguage) === 'ar' ? 'ar' : 'en');
+document.documentElement.classList.remove('lang-pending');
 
 /* MOBILE NAVIGATION */
 const menuButton = document.querySelector('.menu-toggle');

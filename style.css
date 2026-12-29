@@ -583,17 +583,40 @@ h1 {
 .language-toggle:hover { border-color: var(--accent); background: rgba(0, 245, 255, .1); }
 .language-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+html.lang-pending body { visibility: hidden; }
+
 html[dir="rtl"] body {
-  font-family: 'Noto Kufi Arabic', Tahoma, Arial, "Segoe UI", sans-serif;
-  line-height: 1.8;
+  font-family: 'Space Grotesk', 'Noto Kufi Arabic', Tahoma, Arial, "Segoe UI", sans-serif;
+  line-height: 1.9;
 }
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
-html[dir="rtl"] h3 { font-family: 'Noto Kufi Arabic', Tahoma, Arial, sans-serif; letter-spacing: 0; }
+html[dir="rtl"] h3 { font-family: 'Space Grotesk', 'Noto Kufi Arabic', Tahoma, Arial, sans-serif; letter-spacing: 0; }
+html[dir="rtl"] h1 { line-height: 1.25; }
+html[dir="rtl"] h2 { line-height: 1.45; }
+html[dir="rtl"] h3 { line-height: 1.55; }
+html[dir="rtl"] .lead { line-height: 1.8; }
+html[dir="rtl"] .project-body > p,
+html[dir="rtl"] .web-project-content p,
+html[dir="rtl"] .section-description,
+html[dir="rtl"] .hero-description,
+html[dir="rtl"] .journey-item p { line-height: 1.9; }
 html[dir="rtl"] .eyebrow,
 html[dir="rtl"] .card-kicker,
 html[dir="rtl"] .visual-label,
-html[dir="rtl"] .web-project-category { letter-spacing: 0; }
+html[dir="rtl"] .web-project-category,
+html[dir="rtl"] .project-meta,
+html[dir="rtl"] .section-note,
+html[dir="rtl"] .journey-date,
+html[dir="rtl"] .arch figcaption,
+html[dir="rtl"] .signal-caption,
+html[dir="rtl"] .tag-list span,
+html[dir="rtl"] .skill-items span,
+html[dir="rtl"] .project-details-toggle,
+html[dir="rtl"] .proof-strip span {
+  font-family: 'Space Grotesk', 'Noto Kufi Arabic', Tahoma, Arial, sans-serif;
+  letter-spacing: 0;
+}
 html[dir="rtl"] .nav-links,
 html[dir="rtl"] .hero-card-footer,
 html[dir="rtl"] .heading-row,

@@ -6,7 +6,25 @@
 <meta content="Ahmad Yamen Radwan — Mechatronics Engineer focused on robotics, automation, embedded systems, and WordPress web development." name="description"/>
 <title>Ahmad Yamen Radwan | Mechatronics &amp; Robotics</title>
 <meta content="#0e0517" name="theme-color"/>
+<script>
+  (function () {
+    try {
+      var requested = new URLSearchParams(window.location.search).get('lang');
+      var saved = localStorage.getItem('portfolio-language');
+      var lang = (requested || saved) === 'ar' ? 'ar' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      if (lang === 'ar') {
+        document.documentElement.classList.add('lang-pending');
+        setTimeout(function () { document.documentElement.classList.remove('lang-pending'); }, 1500);
+      }
+    } catch (error) { /* storage unavailable */ }
+  })();
+</script>
 <link href="https://ahmadyamen-radwan.github.io/AhmadYRadwanPortfolio/" rel="canonical"/>
+<link href="https://ahmadyamen-radwan.github.io/AhmadYRadwanPortfolio/" hreflang="en" rel="alternate"/>
+<link href="https://ahmadyamen-radwan.github.io/AhmadYRadwanPortfolio/?lang=ar" hreflang="ar" rel="alternate"/>
+<link href="https://ahmadyamen-radwan.github.io/AhmadYRadwanPortfolio/" hreflang="x-default" rel="alternate"/>
 <meta content="Ahmad Yamen Radwan | Mechatronics &amp; Robotics" property="og:title"/>
 <meta content="Ahmad Yamen Radwan — Mechatronics Engineer focused on robotics, automation, embedded systems, and WordPress web development." property="og:description"/>
 <meta content="website" property="og:type"/>
