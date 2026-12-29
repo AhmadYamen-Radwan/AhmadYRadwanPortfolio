@@ -72,6 +72,10 @@ let currentLanguage = 'en';
 let portfolioData = null;
 const openOverviewIds = new Set();
 const DATA_URL = 'data/portfolio.json';
+const DEFAULT_TYPES = [
+  { id: 'engineering', label: { en: 'Engineering', ar: 'Ù‡Ù†Ø¯Ø³Ø©' }, layout: 'engineering', builtin: 'projects' },
+  { id: 'web', label: { en: 'Web', ar: 'ÙˆÙŠØ¨' }, layout: 'web', builtin: 'web' }
+];
 
 function applyLanguage(language) {
   currentLanguage = language;
@@ -276,144 +280,4 @@ function renderEngineeringCard(project, language) {
             const nodeLabel = typeof node === 'string' ? node : pickField(node.label, language);
             const tone = node && (node.tone === 'vis' || node.tone === 'hw') ? ` ${node.tone}` : '';
             return `<span class="arch-node${tone}">${formatText(nodeLabel, language)}</span>`;
-          }).join('<span aria-hidden="true" class="arch-arrow">â†’</span>')}</div>`).join('')}
-        </figure>` : '';
-  const detailsHtml = details ? `
-        <div class="project-details">
-          <button aria-controls="${panelId}" aria-expanded="${isOpen}" class="project-details-toggle" type="button">${t.projectOverview}</button>
-          <div class="project-details-body${isOpen ? ' is-open' : ''}" id="${panelId}">
-            <p>${formatText(details, language)}</p>
-          </div>
-        </div>` : '';
-  const linksHtml = links ? `
-        <div class="project-links">${links}</div>` : '';
-  return `<article class="project-card">
-        <div class="project-visual">
-          <img alt="${escapeHtml(imageAlt)}" class="project-image" decoding="async" loading="lazy" src="${escapeHtml(image)}"/>
-          ${label ? `<span class="visual-label">${formatText(label, language)}</span>` : ''}
-        </div>
-        <div class="project-body">
-          <div class="project-meta">${meta ? `<span>${formatText(meta, language)}</span>` : '<span></span>'}${pill ? `<span class="pill">${formatText(pill, language)}</span>` : ''}</div>
-          <h3>${formatText(title, language)}</h3>
-          <p>${formatText(description, language)}</p>
-          ${renderTags(project.tags, language)}${archHtml}${detailsHtml}${linksHtml}
-        </div>
-      </article>`;
-}
-
-function renderWebCard(project, language) {
-  const t = translations[language];
-  const title = pickField(project.title, language);
-  const description = pickField(project.description, language);
-  const badge = pickField(project.badge, language) || t.webOverlay;
-  const category = pickField(project.category, language) || t.webCategory;
-  const image = safeUrl(project.image || 'assets/images/og-image.jpg', 'assets/images/og-image.jpg');
-  const imageAlt = pickField(project.imageAlt, language) || title;
-  const links = Array.isArray(project.links) ? project.links.filter((link) => link && link.url && safeUrl(link.url)) : [];
-  const github = links.find((link) => link.type === 'github');
-  const imageInner = `<img alt="${escapeHtml(imageAlt)}" decoding="async" loading="lazy" src="${escapeHtml(image)}"/>${badge ? `<span class="web-project-overlay">${formatText(badge, language)}</span>` : ''}`;
-  const githubHref = github ? safeUrl(github.url) : '';
-  const visual = githubHref
-    ? `<a aria-label="${escapeHtml(t.openRepoAria.replace('{title}', title))}" class="web-project-image" href="${escapeHtml(githubHref)}" rel="noopener noreferrer" target="_blank">${imageInner}</a>`
-    : `<div class="web-project-image">${imageInner}</div>`;
-  const tags = renderTags(project.tags, language).replace('tag-list', 'web-project-tags');
-  const linksHtml = renderLinks(links, language);
-  return `<article class="web-project-card">
-        ${visual}
-        <div class="web-project-content">
-          ${category ? `<span class="web-project-category">${formatText(category, language)}</span>` : ''}
-          <h3>${formatText(title, language)}</h3>
-          <p>${formatText(description, language)}</p>
-          ${tags}
-          ${linksHtml ? `<div class="web-project-links">${linksHtml}</div>` : ''}
-        </div>
-      </article>`;
-}
-
-function renderSkillPanel(group, index, language) {
-  const items = Array.isArray(group.items) ? group.items.filter(Boolean) : [];
-  return `<div class="skill-panel"><span class="skill-number">${String(index + 1).padStart(2, '0')}</span>
-        <h3>${formatText(pickField(group.title, language), language)}</h3>
-        <div class="skill-items">${items.map((item) => `<span>${formatText(pickField(item, language), language)}</span>`).join('')}</div>
-      </div>`;
-}
-
-function renderPortfolio() {
-  if (!portfolioData) return;
-  const language = currentLanguage;
-  const projects = Array.isArray(portfolioData.projects) ? portfolioData.projects : [];
-  const engineering = projects.filter((project) => project && project.kind === 'engineering');
-  const web = projects.filter((project) => project && project.kind === 'web');
-  const skills = Array.isArray(portfolioData.skills) ? portfolioData.skills : [];
-  const engineeringGrid = document.querySelector('#engineering-grid');
-  const webGrid = document.querySelector('#web-grid');
-  const skillsGrid = document.querySelector('#skills-grid');
-  if (engineeringGrid) engineeringGrid.innerHTML = engineering.map((project) => renderEngineeringCard(project, language)).join('');
-  if (webGrid) webGrid.innerHTML = web.map((project) => renderWebCard(project, language)).join('');
-  if (skillsGrid) skillsGrid.innerHTML = skills.map((group, index) => renderSkillPanel(group, index, language)).join('');
-  renderProjectCount(engineering.length, language);
-  bindProjectToggles();
-}
-
-async function loadPortfolioData() {
-  try {
-    const response = await fetch(DATA_URL, { cache: 'no-store' });
-    if (!response.ok) return;
-    const data = await response.json();
-    if (!data || !Array.isArray(data.projects) || !Array.isArray(data.skills)) return;
-    portfolioData = data;
-    renderPortfolio();
-  } catch (error) { /* keep static fallback content */ }
-}
-loadPortfolioData();
-
-/* SCROLL REVEAL ANIMATIONS */
-const sections = document.querySelectorAll('.section, .proof-strip, .contact-inner');
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  sections.forEach((section) => {
-    section.classList.add('reveal');
-    observer.observe(section);
-  });
-}
-
-
-/* COPY EMAIL BUTTON */
-const copyButton = document.querySelector('.copy-email');
-if (copyButton) {
-  let copyResetTimer = null;
-  copyButton.addEventListener('click', async () => {
-    const email = copyButton.dataset.copy || '';
-    const t = translations[currentLanguage];
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const field = document.createElement('textarea');
-        field.value = email;
-        field.setAttribute('readonly', '');
-        field.style.position = 'fixed';
-        field.style.opacity = '0';
-        document.body.appendChild(field);
-        field.select();
-        document.execCommand('copy');
-        field.remove();
-      }
-      copyButton.textContent = t.copied;
-      const status = document.querySelector('#copy-status');
-      if (status) status.textContent = t.copied;
-      clearTimeout(copyResetTimer);
-      copyResetTimer = setTimeout(() => {
-        copyButton.textContent = t.copyEmail;
-        if (status) status.textContent = '';
-      }, 2200);
-    } catch (error) { /* clipboard unavailable */ }
-  });
-}
+          }).join('<span aria-hidden="t­r‡^ÑÉÕ”ˆ±…ÍÌô‰…É µ…ÉÉ½ÜˆûŠHð½ÍÁ…¸øœ¥ôð½‘¥Øù€¤¹©½¥¸ œœ¥ô(€€€€€€€€ð½™¥ÕÉ”ù€€è€œœì(€½¹ÍÐ‘•Ñ…¥±Í!Ñµ°€ô‘•Ñ…¥±Ì€ü€(€€€€€€€€ñ‘¥Ø±…ÍÌô‰ÁÉ½©•Ðµ‘•Ñ…¥±Ìˆø(€€€€€€€€€€ñ‰ÕÑÑ½¸…É¥„µ½¹ÑÉ½±Ìôˆ‘íÁ…¹•±%‘ôˆ…É¥„µ•áÁ…¹‘•ôˆ‘í¥Í=Á•¹ôˆ±…ÍÌô‰ÁÉ½©•Ðµ‘•Ñ…¥±ÌµÑ½±”ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆø‘íÐ¹ÁÉ½©•Ñ=Ù•ÉÙ¥•Ýôð½‰ÕÑÑ½¸ø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰ÁÉ½©•Ðµ‘•Ñ…¥±Ìµ‰½‘ä‘í¥Í=Á•¸€ü€œ¥Ìµ½Á•¸œ€è€œôˆ¥ôˆ‘íÁ…¹•±%‘ôˆø(€€€€€€€€€€€€ñÀø‘í™½Éµ…ÑQ•áÐ¡‘•Ñ…¥±Ì°±…¹Õ…”¥ôð½Àø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€ð½‘¥Øù€€è€œœì(€½¹ÍÐ±¥¹­Í!Ñµ°€ô±¥¹­Ì€ü€(€€€€€€€€ñ‘¥Ø±…ÍÌô‰ÁÉ½©•Ðµ±¥¹­Ìˆø‘í±¥¹­Íôð½‘¥Øù€€è€œœì(€É•ÑÕÉ¸€ñ…ÉÑ¥±”±…ÍÌô‰ÁÉ½©•Ðµ…Éˆø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰ÁÉ½©•ÐµÙ¥ÍÕ…°ˆø(€€€€€€€€€€ñ¥µœ…±Ðôˆ‘í•Í…Á•!Ñµ°¡¥µ…•±Ð¥ôˆ±…ÍÌô‰ÁÉ½©•Ðµ¥µ…”ˆ‘•½‘¥¹œô‰…Íå¹Œˆ±½…‘¥¹œô‰±…éäˆÍÉŒôˆ‘í•Í…Á•!Ñµ°¡¥µ…”¥ôˆ¼ø(€€€€€€€€€€‘í±…‰•°€ü€ñÍÁ…¸±…ÍÌô‰Ù¥ÍÕ…°µ±…‰•°ˆø‘í™½Éµ…ÑQ•áÐ¡±…‰•°°±…¹Õ…”¥ôð½ÍÁ…¸ù€€è€œô(€€€€€€€€ð½‘¥Øø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰ÁÉ½©•Ðµ‰½‘äˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰ÁÉ½©•Ðµµ•Ñ„ˆø‘íµ•Ñ„€ü€ñÍÁ…¸ø‘í™½Éµ…ÑQ•áÐ¡µ•Ñ„°±…¹Õ…”¥ôð½ÍÁ…¸ù€€è€œñÍÁ…¸øð½ÍÁ…¸øô‘íÁ¥±°€ü€ñÍÁ…¸±…ÍÌô‰Á¥±°ˆø‘í™½Éµ…ÑQ•áÐ¡Á¥±°°±…¹Õ…”¥ôð½ÍÁ…¸ù€€è€œôð½‘¥Øø(€€€€€€€€€€ñ Ìø‘í™½Éµ…ÑQ•áÐ¡Ñ¥Ñ±”°±…¹Õ…”¥ôð½ Ìø(€€€€€€€€€€ñÀø‘í™½Éµ…ÑQ•áÐ¡‘•ÍÉ¥ÁÑ¥½¸°±…¹Õ…”¥ôð½Àø(€€€€€€€€€€‘íÉ•¹‘•ÉQ…Ì¡ÁÉ½©•Ð¹Ñ…Ì°±…¹Õ…”¥ô‘í…É¡!Ñµ±ô‘í‘•Ñ…¥±Í!Ñµ±ô‘í±¥¹­Í!Ñµ±ô(€€€€€€€€ð½‘¥Øø(€€€€€€ð½…ÉÑ¥±”ù€ì)ô()™Õ¹Ñ¥½¸É•¹‘•É]•‰…É¡ÁÉ½©•Ð°±…¹Õ…”¤ì(€½¹ÍÐÐ€ôÑÉ…¹Í±…Ñ¥½¹Ím±…¹Õ…•tì(€½¹ÍÐÑ¥Ñ±”€ôÁ¥­¥•±¡ÁÉ½©•Ð¹Ñ¥Ñ±”°±…¹Õ…”¤ì(€½¹ÍÐ‘•ÍÉ¥ÁÑ¥½¸€ôÁ¥­¥•±¡ÁÉ½©•Ð¹‘•ÍÉ¥ÁÑ¥½¸°±…¹Õ…”¤ì(€½¹ÍÐ‰…‘”€ôÁ¥­¥•±¡ÁÉ½©•Ð¹‰…‘”°±…¹Õ…”¤ñðÐ¹Ý•‰=Ù•É±…äì(€½¹ÍÐ…Ñ•½Éä€ôÁ¥­¥•±¡ÁÉ½©•Ð¹…Ñ•½Éä°±…¹Õ…”¤ñðÐ¹Ý•‰…Ñ•½Éäì(€½¹ÍÐ¥µ…”€ôÍ…™•UÉ°¡ÁÉ½©•Ð¹¥µ…”ñð€…ÍÍ•ÑÌ½¥µ…•Ì½½œµ¥µ…”¹©Áœœ°€…ÍÍ•ÑÌ½¥µ…•Ì½½œµ¥µ…”¹©Áœœ¤ì(€½¹ÍÐ¥µ…•±Ð€ôÁ¥­¥•±¡ÁÉ½©•Ð¹¥µ…•±Ð°±…¹Õ…”¤ñðÑ¥Ñ±”ì(€½¹ÍÐ±¥¹­Ì€ôÉÉ…ä¹¥ÍÉÉ…ä¡ÁÉ½©•Ð¹±¥¹­Ì¤€üÁÉ½©•Ð¹±¥¹­Ì¹™¥±Ñ•È ¡±¥¹¬¤€ôø±¥¹¬€˜˜±¥¹¬¹ÕÉ°€˜˜Í…™•UÉ°¡±¥¹¬¹ÕÉ°¤¤€èmtì(€½¹ÍÐ¥Ñ¡Õˆ€ô±¥¹­Ì¹™¥¹ ¡±¥¹¬¤€ôø±¥¹¬¹ÑåÁ”€ôôô€¥Ñ¡Õˆœ¤ì(€½¹ÍÐ¥µ…•%¹¹•È€ô€ñ¥µœ…±Ðôˆ‘í•Í…Á•!Ñµ°¡¥µ…•±Ð¥ôˆ‘•½‘¥¹œô‰…Íå¹Œˆ±½…‘¥¹œô‰±…éäˆÍÉŒôˆ‘í•Í…Á•!Ñµ°¡¥µ…”¥ôˆ¼ø‘í‰…‘”€ü€ñÍÁ…¸±…ÍÌô‰Ý•ˆµÁÉ½©•Ðµ½Ù•É±…äˆø‘í™½Éµ…ÑQ•áÐ¡‰…‘”°±…¹Õ…”¥ôð½ÍÁ…¸ù€€è€œõ€ì(€½¹ÍÐ¥Ñ¡Õ‰!É•˜€ô¥Ñ¡Õˆ€üÍ…™•UÉ°¡¥Ñ¡Õˆ¹ÕÉ°¤€è€œœì(€½¹ÍÐÙ¥ÍÕ…°€ô¥Ñ¡Õ‰!É•˜(€€€€ü€ñ„…É¥„µ±…‰•°ôˆ‘í•Í…Á•!Ñµ°¡Ð¹½Á•¹I•Á½É¥„¹É•Á±…” íÑ¥Ñ±•ôœ°Ñ¥Ñ±”¤¥ôˆ±…ÍÌô‰Ý•ˆµÁÉ½©•Ðµ¥µ…”ˆ¡É•˜ôˆ‘í•Í…Á•!Ñµ°¡¥Ñ¡Õ‰!É•˜¥ôˆÉ•°ô‰¹½½Á•¹•È¹½É•™•ÉÉ•ÈˆÑ…É•Ðô‰}‰±…¹¬ˆø‘í¥µ…•%¹¹•Éôð½„ù€(€€€€è€ñ‘¥Ø±…ÍÌô‰Ý•ˆµÁÉ½©•Ðµ¥µ…”ˆø‘í¥µ…•%¹¹•Éôð½‘¥Øù€ì(€½¹ÍÐÑ…Ì€ôÉ•¹‘•ÉQ…Ì¡ÁÉ½©•Ð¹Ñ…Ì°±…¹Õ…”¤¹É•Á±…” Ñ…œµ±¥ÍÐœ°€Ý•ˆµÁÉ½©•ÐµÑ…Ìœ¤ì(€½¹ÍÐ±¥¹­Í!Ñµ°€ôÉ•¹‘•É1¥¹­Ì¡±¥¹­Ì°±…¹Õ…”¤ì(€É•ÑÕÉ¸€ñ…ÉÑ¥±”±…ÍÌô‰Ý•ˆµÁÉ½©•Ðµ…Éˆø(€€€€€€€€‘íÙ¥ÍÕ…±ô(€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ý•ˆµÁÉ½©•Ðµ½¹Ñ•¹Ðˆø(€€€€€€€€€€‘í…Ñ•½Éä€ü€ñÍÁ…¸±…ÍÌô‰Ý•ˆµÁÉ½©•Ðµ…Ñ•½Éäˆø‘í™½Éµ…ÑQ•áÐ¡…Ñ•½Éä°±…¹Õ…”¥ôð½ÍÁ…¸ù€€è€œô(€€€€€€€€€€ñ Ìø‘í™½Éµ…ÑQ•áÐ¡Ñ¥Ñ±”°±…¹Õ…”¥ôð½ Ìø(€€€€€€€€€€ñÀø‘í™½Éµ…ÑQ•áÐ¡‘•ÍÉ¥ÁÑ¥½¸°±…¹Õ…”¥ôð½Àø(€€€€€€€€€€‘íÑ…Íô(€€€€€€€€€€‘í±¥¹­Í!Ñµ°€ü€ñ‘¥Ø±…ÍÌô‰Ý•ˆµÁÉ½©•Ðµ±¥¹­Ìˆø‘í±¥¹­Í!Ñµ±ôð½‘¥Øù€€è€œô(€€€€€€€€ð½‘¥Øø(€€€€€€ð½…ÉÑ¥±”ù€ì)ô()™Õ¹Ñ¥½¸É•¹‘•ÉM­¥±±A…¹•°¡É½ÕÀ°¥¹‘•à°±…¹Õ…”¤ì(€½¹ÍÐ¥Ñ•µÌ€ôÉÉ…ä¹¥ÍÉÉ…ä¡É½ÕÀ¹¥Ñ•µÌ¤€üÉ½ÕÀ¹¥Ñ•µÌ¹™¥±Ñ•È¡	½½±•…¸¤€èmtì(€É•ÑÕÉ¸€ñ‘¥Ø±…ÍÌô‰Í­¥±°µÁ…¹•°ˆøñÍÁ…¸±…ÍÌô‰Í­¥±°µ¹Õµ‰•Èˆø‘íMÑÉ¥¹œ¡¥¹‘•à€¬€Ä¤¹Á…‘MÑ…ÉÐ È°€œÀœ¥ôð½ÍÁ…¸ø(€€€€€€€€ñ Ìø‘í™½Éµ…ÑQ•áÐ¡Á¥­¥•±¡É½ÕÀ¹Ñ¥Ñ±”°±…¹Õ…”¤°±…¹Õ…”¥ôð½ Ìø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰Í­¥±°µ¥Ñ•µÌˆø‘í¥Ñ•µÌ¹µ…À ¡¥Ñ•´¤€ôø€ñÍÁ…¸ø‘í™½Éµ…ÑQ•áÐ¡Á¥­¥•±¡¥Ñ•´°±…¹Õ…”¤°±…¹Õ…”¥ôð½ÍÁ…¸ù€¤¹©½¥¸ œœ¥ôð½‘¥Øø(€€€€€€ð½‘¥Øù€ì)ô()™Õ¹Ñ¥½¸Á½ÉÑ™½±¥½QåÁ•Ì ¤ì(€½¹ÍÐÕÍÑ½´€ôÉÉ…ä¹¥ÍÉÉ…ä¡Á½ÉÑ™½±¥½…Ñ„€˜˜Á½ÉÑ™½±¥½…Ñ„¹ÑåÁ•Ì¤(€€€€üÁ½ÉÑ™½±¥½…Ñ„¹ÑåÁ•Ì¹™¥±Ñ•È ¡ÑåÁ”¤€ôøÑåÁ”€˜˜ÑåÁ”¹¥¤(€€€€èmtì(€½¹ÍÐÉ•ÍÕ±Ð€ôÕÍÑ½´¹±•¹Ñ €üÕÍÑ½´¹Í±¥” ¤€èU1Q}QeAL¹Í±¥” ¤ì(€U1Q}QeAL¹™½É…  ¡™…±±‰…¬¤€ôøì(€€€¥˜€ …É•ÍÕ±Ð¹Í½µ” ¡ÑåÁ”¤€ôøÑåÁ”¹¥€ôôô™…±±‰…¬¹¥ñðÑåÁ”¹‰Õ¥±Ñ¥¸€ôôô™…±±‰…¬¹‰Õ¥±Ñ¥¸¤¤ì(€€€€€É•ÍÕ±Ð¹ÁÕÍ ¡™…±±‰…¬¤ì(€€€ô(€ô¤ì(€É•ÑÕÉ¸É•ÍÕ±Ðì)ô()™Õ¹Ñ¥½¸É•¹‘•ÉÕÍÑ½µQåÁ•M•Ñ¥½¹Ì¡ÁÉ½©•ÑÌ°ÑåÁ•Ì°±…¹Õ…”¤ì(€½¹ÍÐ½¹Ñ…¥¹•È€ô‘½Õµ•¹Ð¹ÅÕ•ÉåM•±•Ñ½È œÕÍÑ½´µÑåÁ”µÍ•Ñ¥½¹Ìœ¤ì(€¥˜€ …½¹Ñ…¥¹•È¤É•ÑÕÉ¸ì(€½¹ÍÐÕÍÑ½´€ôÑåÁ•Ì¹™¥±Ñ•È ¡ÑåÁ”¤€ôøÑåÁ”¹‰Õ¥±Ñ¥¸€„ôô€ÁÉ½©•ÑÌœ€˜˜ÑåÁ”¹‰Õ¥±Ñ¥¸€„ôô€Ý•ˆœ¤ì(€½¹Ñ…¥¹•È¹¥¹¹•É!Q50€ôÕÍÑ½´¹µ…À ¡ÑåÁ”¤€ôøì(€€€½¹ÍÐ¥Ñ•µÌ€ôÁÉ½©•ÑÌ¹™¥±Ñ•È ¡ÁÉ½©•Ð¤€ôøÁÉ½©•Ð€˜˜ÁÉ½©•Ð¹­¥¹€ôôôÑåÁ”¹¥¤ì(€€€¥˜€ …¥Ñ•µÌ¹±•¹Ñ ¤É•ÑÕÉ¸€œœì(€€€½¹ÍÐ±…å½ÕÐ€ôÑåÁ”¹±…å½ÕÐ€ôôô€Ý•ˆœ€ü€Ý•ˆœ€è€•¹¥¹••É¥¹œœì(€€€½¹ÍÐ•å•‰É½Ü€ôÁ¥­¥•±¡ÑåÁ”¹•å•‰É½Ü°±…¹Õ…”¤ì(€€€½¹ÍÐ¡•…‘¥¹œ€ôÁ¥­¥•±¡ÑåÁ”¹¡•…‘¥¹œ°±…¹Õ…”¤ñðÁ¥­¥•±¡ÑåÁ”¹±…‰•°°±…¹Õ…”¤ñðÑåÁ”¹¥ì(€€€½¹ÍÐ‘•ÍÉ¥ÁÑ¥½¸€ôÁ¥­¥•±¡ÑåÁ”¹‘•ÍÉ¥ÁÑ¥½¸°±…¹Õ…”¤ì(€€€½¹ÍÐÉ¥‘±…ÍÌ€ô±…å½ÕÐ€ôôô€Ý•ˆœ€ü€Ý•ˆµÁÉ½©•ÑÌµÉ¥œ€è€ÁÉ½©•ÐµÉ¥œì(€€€½¹ÍÐ…É‘Ì€ô¥Ñ•µÌ¹µ…À ¡ÁÉ½©•Ð¤€ôø€ (€€€€€±…å½ÕÐ€ôôô€Ý•ˆœ€üÉ•¹‘•É]•‰…É¡ÁÉ½©•Ð°±…¹Õ…”¤€èÉ•¹‘•É¹¥¹••É¥¹…É¡ÁÉ½©•Ð°±…¹Õ…”¤(€€€€¤¤¹©½¥¸ œœ¤ì(€€€É•ÑÕÉ¸€ñÍ•Ñ¥½¸±…ÍÌô‰Í•Ñ¥½¸½¹Ñ…¥¹•ÈÕÍÑ½´µÑåÁ”µÍ•Ñ¥½¸ˆ¥ô‰ÑåÁ”´‘íÍ…™•%¡ÑåÁ”¹¥°€ÑåÁ”œ¥ôˆ‘…Ñ„µÁÉ½©•ÐµÑåÁ”ôˆ‘í•Í…Á•!Ñµ°¡ÑåÁ”¹¥¥ôˆø(€€€€€€ñ‘¥Ø±…ÍÌô‰Í•Ñ¥½¸µ¡•…‘¥¹œˆø(€€€€€€€€‘í•å•‰É½Ü€ü€ñÀ±…ÍÌô‰•å•‰É½Üˆø‘í™½Éµ…ÑQ•áÐ¡•å•‰É½Ü°±…¹Õ…”¥ôð½Àù€€è€œô(€€€€€€€€ñ Èø‘í™½Éµ…ÑQ•áÐ¡¡•…‘¥¹œ°±…¹Õ…”¥ôð½ Èø(€€€€€€€€‘í‘•ÍÉ¥ÁÑ¥½¸€ü€ñÀ±…ÍÌô‰Í•Ñ¥½¸µ‘•ÍÉ¥ÁÑ¥½¸ˆø‘í™½Éµ…ÑQ•áÐ¡‘•ÍÉ¥ÁÑ¥½¸°±…¹Õ…”¥ôð½Àù€€è€œô(€€€€€€ð½‘¥Øø(€€€€€€ñ‘¥Ø±…ÍÌôˆ‘íÉ¥‘±…ÍÍôˆø‘í…É‘Íôð½‘¥Øø(€€€€ð½Í•Ñ¥½¸ù€ì(€ô¤¹©½¥¸ œœ¤ì)ô()™Õ¹Ñ¥½¸É•¹‘•ÉA½ÉÑ™½±¥¼ ¤ì(€¥˜€ …Á½ÉÑ™½±¥½…Ñ„¤É•ÑÕÉ¸ì(€½¹ÍÐ±…¹Õ…”€ôÕÉÉ•¹Ñ1…¹Õ…”ì(€½¹ÍÐÁÉ½©•ÑÌ€ôÉÉ…ä¹¥ÍÉÉ…ä¡Á½ÉÑ™½±¥½…Ñ„¹ÁÉ½©•ÑÌ¤€üÁ½ÉÑ™½±¥½…Ñ„¹ÁÉ½©•ÑÌ€èmtì(€½¹ÍÐÑåÁ•Ì€ôÁ½ÉÑ™½±¥½QåÁ•Ì ¤ì(€½¹ÍÐ•¹¥¹••É¥¹QåÁ”€ôÑåÁ•Ì¹™¥¹ ¡ÑåÁ”¤€ôøÑåÁ”¹‰Õ¥±Ñ¥¸€ôôô€ÁÉ½©•ÑÌœñðÑåÁ”¹¥€ôôô€•¹¥¹••É¥¹œœ¤ñðU1Q}QeAMlÁtì(€½¹ÍÐÝ•‰QåÁ”€ôÑåÁ•Ì¹™¥¹ ¡ÑåÁ”¤€ôøÑåÁ”¹‰Õ¥±Ñ¥¸€ôôô€Ý•ˆœñðÑåÁ”¹¥€ôôô€Ý•ˆœ¤ñðU1Q}QeAMlÅtì(€½¹ÍÐ•¹¥¹••É¥¹œ€ôÁÉ½©•ÑÌ¹™¥±Ñ•È ¡ÁÉ½©•Ð¤€ôøÁÉ½©•Ð€˜˜ÁÉ½©•Ð¹­¥¹€ôôô•¹¥¹••É¥¹QåÁ”¹¥¤ì(€½¹ÍÐÝ•ˆ€ôÁÉ½©•ÑÌ¹™¥±Ñ•È ¡ÁÉ½©•Ð¤€ôøÁÉ½©•Ð€˜˜ÁÉ½©•Ð¹­¥¹€ôôôÝ•‰QåÁ”¹¥¤ì(€½¹ÍÐÍ­¥±±Ì€ôÉÉ…ä¹¥ÍÉÉ…ä¡Á½ÉÑ™½±¥½…Ñ„¹Í­¥±±Ì¤€üÁ½ÉÑ™½±¥½…Ñ„¹Í­¥±±Ì€èmtì(€½¹ÍÐ•¹¥¹••É¥¹É¥€ô‘½Õµ•¹Ð¹ÅÕ•ÉåM•±•Ñ½È œ•¹¥¹••É¥¹œµÉ¥œ¤ì(€½¹ÍÐÝ•‰É¥€ô‘½Õµ•¹Ð¹ÅÕ•ÉåM•±•Ñ½È œÝ•ˆµÉ¥œ¤ì(€½¹ÍÐÍ­¥±±ÍÉ¥€ô‘½Õµ•¹Ð¹ÅÕ•ÉåM•±•Ñ½È œÍ­¥±±ÌµÉ¥œ¤ì(€¥˜€¡•¹¥¹••É¥¹É¥¤•¹¥¹••É¥¹É¥¹¥¹¹•É!Q50€ô•¹¥¹••É¥¹œ¹µ…À ¡ÁÉ½©•Ð¤€ôøÉ•¹‘•É¹¥¹••É¥¹…É¡ÁÉ½©•Ð°±…¹Õ…”¤¤¹©½¥¸ œœ¤ì(€¥˜€¡Ý•‰É¥¤Ý•‰É¥¹¥¹¹•É!Q50€ôÝ•ˆ¹µ…À ¡ÁÉ½©•Ð¤€ôøÉ•¹‘•É]•‰…É¡ÁÉ½©•Ð°±…¹Õ…”¤¤¹©½¥¸ œœ¤ì(€¥˜€¡Í­¥±±ÍÉ¥¤Í­¥±±ÍÉ¥¹¥¹¹•É!Q50€ôÍ­¥±±Ì¹µ…À ¡É½ÕÀ°¥¹‘•à¤€ôøÉ•¹‘•ÉM­¥±±A…¹•°¡É½ÕÀ°¥¹‘•à°±…¹Õ…”¤¤¹©½¥¸ œœ¤ì(€É•¹‘•ÉÕÍÑ½µQåÁ•M•Ñ¥½¹Ì¡ÁÉ½©•ÑÌ°ÑåÁ•Ì°±…¹Õ…”¤ì(€É•¹‘•ÉAÉ½©•Ñ½Õ¹Ð¡•¹¥¹••É¥¹œ¹±•¹Ñ °±…¹Õ…”¤ì(€‰¥¹‘AÉ½©•ÑQ½±•Ì ¤ì)ô()…Íå¹Œ™Õ¹Ñ¥½¸±½…‘A½ÉÑ™½±¥½…Ñ„ ¤ì(€ÑÉäì(€€€½¹ÍÐÉ•ÍÁ½¹Í”€ô…Ý…¥Ð™•Ñ ¡Q}UI0°ì…¡”è€¹¼µÍÑ½É”œô¤ì(€€€¥˜€ …É•ÍÁ½¹Í”¹½¬¤É•ÑÕÉ¸ì(€€€½¹ÍÐ‘…Ñ„€ô…Ý…¥ÐÉ•ÍÁ½¹Í”¹©Í½¸ ¤ì(€€€¥˜€ …‘…Ñ„ñð€…ÉÉ…ä¹¥ÍÉÉ…ä¡‘…Ñ„¹ÁÉ½©•ÑÌ¤ñð€…ÉÉ…ä¹¥ÍÉÉ…ä¡‘…Ñ„¹Í­¥±±Ì¤¤É•ÑÕÉ¸ì(€€€Á½ÉÑ™½±¥½…Ñ„€ô‘…Ñ„ì(€€€É•¹‘•ÉA½ÉÑ™½±¥¼ ¤ì(€ô…Ñ €¡•ÉÉ½È¤ì€¼¨­••ÀÍÑ…Ñ¥Œ™…±±‰…¬½¹Ñ•¹Ð€¨¼ô)ô)±½…‘A½ÉÑ™½±¥½…Ñ„ ¤ì((¼¨MI=10IY09%5Q%=9L€¨¼)½¹ÍÐÍ•Ñ¥½¹Ì€ô‘½Õµ•¹Ð¹ÅÕ•ÉåM•±•Ñ½É±° œ¹Í•Ñ¥½¸°€¹ÁÉ½½˜µÍÑÉ¥À°€¹½¹Ñ…Ðµ¥¹¹•Èœ¤ì)¥˜€ %¹Ñ•ÉÍ•Ñ¥½¹=‰Í•ÉÙ•Èœ¥¸Ý¥¹‘½Ü€˜˜€…Ý¥¹‘½Ü¹µ…Ñ¡5•‘¥„ œ¡ÁÉ•™•ÉÌµÉ•‘Õ•µµ½Ñ¥½¸èÉ•‘Õ”¤œ¤¹µ…Ñ¡•Ì¤ì(€½¹ÍÐ½‰Í•ÉÙ•È€ô¹•Ü%¹Ñ•ÉÍ•Ñ¥½¹=‰Í•ÉÙ•È ¡•¹ÑÉ¥•Ì¤€ôøì(€€€•¹ÑÉ¥•Ì¹™½É…  ¡•¹ÑÉä¤€ôøì(€€€€€¥˜€¡•¹ÑÉä¹¥Í%¹Ñ•ÉÍ•Ñ¥¹œ¤ì(€€€€€€€•¹ÑÉä¹Ñ…É•Ð¹±…ÍÍ1¥ÍÐ¹…‘ ¥ÌµÙ¥Í¥‰±”œ¤ì(€€€€€€€½‰Í•ÉÙ•È¹Õ¹½‰Í•ÉÙ”¡•¹ÑÉä¹Ñ…É•Ð¤ì(€€€€€ô(€€€ô¤ì(€ô°ìÑ¡É•Í¡½±è€À¸Ààô¤ì(€Í•Ñ¥½¹Ì¹™½É…  ¡Í•Ñ¥½¸¤€ôøì(€€€Í•Ñ¥½¸¹±…ÍÍ1¥ÍÐ¹…‘ É•Ù•…°œ¤ì(€€€½‰Í•ÉÙ•È¹½‰Í•ÉÙ”¡Í•Ñ¥½¸¤ì(€ô¤ì)ô(((¼¨=Ad5%0	UQQ=8€¨¼)½¹ÍÐ½Áå	ÕÑÑ½¸€ô‘½Õµ•¹Ð¹ÅÕ•ÉåM•±•Ñ½È œ¹½Áäµ•µ…¥°œ¤ì)¥˜€¡½Áå	ÕÑÑ½¸¤ì(€±•Ð½ÁåI•Í•ÑQ¥µ•È€ô¹Õ±°ì(€½Áå	ÕÑÑ½¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°…Íå¹Œ€ ¤€ôøì(€€€½¹ÍÐ•µ…¥°€ô½Áå	ÕÑÑ½¸¹‘…Ñ…Í•Ð¹½Áäñð€œœì(€€€½¹ÍÐÐ€ôÑÉ…¹Í±…Ñ¥½¹ÍmÕÉÉ•¹Ñ1…¹Õ…•tì(€€€ÑÉäì(€€€€€¥˜€¡¹…Ù¥…Ñ½È¹±¥Á‰½…É€˜˜Ý¥¹‘½Ü¹¥ÍM•ÕÉ•½¹Ñ•áÐ¤ì(€€€€€€€…Ý…¥Ð¹…Ù¥…Ñ½È¹±¥Á‰½…É¹ÝÉ¥Ñ•Q•áÐ¡•µ…¥°¤ì(€€€€€ô•±Í”ì(€€€€€€€½¹ÍÐ™¥•±€ô‘½Õµ•¹Ð¹É•…Ñ•±•µ•¹Ð Ñ•áÑ…É•„œ¤ì(€€€€€€€™¥•±¹Ù…±Õ”€ô•µ…¥°ì(€€€€€€€™¥•±¹Í•ÑÑÑÉ¥‰ÕÑ” É•…‘½¹±äœ°€œœ¤ì(€€€€€€€™¥•±¹ÍÑå±”¹Á½Í¥Ñ¥½¸€ô€™¥á•œì(€€€€€€€™¥•±¹ÍÑå±”¹½Á…¥Ñä€ô€œÀœì(€€€€€€€‘½Õµ•¹Ð¹‰½‘ä¹…ÁÁ•¹‘¡¥±¡™¥•±¤ì(€€€€€€€™¥•±¹Í•±•Ð ¤ì(€€€€€€€‘½Õµ•¹Ð¹•á•½µµ…¹ ½Áäœ¤ì(€€€€€€€™¥•±¹É•µ½Ù” ¤ì(€€€€€ô(€€€€€½Áå	ÕÑÑ½¸¹Ñ•áÑ½¹Ñ•¹Ð€ôÐ¹½Á¥•ì(€€€€€½¹ÍÐÍÑ…ÑÕÌ€ô‘½Õµ•¹Ð¹ÅÕ•ÉåM•±•Ñ½È œ½ÁäµÍÑ…ÑÕÌœ¤ì(€€€€€¥˜€¡ÍÑ…ÑÕÌ¤ÍÑ…ÑÕÌ¹Ñ•áÑ½¹Ñ•¹Ð€ôÐ¹½Á¥•ì(€€€€€±•…ÉQ¥µ•½ÕÐ¡½ÁåI•Í•ÑQ¥µ•È¤ì(€€€€€½ÁåI•Í•ÑQ¥µ•È€ôÍ•ÑQ¥µ•½ÕÐ  ¤€ôøì(€€€€€€€½Áå	ÕÑÑ½¸¹Ñ•áÑ½¹Ñ•¹Ð€ôÐ¹½Áåµ…¥°ì(€€€€€€€¥˜€¡ÍÑ…ÑÕÌ¤ÍÑ…ÑÕÌ¹Ñ•áÑ½¹Ñ•¹Ð€ô€œœì(€€€€€ô°€ÈÈÀÀ¤ì(€€€ô…Ñ €¡•ÉÉ½È¤ì€¼¨±¥Á‰½…ÉÕ¹…Ù…¥±…‰±”€¨¼ô(€ô¤ì)ô(LbµÊ{

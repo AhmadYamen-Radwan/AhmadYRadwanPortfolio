@@ -85,6 +85,7 @@
 
     <div class="tabs" role="tablist" aria-label="Content type">
       <button class="tab is-active" id="tab-btn-projects" type="button" role="tab" aria-selected="true" aria-controls="tab-projects" data-tab="projects">Projects</button>
+      <button class="tab" id="tab-btn-types" type="button" role="tab" aria-selected="false" aria-controls="tab-types" data-tab="types">Project types</button>
       <button class="tab" id="tab-btn-skills" type="button" role="tab" aria-selected="false" aria-controls="tab-skills" data-tab="skills">Skills</button>
     </div>
 
@@ -92,12 +93,27 @@
       <div class="section-head">
         <div>
           <h3>Projects <span class="count" id="project-count"></span></h3>
-          <p class="hint">Engineering and web projects appear in the same order as this list.</p>
+          <p class="hint">Projects are grouped by type on the public page, in the order of that type list.</p>
         </div>
         <button class="btn btn-primary" id="add-project-btn" type="button">+ Add project</button>
       </div>
+      <label class="field search-field">Search projects
+        <input id="project-search" type="search" placeholder="Title, tag, or type..."/>
+      </label>
       <div class="item-list" id="project-list"></div>
       <p class="empty" id="project-empty" hidden>No projects yet. Add your first one.</p>
+    </section>
+
+    <section class="tab-panel" id="tab-types" role="tabpanel" aria-labelledby="tab-btn-types" hidden>
+      <div class="section-head">
+        <div>
+          <h3>Project types <span class="count" id="type-count"></span></h3>
+          <p class="hint">Add custom sections such as design, software, or research. Each type gets its own public section and card layout.</p>
+        </div>
+        <button class="btn btn-primary" id="add-type-btn" type="button">+ Add type</button>
+      </div>
+      <div class="item-list" id="type-list"></div>
+      <p class="empty" id="type-empty" hidden>No project types yet. Add one to organize your work.</p>
     </section>
 
     <section class="tab-panel" id="tab-skills" role="tabpanel" aria-labelledby="tab-btn-skills" hidden>
@@ -123,14 +139,18 @@
     <form id="project-form">
       <div class="form-grid">
         <label class="field">Project type
-          <select id="p-kind">
-            <option value="engineering">Engineering / robotics</option>
-            <option value="web">Web project</option>
-          </select>
+          <select id="p-kind"></select>
         </label>
         <label class="field">Image path or URL
           <input id="p-image" required placeholder="assets/images/project.webp"/>
         </label>
+        <label class="field">Upload image to GitHub (optional, max 5 MB)
+          <input id="p-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"/>
+        </label>
+        <p class="hint full" id="p-image-status" role="status"></p>
+        <div class="image-preview-wrap full" id="p-image-preview-wrap" hidden>
+          <img id="p-image-preview" alt="Selected project image preview"/>
+        </div>
         <label class="field">Image alt (English)
           <input id="p-alt-en" placeholder="Project preview"/>
         </label>
@@ -253,6 +273,54 @@
       <div class="modal-actions">
         <button class="btn btn-ghost" id="cancel-skill-btn" type="button">Cancel</button>
         <button class="btn btn-primary" type="submit">Save group</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="type-modal" role="dialog" aria-modal="true" aria-labelledby="type-modal-title" hidden>
+  <div class="modal-card panel">
+    <div class="modal-head">
+      <h3 id="type-modal-title">Add project type</h3>
+      <button class="icon-btn" id="close-type-modal" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="type-form">
+      <div class="form-grid">
+        <label class="field">Type name (English) *
+          <input id="t-label-en" required placeholder="Design"/>
+        </label>
+        <label class="field">Type name (Arabic)
+          <input id="t-label-ar" dir="auto" placeholder="تصميم"/>
+        </label>
+        <label class="field">Card layout
+          <select id="t-layout">
+            <option value="engineering">Engineering-style card</option>
+            <option value="web">Web-style card</option>
+          </select>
+        </label>
+        <label class="field">Eyebrow (English)
+          <input id="t-eyebrow-en" placeholder="OTHER WORK"/>
+        </label>
+        <label class="field">Eyebrow (Arabic)
+          <input id="t-eyebrow-ar" dir="auto" placeholder="أعمال أخرى"/>
+        </label>
+        <label class="field full">Section heading (English)
+          <input id="t-heading-en" placeholder="Design projects"/>
+        </label>
+        <label class="field full">Section heading (Arabic)
+          <input id="t-heading-ar" dir="auto" placeholder="مشاريع التصميم"/>
+        </label>
+        <label class="field full">Section description (English)
+          <textarea id="t-desc-en" rows="2"></textarea>
+        </label>
+        <label class="field full">Section description (Arabic)
+          <textarea id="t-desc-ar" dir="auto" rows="2"></textarea>
+        </label>
+        <p class="hint full">Built-in Engineering and Web types keep their original public sections; only their labels are used in the editor.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancel-type-btn" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save type</button>
       </div>
     </form>
   </div>

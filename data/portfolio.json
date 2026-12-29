@@ -1,5 +1,19 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "types": [
+    {
+      "id": "engineering",
+      "label": { "en": "Engineering", "ar": "هندسة" },
+      "layout": "engineering",
+      "builtin": "projects"
+    },
+    {
+      "id": "web",
+      "label": { "en": "Web", "ar": "ويب" },
+      "layout": "web",
+      "builtin": "web"
+    }
+  ],
   "projects": [
     {
       "id": "attendance-robot",
