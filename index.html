@@ -35,6 +35,7 @@
   "sameAs": ["https://www.linkedin.com/in/ahmad-radwan-85393b20b", "https://github.com/AhmadYamen-Radwan"]
 }
 </script>
+<link href="assets/fonts/space-grotesk-latin.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
 <link href="style.css" rel="stylesheet"/>
 <script defer="" src="script.js"></script>
 <link href="assets/images/ay-logo.svg" rel="icon" type="image/svg+xml"/>
@@ -77,6 +78,14 @@
 <a class="button button-primary" data-i18n="exploreProjects" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
 <a class="button button-secondary cv-link" data-i18n="downloadCV" download="" href="assets/Ahmad-Yamen-Radwan.pdf">Download CV <span aria-hidden="true">↓</span></a>
 </div>
+<div class="signal-wrap">
+<p class="signal-caption" data-i18n="signalCaption">HOW I BUILD</p>
+<ol aria-label="From sensors to interfaces" class="signal-path" data-i18n-aria="signalPathAria">
+<li><span class="signal-node">01</span><span data-i18n="signalOne">Sensors &amp; microcontrollers</span></li>
+<li><span class="signal-node">02</span><span data-i18n="signalTwo">Vision &amp; control logic</span></li>
+<li><span class="signal-node">03</span><span data-i18n="signalThree">Interfaces &amp; web</span></li>
+</ol>
+</div>
 <div class="social-links">
 <a aria-label="LinkedIn profile" href="https://www.linkedin.com/in/ahmad-radwan-85393b20b">LinkedIn ↗</a>
 <a aria-label="GitHub profile" href="https://github.com/AhmadYamen-Radwan">GitHub ↗</a>
@@ -107,7 +116,7 @@
 <div><strong>92%</strong><span data-i18n="proofOne">Face recognition accuracy<br/>in thesis project</span></div>
 <div><strong>2</strong><span data-i18n="proofTwo">Robotics projects<br/>completed during studies</span></div>
 <div><strong>50+</strong><span data-i18n="proofThree">Computers repaired<br/>in hardware support role</span></div>
-<div><strong>2</strong><span data-i18n="proofFour">Technical worlds<br/>engineering + web</span></div>
+<div><strong>2</strong><span data-i18n="proofFour">WordPress sites<br/>delivered</span></div>
 </section>
 <section class="section container" id="about">
 <div class="section-heading">
@@ -142,6 +151,29 @@
 </div>
 </div>
 </section>
+<section aria-labelledby="journey-heading" class="section container" id="journey">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="journeyEyebrow">BACKGROUND</p>
+<h2 data-i18n="journeyHeading" id="journey-heading">Education &amp; training <span class="gradient-text">at a glance.</span></h2>
+</div>
+<ol class="journey-list">
+<li class="journey-item">
+<span class="journey-date" data-i18n="journeyOneDate">October 2021 - June 2026</span>
+<h3 data-i18n="journeyOneTitle">Bachelor in Electrical and Mechanical Engineering</h3>
+<p data-i18n="journeyOneDetail">Major in Mechatronics Engineering · Latakia University</p>
+</li>
+<li class="journey-item">
+<span class="journey-date" data-i18n="journeyTwoDate">During studies</span>
+<h3 data-i18n="journeyTwoTitle">Robotics projects</h3>
+<p data-i18n="journeyTwoDetail">Attendance Tracking Robot (thesis) and StoreBot delivery robot</p>
+</li>
+<li class="journey-item">
+<span class="journey-date" data-i18n="journeyThreeDate">September 2026 - December 2026</span>
+<h3 data-i18n="journeyThreeTitle">WordPress Website Development</h3>
+<p data-i18n="journeyThreeDetail">Dollani Bootcamp · WordPress, Elementor, WooCommerce, ACF and CSS</p>
+</li>
+</ol>
+</section>
 <section class="section container" id="projects">
 <div class="section-heading heading-row">
 <div>
@@ -163,6 +195,19 @@
               with an ESP32-CAM + OpenFace pipeline, and logs attendance with timestamps.</p>
 <div class="tag-list"><span>ESP32-CAM</span><span>Python</span><span>OpenFace</span><span>Computer
                 Vision</span></div>
+<figure class="arch">
+<figcaption data-i18n="archCaption">System architecture</figcaption>
+<div class="arch-row">
+<span class="arch-node vis">ESP32-CAM</span><span aria-hidden="true" class="arch-arrow">→</span>
+<span class="arch-node">SSD + OpenFace</span><span aria-hidden="true" class="arch-arrow">→</span>
+<span class="arch-node">JSON attendance log</span>
+</div>
+<div class="arch-row">
+<span class="arch-node hw">Arduino Uno</span><span aria-hidden="true" class="arch-arrow">→</span>
+<span class="arch-node">TCRT5000 · HC-SR04</span><span aria-hidden="true" class="arch-arrow">→</span>
+<span class="arch-node hw">L298D motors</span>
+</div>
+</figure>
 <div class="project-details">
 <button aria-controls="project-overview-1" aria-expanded="false" class="project-details-toggle" data-i18n="projectOverview1" type="button">
                 Project overview <span aria-hidden="true" class="project-details-icon">＋</span>
@@ -197,6 +242,18 @@
               database, with GPS navigation, obstacle avoidance, and RFID access control.</p>
 <div class="tag-list"><span>ESP32</span><span>Arduino Mega</span><span>GPS (NEO)</span><span>RFID</span>
 </div>
+<figure class="arch">
+<figcaption data-i18n="archCaption">System architecture</figcaption>
+<div class="arch-row">
+<span class="arch-node vis">Web page + database</span><span aria-hidden="true" class="arch-arrow">→</span>
+<span class="arch-node">ESP32</span><span aria-hidden="true" class="arch-arrow">→</span>
+<span class="arch-node hw">Arduino Mega</span><span aria-hidden="true" class="arch-arrow">→</span>
+<span class="arch-node">Motors &amp; sensors</span>
+</div>
+<div class="arch-row">
+<span class="arch-node">RFID + servo</span><span class="arch-node">GPS (NEO)</span>
+</div>
+</figure>
 <div class="project-details">
 <button aria-controls="project-overview-2" aria-expanded="false" class="project-details-toggle" data-i18n="projectOverview2" type="button">
                 Project overview <span aria-hidden="true" class="project-details-icon">＋</span>
@@ -364,8 +421,8 @@
             development projects.</p>
 </div>
 <div class="contact-actions"><a class="button button-primary" data-i18n="emailMe" href="mailto:ahmad.yamen.radwan@gmail.com">Email
-            me ↗</a><a class="button button-secondary cv-link" data-i18n="downloadCV" download="" href="assets/Ahmad-Yamen-Radwan.pdf">Download CV
-            ↓</a><span>ahmad.yamen.radwan@gmail.com</span></div>
+            me ↗</a><button class="button button-secondary copy-email" data-copy="ahmad.yamen.radwan@gmail.com" data-i18n="copyEmail" type="button">Copy email</button><a class="button button-secondary cv-link" data-i18n="downloadCV" download="" href="assets/Ahmad-Yamen-Radwan.pdf">Download CV
+            ↓</a><span>ahmad.yamen.radwan@gmail.com</span><span aria-live="polite" class="sr-only" id="copy-status" role="status"></span></div>
 </div>
 </section>
 </main>

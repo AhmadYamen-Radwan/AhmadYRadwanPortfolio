@@ -9,7 +9,7 @@ const translations = {
     heroDescription: 'I build practical solutions at the intersection of hardware, software, and intelligent systems, from robotics projects to WordPress websites.',
     exploreProjects: 'Explore my projects <span aria-hidden="true">↗</span>', profileStatus: '<span class="status-dot"></span> Mechatronics Engineer', currentFocus: 'CURRENT FOCUS', focusHeading: 'Turning ideas into working systems.',
     focusOne: '<span class="focus-icon">01</span><span>Robotics &amp; computer vision</span>', focusTwo: '<span class="focus-icon">02</span><span>Controls &amp; industrial automation</span>', focusThree: '<span class="focus-icon">03</span><span>Websites built with WordPress</span>',
-    heroFooter: '<span>Latakia, Syria</span><span>Mechatronics · Web</span>', proofOne: 'Face recognition accuracy<br>in thesis project', proofTwo: 'Robotics projects<br>completed during studies', proofThree: 'Computers repaired<br>in hardware support role', proofFour: 'Technical worlds<br>engineering + web',
+    heroFooter: '<span>Latakia, Syria</span><span>Mechatronics · Web</span>', proofOne: 'Face recognition accuracy<br>in thesis project', proofTwo: 'Robotics projects<br>completed during studies', proofThree: 'Computers repaired<br>in hardware support role', proofFour: 'WordPress sites<br>delivered',
     aboutEyebrow: 'A LITTLE ABOUT ME', aboutHeading: 'Curious by nature.<br><span class="gradient-text">Practical by design.</span>', aboutLead: "I'm a Mechatronics Engineer, with hands-on experience in robotics, control systems, embedded development, and automation.",
     aboutDetail: 'My academic work brought together ESP32-CAM, computer vision, GPS, RFID, and control logic. Alongside engineering, I have experience with WordPress website development and enjoy making digital experiences clear and useful.',
     educationDegree: 'Bachelor in Electrical and Mechanical Engineering', educationMajor: 'Major in Mechatronics Engineering · Latakia University', educationDate: 'October 2021 - June 2026', wordpressDegree: 'WordPress Website Development', wordpressMajor: 'Dollani Bootcamp · WordPress, Elementor, WooCommerce, ACF and CSS', wordpressDate: 'September 2026 - December 2026',
@@ -23,6 +23,10 @@ const translations = {
     demoLink: 'View Demo <span aria-hidden="true">↗</span>', githubLink: 'GitHub <span aria-hidden="true">↗</span>', switchToArabic: 'Switch to Arabic', switchToEnglish: 'Switch to English',
     skillsEyebrow: 'TOOLKIT', skillsHeading: 'Skills I bring <span class="gradient-text">to the table.</span>', skillOne: 'Programming &amp; embedded', skillTwo: 'Robotics &amp; automation', skillThree: 'AI &amp; computer vision', skillFour: 'Web &amp; technical tools',
     contactEyebrow: 'HAVE A ROLE OR PROJECT IN MIND?', contactHeading: `Let's build something<br><span class="gradient-text">that works.</span>`, contactDescription: "I'm interested in entry-level opportunities in robotics, controls, and automation, as well as relevant web development projects.", emailMe: 'Email me <span aria-hidden="true">↗</span>', footerTagline: 'Designed to connect engineering with the digital world.', backToTop: 'Back to top ↑',
+    signalCaption: 'HOW I BUILD', signalOne: 'Sensors &amp; microcontrollers', signalTwo: 'Vision &amp; control logic', signalThree: 'Interfaces &amp; web', signalPathAria: 'From sensors to interfaces',
+    archCaption: 'System architecture',
+    journeyEyebrow: 'BACKGROUND', journeyHeading: 'Education &amp; training <span class="gradient-text">at a glance.</span>', journeyOneDate: 'October 2021 - June 2026', journeyOneTitle: 'Bachelor in Electrical and Mechanical Engineering', journeyOneDetail: 'Major in Mechatronics Engineering · Latakia University', journeyTwoDate: 'During studies', journeyTwoTitle: 'Robotics projects', journeyTwoDetail: 'Attendance Tracking Robot (thesis) and StoreBot delivery robot', journeyThreeDate: 'September 2026 - December 2026', journeyThreeTitle: 'WordPress Website Development', journeyThreeDetail: 'Dollani Bootcamp · WordPress, Elementor, WooCommerce, ACF and CSS',
+    copyEmail: 'Copy email', copied: 'Email copied ✓',
     mainNavigation: 'Main navigation', brandHome: 'Ahmad Yamen Radwan home', professionalFocus: 'Professional focus', profileAlt: 'Ahmad Yamen Radwan', attendanceAlt: 'Attendance tracking robot project', deliveryAlt: 'StoreBot delivery robot project'
   },
   ar: {
@@ -32,7 +36,7 @@ const translations = {
     heroDescription: 'أطوّر حلولاً عملية تجمع بين الأجهزة والبرمجيات والأنظمة الذكية، بدءاً من مشاريع الروبوتات وصولاً إلى مواقع ووردبريس.',
     exploreProjects: 'استكشف مشاريعي <span aria-hidden="true">↗</span>', profileStatus: '<span class="status-dot"></span> مهندس ميكاترونيك', currentFocus: 'مجالات التركيز الحالية', focusHeading: 'أحوّل الأفكار إلى أنظمة عملية.',
     focusOne: '<span class="focus-icon">01</span><span>الروبوتات والرؤية الحاسوبية</span>', focusTwo: '<span class="focus-icon">02</span><span>أنظمة التحكم والأتمتة الصناعية</span>', focusThree: '<span class="focus-icon">03</span><span>مواقع مبنية باستخدام ووردبريس</span>',
-    heroFooter: '<span>اللاذقية، سوريا</span><span>الميكاترونيك · الويب</span>', proofOne: 'دقة التعرّف على الوجوه<br>في مشروع التخرج', proofTwo: 'مشاريع روبوتات<br>أُنجزت خلال الدراسة', proofThree: 'حاسوب تم إصلاحه<br>ضمن الدعم الفني', proofFour: 'مجالان تقنيان<br>الهندسة والويب',
+    heroFooter: '<span>اللاذقية، سوريا</span><span>الميكاترونيك · الويب</span>', proofOne: 'دقة التعرّف على الوجوه<br>في مشروع التخرج', proofTwo: 'مشاريع روبوتات<br>أُنجزت خلال الدراسة', proofThree: 'حاسوب تم إصلاحه<br>ضمن الدعم الفني', proofFour: 'موقعا ووردبريس<br>تم تسليمهما',
     aboutEyebrow: 'نبذة مختصرة عني', aboutHeading: 'فضولي بطبيعتي.<br><span class="gradient-text">عملي في تصميم الحلول.</span>', aboutLead: 'أنا خريج هندسة الميكاترونيك من جامعة اللاذقية، وأهتم بالروبوتات وأنظمة التحكم وتطوير الأنظمة المضمنة والأتمتة.',
     aboutDetail: 'جمعت مشاريعي الأكاديمية بين ESP32-CAM والرؤية الحاسوبية ونظام تحديد المواقع GPS وتقنية RFID ومنطق التحكم. وإلى جانب الهندسة، لدي خبرة في تطوير مواقع ووردبريس وأستمتع بتصميم تجارب رقمية واضحة ومفيدة.',
     educationDegree: 'بكالوريوس في الهندسة الكهربائية والميكانيكية', educationMajor: 'اختصاص هندسة الميكاترونيك · جامعة اللاذقية', educationDate: 'أكتوبر 2021 - يونيو 2026', wordpressDegree: 'تطوير مواقع ووردبريس', wordpressMajor: 'معسكر دولاني التدريبي · WordPress وElementor وWooCommerce وACF وCSS', wordpressDate: 'سبتمبر 2026 - ديسمبر 2026',
@@ -46,6 +50,10 @@ const translations = {
     demoLink: 'عرض العرض التجريبي <span aria-hidden="true">↗</span>', githubLink: 'GitHub <span aria-hidden="true">↗</span>', switchToArabic: 'التبديل إلى العربية', switchToEnglish: 'التبديل إلى الإنجليزية',
     skillsEyebrow: 'مجموعة الأدوات', skillsHeading: 'المهارات التي <span class="gradient-text">أقدّمها.</span>', skillOne: 'البرمجة والأنظمة المضمنة', skillTwo: 'الروبوتات والأتمتة', skillThree: 'الذكاء الاصطناعي والرؤية الحاسوبية', skillFour: 'الويب والأدوات التقنية',
     contactEyebrow: 'هل لديك فرصة عمل أو مشروع؟', contactHeading: 'لنبنِ شيئاً<br><span class="gradient-text">يعمل بكفاءة.</span>', contactDescription: 'أهتم بالفرص الوظيفية للمبتدئين في الروبوتات وأنظمة التحكم والأتمتة، إضافة إلى مشاريع تطوير الويب ذات الصلة.', emailMe: 'راسلني عبر البريد <span aria-hidden="true">↗</span>', footerTagline: 'تصميم يربط الهندسة بالعالم الرقمي.', backToTop: 'العودة إلى الأعلى ↑',
+    signalCaption: 'كيف أبني أعمالي', signalOne: 'الحساسات والمتحكّمات الدقيقة', signalTwo: 'الرؤية ومنطق التحكم', signalThree: 'الواجهات والويب', signalPathAria: 'من الحساسات إلى الواجهات',
+    archCaption: 'بنية النظام',
+    journeyEyebrow: 'المسار المهني', journeyHeading: 'التعليم والتدريب <span class="gradient-text">في لمحة.</span>', journeyOneDate: 'أكتوبر 2021 - يونيو 2026', journeyOneTitle: 'بكالوريوس في الهندسة الكهربائية والميكانيكية', journeyOneDetail: 'اختصاص هندسة الميكاترونيك · جامعة اللاذقية', journeyTwoDate: 'خلال الدراسة', journeyTwoTitle: 'مشاريع الروبوتات', journeyTwoDetail: 'روبوت تتبّع الحضور (مشروع التخرج) وروبوت التوصيل StoreBot', journeyThreeDate: 'سبتمبر 2026 - ديسمبر 2026', journeyThreeTitle: 'تطوير مواقع ووردبريس', journeyThreeDetail: 'معسكر دولاني التدريبي · WordPress وElementor وWooCommerce وACF وCSS',
+    copyEmail: 'نسخ البريد الإلكتروني', copied: 'تم نسخ البريد ✓',
     mainNavigation: 'التنقّل الرئيسي', brandHome: 'الصفحة الرئيسية لأحمد يامن رضوان', professionalFocus: 'مجالات التركيز المهني', profileAlt: 'أحمد يامن رضوان', attendanceAlt: 'مشروع روبوت تتبّع الحضور', deliveryAlt: 'مشروع روبوت التوصيل StoreBot'
   }
 };
@@ -105,7 +113,8 @@ if (languageToggle) {
 /* Restore the language chosen on a previous visit */
 let savedLanguage = null;
 try { savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY); } catch (error) { /* storage unavailable */ }
-applyLanguage(savedLanguage === 'ar' ? 'ar' : 'en');
+const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+applyLanguage((requestedLanguage || savedLanguage) === 'ar' ? 'ar' : 'en');
 
 /* MOBILE NAVIGATION */
 const menuButton = document.querySelector('.menu-toggle');
@@ -150,5 +159,39 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   sections.forEach((section) => {
     section.classList.add('reveal');
     observer.observe(section);
+  });
+}
+
+
+/* COPY EMAIL BUTTON */
+const copyButton = document.querySelector('.copy-email');
+if (copyButton) {
+  let copyResetTimer = null;
+  copyButton.addEventListener('click', async () => {
+    const email = copyButton.dataset.copy || '';
+    const t = translations[currentLanguage];
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      copyButton.textContent = t.copied;
+      const status = document.querySelector('#copy-status');
+      if (status) status.textContent = t.copied;
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        copyButton.textContent = t.copyEmail;
+        if (status) status.textContent = '';
+      }, 2200);
+    } catch (error) { /* clipboard unavailable */ }
   });
 }
