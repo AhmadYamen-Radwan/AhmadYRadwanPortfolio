@@ -720,4 +720,570 @@ function parseArchitecture(enText, arText) {
       if (!enNode || !arNode) continue;
       const node = { label: bi(enNode.label, arNode.label) };
       const tone = enNode.tone || arNode.tone;
-      i­r‡^Ñ˜€¡Ñ½¹”¤¹½‘”¹Ñ½¹”€ôÑ½¹”ì(€€€€€¹½‘•Ì¹ÁÕÍ ¡¹½‘”¤ì(€€€ô(€€€¥˜€¡¹½‘•Ì¹±•¹Ñ ¤É½ÝÌ¹ÁÕÍ ¡¹½‘•Ì¤ì(€ô(€É•ÑÕÉ¸É½ÝÌì)ô()™Õ¹Ñ¥½¸¡…¹‘±•AÉ½©•ÑMÕ‰µ¥Ð¡•Ù•¹Ð¤ì(€•Ù•¹Ð¹ÁÉ•Ù•¹Ñ•™…Õ±Ð ¤ì(€¥˜€ …‘…Ñ„¤É•ÑÕÉ¸ì(€½¹ÍÐÙ…±Õ”€ô€¡Í•±•Ñ½È¤€ôøMÑÉ¥¹œ  ¡Í•±•Ñ½È¤€˜˜€¡Í•±•Ñ½È¤¹Ù…±Õ”¤ñð€œœ¤¹ÑÉ¥´ ¤ì(€½¹ÍÐÍ•±•Ñ•‘QåÁ”€ôÁÉ½©•ÑQåÁ”¡Ù…±Õ” œÀµ­¥¹œ¤¤ñð€¡‘…Ñ„¹ÑåÁ•Ì€˜˜‘…Ñ„¹ÑåÁ•ÍlÁt¤ñðU1Q}QeAMlÁtì(€½¹ÍÐ­¥¹€ôÍ•±•Ñ•‘QåÁ”¹¥ì(€½¹ÍÐ±…å½ÕÐ€ôÍ•±•Ñ•‘QåÁ”¹±…å½ÕÐ€ôôô€Ý•ˆœ€ü€Ý•ˆœ€è€•¹¥¹••É¥¹œœì(€½¹ÍÐÑåÁ•1…‰•±¸€ô™¥•±‘Q•áÐ¡Í•±•Ñ•‘QåÁ”¹±…‰•°°€•¸œ¤ñðÍ•±•Ñ•‘QåÁ”¹¥ì(€½¹ÍÐÑåÁ•1…‰•±È€ô™¥•±‘Q•áÐ¡Í•±•Ñ•‘QåÁ”¹±…‰•°°€…Èœ¤ñðÑåÁ•1…‰•±¸ì(€½¹ÍÐÑ¥Ñ±•¸€ôÙ…±Õ” œÀµÑ¥Ñ±”µ•¸œ¤ì(€½¹ÍÐÑ¥Ñ±•È€ôÙ…±Õ” œÀµÑ¥Ñ±”µ…Èœ¤ì(€½¹ÍÐ‘•Í¸€ôÙ…±Õ” œÀµ‘•ÍŒµ•¸œ¤ì(€½¹ÍÐ‘•ÍÈ€ôÙ…±Õ” œÀµ‘•ÍŒµ…Èœ¤ì(€¥˜€ …Ñ¥Ñ±•¸ñð€…‘•Í¸¤É•ÑÕÉ¸ì((€½¹ÍÐÑ…¹1¥ÍÐ€ôÁ…ÉÍ•1¥ÍÐ¡Ù…±Õ” œÀµÑ…Ìµ•¸œ¤¤ì(€½¹ÍÐÑ…É1¥ÍÐ€ôÁ…ÉÍ•1¥ÍÐ¡Ù…±Õ” œÀµÑ…Ìµ…Èœ¤¤ì(€½¹ÍÐÑ…Ì€ôÑ…¹1¥ÍÐ¹µ…À ¡•¸°¥¹‘•à¤€ôø€¡ì•¸°…ÈèÑ…É1¥ÍÑm¥¹‘•átñð•¸ô¤¤ì(€½¹ÍÐ±¥¹­Ì€ômtì(€½¹ÍÐ¥Ñ¡Õ‰UÉ°€ôÙ…±Õ” œÀµ¥Ñ¡Õˆœ¤ì(€½¹ÍÐ‘•µ½UÉ°€ôÙ…±Õ” œÀµ‘•µ¼œ¤ì(€¥˜€¡¥Ñ¡Õ‰UÉ°€˜˜€…¥Í!ÑÑÁUÉ°¡¥Ñ¡Õ‰UÉ°¤¤ì(€€€Í¡½ÝQ½…ÍÐ ¥Ñ!ÕˆUI0µÕÍÐÍÑ…ÉÐÝ¥Ñ ¡ÑÑÀè¼¼½È¡ÑÑÁÌè¼¼œ°ÑÉÕ”¤ì(€€€€ œÀµ¥Ñ¡Õˆœ¤¹™½ÕÌ ¤ì(€€€É•ÑÕÉ¸ì(€ô(€¥˜€¡‘•µ½UÉ°€˜˜€…¥Í!ÑÑÁUÉ°¡‘•µ½UÉ°¤¤ì(€€€Í¡½ÝQ½…ÍÐ •µ¼UI0µÕÍÐÍÑ…ÉÐÝ¥Ñ ¡ÑÑÀè¼¼½È¡ÑÑÁÌè¼¼œ°ÑÉÕ”¤ì(€€€€ œÀµ‘•µ¼œ¤¹™½ÕÌ ¤ì(€€€É•ÑÕÉ¸ì(€ô(€¥˜€¡¥Ñ¡Õ‰UÉ°¤±¥¹­Ì¹ÁÕÍ ¡ìÑåÁ”è€¥Ñ¡Õˆœ°ÕÉ°è¥Ñ¡Õ‰UÉ°ô¤ì(€¥˜€¡‘•µ½UÉ°¤±¥¹­Ì¹ÁÕÍ ¡ìÑåÁ”è€‘•µ¼œ°ÕÉ°è‘•µ½UÉ°ô¤ì((€±•Ð¥€ô•‘¥Ñ¥¹AÉ½©•Ñ%ì(€¥˜€ …¥¤ì(€€€½¹ÍÐ•á¥ÍÑ¥¹%‘Ì€ô‘…Ñ„¹ÁÉ½©•ÑÌ¹µ…À ¡ÁÉ½©•Ð¤€ôøÁÉ½©•Ð¹¥¤ì(€€€¥€ôÕ¹¥ÅÕ•%¡Í±Õ¥™ä¡Ñ¥Ñ±•¸¤°•á¥ÍÑ¥¹%‘Ì¤ì(€ô((€½¹ÍÐÁÉ½©•Ð€ôì(€€€¥°(€€€­¥¹°(€€€Ñ¥Ñ±”è‰¤¡Ñ¥Ñ±•¸°Ñ¥Ñ±•È¤°(€€€‘•ÍÉ¥ÁÑ¥½¸è‰¤¡‘•Í¸°‘•ÍÈ¤°(€€€Ñ…Ì°(€€€¥µ…”èÙ…±Õ” œÀµ¥µ…”œ¤°(€€€¥µ…•±Ðè‰¤¡Ù…±Õ” œÀµ…±Ðµ•¸œ¤°Ù…±Õ” œÀµ…±Ðµ…Èœ¤¤°(€€€±¥¹­Ì(€ôì((€¥˜€¡±…å½ÕÐ€ôôô€•¹¥¹••É¥¹œœ¤ì(€€€ÁÉ½©•Ð¹Ù¥ÍÕ…±1…‰•°€ô‰¤¡Ù…±Õ” œÀµ±…‰•°µ•¸œ¤°Ù…±Õ” œÀµ±…‰•°µ…Èœ¤¤ì(€€€ÁÉ½©•Ð¹µ•Ñ„€ô‰¤¡Ù…±Õ” œÀµµ•Ñ„µ•¸œ¤°Ù…±Õ” œÀµµ•Ñ„µ…Èœ¤¤ì(€€€½¹ÍÐÁ¥±±¸€ôÙ…±Õ” œÀµÁ¥±°µ•¸œ¤ì(€€€½¹ÍÐÁ¥±±È€ôÙ…±Õ” œÀµÁ¥±°µ…Èœ¤ì(€€€¥˜€¡Á¥±±¸ñðÁ¥±±È¤ÁÉ½©•Ð¹Á¥±°€ô‰¤¡Á¥±±¸°Á¥±±È¤ì(€€€½¹ÍÐÉ½ÝÌ€ôÁ…ÉÍ•É¡¥Ñ•ÑÕÉ”¡Ù…±Õ” œÀµ…É µ•¸œ¤°Ù…±Õ” œÀµ…É µ…Èœ¤¤ì(€€€¥˜€¡É½ÝÌ¹±•¹Ñ ¤ì(€€€€€ÁÉ½©•Ð¹…É €ôì(€€€€€€€…ÁÑ¥½¸èì(€€€€€€€€€•¸è€MåÍÑ•´…É¡¥Ñ•ÑÕÉ”œ°(€€€€€€€€€…Èè€Ÿb£ff+b¤ƒbŸffbãbŸfœ(€€€€€€€ô°(€€€€€€€É½ÝÌ(€€€€€ôì(€€€ô(€€€½¹ÍÐ‘•Ñ…¥±Í¸€ôÙ…±Õ” œÀµ‘•Ñ…¥±Ìµ•¸œ¤ì(€€€½¹ÍÐ‘•Ñ…¥±ÍÈ€ôÙ…±Õ” œÀµ‘•Ñ…¥±Ìµ…Èœ¤ì(€€€¥˜€¡‘•Ñ…¥±Í¸ñð‘•Ñ…¥±ÍÈ¤ÁÉ½©•Ð¹‘•Ñ…¥±Ì€ô‰¤¡‘•Ñ…¥±Í¸°‘•Ñ…¥±ÍÈ¤ì(€ô•±Í”ì(€€€½¹ÍÐ‰…‘•…±±‰…­¸€ô­¥¹€ôôô€Ý•ˆœ€ü€]½É‘AÉ•ÍÌAÉ½©•Ðœ€èÑåÁ•1…‰•±¸ì(€€€½¹ÍÐ‰…‘•…±±‰…­È€ô­¥¹€ôôô€Ý•ˆœ€ü€ŸfbÓbÇf#bäƒf#f#bÇb¿b£bÇf+bÌœ€èÑåÁ•1…‰•±Èì(€€€½¹ÍÐ…Ñ•½Éå…±±‰…­¸€ô­¥¹€ôôô€Ý•ˆœ€ü€]	M%QY1=A59Pœ€èÑåÁ•1…‰•±¸¹Ñ½UÁÁ•É…Í” ¤ì(€€€½¹ÍÐ…Ñ•½Éå…±±‰…­È€ô­¥¹€ôôô€Ý•ˆœ€ü€Ÿb«bßf#f+bÄƒbŸfff#bŸfbäœ€èÑåÁ•1…‰•±Èì(€€€ÁÉ½©•Ð¹‰…‘”€ô‰¤¡Ù…±Õ” œÀµ‰…‘”µ•¸œ¤ñð‰…‘•…±±‰…­¸°Ù…±Õ” œÀµ‰…‘”µ…Èœ¤ñð‰…‘•…±±‰…­È¤ì(€€€ÁÉ½©•Ð¹…Ñ•½Éä€ô‰¤¡Ù…±Õ” œÀµ…Ñ•½Éäµ•¸œ¤ñð…Ñ•½Éå…±±‰…­¸°Ù…±Õ” œÀµ…Ñ•½Éäµ…Èœ¤ñð…Ñ•½Éå…±±‰…­È¤ì(€ô((€¥˜€¡•‘¥Ñ¥¹AÉ½©•Ñ%¤ì(€€€½¹ÍÐ¥¹‘•à€ô‘…Ñ„¹ÁÉ½©•ÑÌ¹™¥¹‘%¹‘•à ¡¥Ñ•´¤€ôø¥Ñ•´¹¥€ôôô•‘¥Ñ¥¹AÉ½©•Ñ%¤ì(€€€¥˜€¡¥¹‘•à€„ôô€´Ä¤‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•át€ôÁÉ½©•Ðì(€ô•±Í”ì(€€€‘…Ñ„¹ÁÉ½©•ÑÌ¹ÁÕÍ ¡ÁÉ½©•Ð¤ì(€ô(€•‘¥Ñ¥¹AÉ½©•Ñ%€ô¹Õ±°ì(€±½Í•5½‘…°¡ÁÉ½©•Ñ5½‘…°¤ì(€µ…É­¥ÉÑä ¤ì(€É•¹‘•É±° ¤ì(€Í¡½ÝQ½…ÍÐ AÉ½©•ÐÍ…Ù•±½…±±ä¸±¥¬M…Ù”Ñ¼¥Ñ!ÕˆÑ¼ÁÕ‰±¥Í ¸œ¤ì)ô((¼¨€´´´´´´´´´´¥µ…”ÕÁ±½…€¬ÁÉ½©•ÐÑåÁ”µ½‘…°€´´´´´´´´´´€¨¼)™Õ¹Ñ¥½¸‰åÑ•ÍQ½	…Í”ØÑ¡Õ¹­•¡‰åÑ•Ì¤ì(€±•Ð‰¥¹…Éä€ô€œœì(€½¹ÍÐ¡Õ¹­M¥é”€ô€ÁààÀÀÀì(€™½È€¡±•Ð¥¹‘•à€ô€Àì¥¹‘•à€ð‰åÑ•Ì¹±•¹Ñ ì¥¹‘•à€¬ô¡Õ¹­M¥é”¤ì(€€€‰¥¹…Éä€¬ôMÑÉ¥¹œ¹™É½µ¡…É½‘” ¸¸¹‰åÑ•Ì¹ÍÕ‰…ÉÉ…ä¡¥¹‘•à°¥¹‘•à€¬¡Õ¹­M¥é”¤¤ì(€ô(€É•ÑÕÉ¸‰Ñ½„¡‰¥¹…Éä¤ì)ô()…Íå¹Œ™Õ¹Ñ¥½¸ÕÁ±½…‘AÉ½©•Ñ%µ…”¡™¥±”¤ì(€¥˜€ …™¥±”¤É•ÑÕÉ¸ì(€¥˜€ …Ñ½­•¸ñð€…‘…Ñ„¤ì(€€€Í¡½ÝQ½…ÍÐ ½¹¹•ÐÑ¼¥Ñ!Õˆ‰•™½É”ÕÁ±½…‘¥¹œ…¸¥µ…”¸œ°ÑÉÕ”¤ì(€€€É•ÑÕÉ¸ì(€ô(€½¹ÍÐ…±±½Ý•€ôì€¥µ…”½Á¹œœè€Á¹œœ°€¥µ…”½©Á•œœè€©Áœœ°€¥µ…”½Ý•‰Àœè€Ý•‰Àœ°€¥µ…”½¥˜œè€¥˜œ°€¥µ…”½…Ù¥˜œè€…Ù¥˜œôì(€¥˜€ ……±±½Ý•‘m™¥±”¹ÑåÁ•t¤ì(€€€Í¡½ÝQ½…ÍÐ UÍ”„A9°)A°]•‰@°%°½ÈY%¥µ…”¸œ°ÑÉÕ”¤ì(€€€É•ÑÕÉ¸ì(€ô(€¥˜€¡™¥±”¹Í¥é”€ø€Ô€¨€ÄÀÈÐ€¨€ÄÀÈÐ¤ì(€€€Í¡½ÝQ½…ÍÐ %µ…”¥ÌÑ½¼±…É”¸-••ÀÕÁ±½…‘ÌÕ¹‘•È€Ô5¸œ°ÑÉÕ”¤ì(€€€É•ÑÕÉ¸ì(€ô(€Á%µ…•MÑ…ÑÕÌ¹±…ÍÍ1¥ÍÐ¹É•µ½Ù” ¥Ìµ•ÉÉ½Èœ¤ì(€Á%µ…•MÑ…ÑÕÌ¹Ñ•áÑ½¹Ñ•¹Ð€ôUÁ±½…‘¥¹œ€‘í™¥±”¹¹…µ•ôÑ¼¥Ñ!Õˆ¸¸¹€ì(€¥˜€¡Á%µ…•¥±”¤Á%µ…•¥±”¹‘¥Í…‰±•€ôÑÉÕ”ì(€ÑÉäì(€€€½¹ÍÐÑ¥Ñ±”€ôMÑÉ¥¹œ   œÀµÑ¥Ñ±”µ•¸œ¤€˜˜€ œÀµÑ¥Ñ±”µ•¸œ¤¹Ù…±Õ”¤ñð€ÁÉ½©•Ðœ¤¹ÑÉ¥´ ¤ì(€€€½¹ÍÐ™¥±•¹…µ”€ô€‘íÍ±Õ¥™ä¡Ñ¥Ñ±”¥ô´‘í…Ñ”¹¹½Ü ¥ô¸‘í…±±½Ý•‘m™¥±”¹ÑåÁ•uõ€ì(€€€½¹ÍÐÁ…Ñ €ô…ÍÍ•ÑÌ½¥µ…•Ì½ÕÁ±½…‘Ì¼‘í™¥±•¹…µ•õ€ì(€€€½¹ÍÐ‰åÑ•Ì€ô¹•ÜU¥¹ÐáÉÉ…ä¡…Ý…¥Ð™¥±”¹…ÉÉ…å	Õ™™•È ¤¤ì(€€€½¹ÍÐ•¹½‘•‘A…Ñ €ôÁ…Ñ ¹ÍÁ±¥Ð œ¼œ¤¹µ…À¡•¹½‘•UI%½µÁ½¹•¹Ð¤¹©½¥¸ œ¼œ¤ì(€€€½¹ÍÐÉ•ÍÁ½¹Í”€ô…Ý…¥Ð…Á¥•Ñ ¡€½É•Á½Ì¼‘í=]9Iô¼‘íIA=ô½½¹Ñ•¹ÑÌ¼‘í•¹½‘•‘A…Ñ¡õ€°ì(€€€€€µ•Ñ¡½è€AUPœ°(€€€€€‰½‘äè)M=8¹ÍÑÉ¥¹¥™ä¡ì(€€€€€€€µ•ÍÍ…”èUÁ±½…ÁÉ½©•Ð¥µ…”€‘í™¥±•¹…µ•õ€°(€€€€€€€½¹Ñ•¹Ðè‰åÑ•ÍQ½	…Í”ØÑ¡Õ¹­•¡‰åÑ•Ì¤°(€€€€€€€‰É…¹ è	I9 (€€€€€ô¤(€€€ô¤ì(€€€½¹ÍÐÍ…Ù•‘A…Ñ €ôÉ•ÍÁ½¹Í”€˜˜É•ÍÁ½¹Í”¹½¹Ñ•¹Ð€˜˜É•ÍÁ½¹Í”¹½¹Ñ•¹Ð¹Á…Ñ €üÉ•ÍÁ½¹Í”¹½¹Ñ•¹Ð¹Á…Ñ €èÁ…Ñ ì(€€€¥˜€¡Á%µ…”¤Á%µ…”¹Ù…±Õ”€ôÍ…Ù•‘A…Ñ ì(€€€ÕÁ‘…Ñ•%µ…•AÉ•Ù¥•Ü ¤ì(€€€Á%µ…•MÑ…ÑÕÌ¹Ñ•áÑ½¹Ñ•¹Ð€ôUÁ±½…‘•Ñ¼€‘íÍ…Ù•‘A…Ñ¡ô¸M…Ù”Ñ¡”ÁÉ½©•ÐÑ¼ÕÍ”¥Ð¹€ì(€€€Í¡½ÝQ½…ÍÐ %µ…”ÕÁ±½…‘•Ñ¼¥Ñ!Õˆ¸M…Ù”Ñ¡”ÁÉ½©•ÐÑ¼ÁÕ‰±¥Í ¥Ð¸œ¤ì(€ô…Ñ €¡•ÉÉ½È¤ì(€€€Á%µ…•MÑ…ÑÕÌ¹Ñ•áÑ½¹Ñ•¹Ð€ô™É¥•¹‘±åÉÉ½È¡•ÉÉ½È°€ÕÁ±½…‘¥¹œÑ¡”¥µ…”œ¤ì(€€€Á%µ…•MÑ…ÑÕÌ¹±…ÍÍ1¥ÍÐ¹…‘ ¥Ìµ•ÉÉ½Èœ¤ì(€€€Í¡½ÝQ½…ÍÐ¡™É¥•¹‘±åÉÉ½È¡•ÉÉ½È°€ÕÁ±½…‘¥¹œÑ¡”¥µ…”œ¤°ÑÉÕ”¤ì(€ô™¥¹…±±äì(€€€¥˜€¡Á%µ…•¥±”¤Á%µ…•¥±”¹‘¥Í…‰±•€ô™…±Í”ì(€ô)ô()™Õ¹Ñ¥½¸½Á•¹QåÁ•5½‘…°¡¥¹‘•à¤ì(€•‘¥Ñ¥¹QåÁ•%¹‘•à€ôÑåÁ•½˜¥¹‘•à€ôôô€¹Õµ‰•Èœ€ü¥¹‘•à€è¹Õ±°ì(€ÑåÁ•½É´¹É•Í•Ð ¤ì(€½¹ÍÐÑåÁ”€ô•‘¥Ñ¥¹QåÁ•%¹‘•à€„ôô¹Õ±°€˜˜‘…Ñ„¹ÑåÁ•Ím•‘¥Ñ¥¹QåÁ•%¹‘•át€ü‘…Ñ„¹ÑåÁ•Ím•‘¥Ñ¥¹QåÁ•%¹‘•át€è¹Õ±°ì(€½¹ÍÐ±…å½ÕÑM•±•Ð€ô€ œÐµ±…å½ÕÐœ¤ì(€±…å½ÕÑM•±•Ð¹‘¥Í…‰±•€ô™…±Í”ì(€¥˜€¡ÑåÁ”¤ì(€€€Í•ÑY…±Õ” œÐµ±…‰•°µ•¸œ°™¥•±‘Q•áÐ¡ÑåÁ”¹±…‰•°°€•¸œ¤¤ì(€€€Í•ÑY…±Õ” œÐµ±…‰•°µ…Èœ°™¥•±‘Q•áÐ¡ÑåÁ”¹±…‰•°°€…Èœ¤¤ì(€€€±…å½ÕÑM•±•Ð¹Ù…±Õ”€ôÑåÁ”¹±…å½ÕÐ€ôôô€Ý•ˆœ€ü€Ý•ˆœ€è€•¹¥¹••É¥¹œœì(€€€Í•ÑY…±Õ” œÐµ•å•‰É½Üµ•¸œ°™¥•±‘Q•áÐ¡ÑåÁ”¹•å•‰É½Ü°€•¸œ¤¤ì(€€€Í•ÑY…±Õ” œÐµ•å•‰É½Üµ…Èœ°™¥•±‘Q•áÐ¡ÑåÁ”¹•å•‰É½Ü°€…Èœ¤¤ì(€€€Í•ÑY…±Õ” œÐµ¡•…‘¥¹œµ•¸œ°™¥•±‘Q•áÐ¡ÑåÁ”¹¡•…‘¥¹œ°€•¸œ¤¤ì(€€€Í•ÑY…±Õ” œÐµ¡•…‘¥¹œµ…Èœ°™¥•±‘Q•áÐ¡ÑåÁ”¹¡•…‘¥¹œ°€…Èœ¤¤ì(€€€Í•ÑY…±Õ” œÐµ‘•ÍŒµ•¸œ°™¥•±‘Q•áÐ¡ÑåÁ”¹‘•ÍÉ¥ÁÑ¥½¸°€•¸œ¤¤ì(€€€Í•ÑY…±Õ” œÐµ‘•ÍŒµ…Èœ°™¥•±‘Q•áÐ¡ÑåÁ”¹‘•ÍÉ¥ÁÑ¥½¸°€…Èœ¤¤ì(€€€¥˜€¡¥Í	Õ¥±Ñ%¹QåÁ”¡ÑåÁ”¤¤±…å½ÕÑM•±•Ð¹‘¥Í…‰±•€ôÑÉÕ”ì(€ô(€ÑåÁ•5½‘…±Q¥Ñ±”¹Ñ•áÑ½¹Ñ•¹Ð€ôÑåÁ”€ü€‘¥ÐÁÉ½©•ÐÑåÁ”œ€è€‘ÁÉ½©•ÐÑåÁ”œì(€ÑåÁ•5½‘…°¹¡¥‘‘•¸€ô™…±Í”ì(€‘½Õµ•¹Ð¹‰½‘ä¹±…ÍÍ1¥ÍÐ¹…‘ µ½‘…°µ½Á•¸œ¤ì(€½¹ÍÐ±…‰•±¥•±€ô€ œÐµ±…‰•°µ•¸œ¤ì(€¥˜€¡±…‰•±¥•±¤±…‰•±¥•±¹™½ÕÌ ¤ì)ô()™Õ¹Ñ¥½¸¡…¹‘±•QåÁ•MÕ‰µ¥Ð¡•Ù•¹Ð¤ì(€•Ù•¹Ð¹ÁÉ•Ù•¹Ñ•™…Õ±Ð ¤ì(€¥˜€ …‘…Ñ„¤É•ÑÕÉ¸ì(€½¹ÍÐÙ…±Õ”€ô€¡Í•±•Ñ½È¤€ôøMÑÉ¥¹œ  ¡Í•±•Ñ½È¤€˜˜€¡Í•±•Ñ½È¤¹Ù…±Õ”¤ñð€œœ¤¹ÑÉ¥´ ¤ì(€½¹ÍÐ±…‰•±¸€ôÙ…±Õ” œÐµ±…‰•°µ•¸œ¤ì(€½¹ÍÐ±…‰•±È€ôÙ…±Õ” œÐµ±…‰•°µ…Èœ¤ì(€¥˜€ …±…‰•±¸¤É•ÑÕÉ¸ì(€¥˜€¡•‘¥Ñ¥¹QåÁ•%¹‘•à€„ôô¹Õ±°€˜˜‘…Ñ„¹ÑåÁ•Ím•‘¥Ñ¥¹QåÁ•%¹‘•át¤ì(€€€½¹ÍÐÑåÁ”€ô‘…Ñ„¹ÑåÁ•Ím•‘¥Ñ¥¹QåÁ•%¹‘•átì(€€€ÑåÁ”¹±…‰•°€ô‰¤¡±…‰•±¸°±…‰•±È¤ì(€€€¥˜€ …¥Í	Õ¥±Ñ%¹QåÁ”¡ÑåÁ”¤¤ì(€€€€€ÑåÁ”¹±…å½ÕÐ€ôÙ…±Õ” œÐµ±…å½ÕÐœ¤€ôôô€Ý•ˆœ€ü€Ý•ˆœ€è€•¹¥¹••É¥¹œœì(€€€€€¥˜€¡Ù…±Õ” œÐµ•å•‰É½Üµ•¸œ¤ñðÙ…±Õ” œÐµ•å•‰É½Üµ…Èœ¤¤ÑåÁ”¹•å•‰É½Ü€ô‰¤¡Ù…±Õ” œÐµ•å•‰É½Üµ•¸œ¤°Ù…±Õ” œÐµ•å•‰É½Üµ…Èœ¤¤ì(€€€€€•±Í”‘•±•Ñ”ÑåÁ”¹•å•‰É½Üì(€€€€€¥˜€¡Ù…±Õ” œÐµ¡•…‘¥¹œµ•¸œ¤ñðÙ…±Õ” œÐµ¡•…‘¥¹œµ…Èœ¤¤ÑåÁ”¹¡•…‘¥¹œ€ô‰¤¡Ù…±Õ” œÐµ¡•…‘¥¹œµ•¸œ¤°Ù…±Õ” œÐµ¡•…‘¥¹œµ…Èœ¤¤ì(€€€€€•±Í”‘•±•Ñ”ÑåÁ”¹¡•…‘¥¹œì(€€€€€¥˜€¡Ù…±Õ” œÐµ‘•ÍŒµ•¸œ¤ñðÙ…±Õ” œÐµ‘•ÍŒµ…Èœ¤¤ÑåÁ”¹‘•ÍÉ¥ÁÑ¥½¸€ô‰¤¡Ù…±Õ” œÐµ‘•ÍŒµ•¸œ¤°Ù…±Õ” œÐµ‘•ÍŒµ…Èœ¤¤ì(€€€€€•±Í”‘•±•Ñ”ÑåÁ”¹‘•ÍÉ¥ÁÑ¥½¸ì(€€€ô(€ô•±Í”ì(€€€½¹ÍÐ•á¥ÍÑ¥¹%‘Ì€ô‘…Ñ„¹ÑåÁ•Ì¹µ…À ¡ÑåÁ”¤€ôøÑåÁ”¹¥¤ì(€€€½¹ÍÐ¥€ôÕ¹¥ÅÕ•%¡Í±Õ¥™ä¡±…‰•±¸¤°•á¥ÍÑ¥¹%‘Ì¤ì(€€€½¹ÍÐÑåÁ”€ôì¥°±…‰•°è‰¤¡±…‰•±¸°±…‰•±È¤°±…å½ÕÐèÙ…±Õ” œÐµ±…å½ÕÐœ¤€ôôô€Ý•ˆœ€ü€Ý•ˆœ€è€•¹¥¹••É¥¹œœôì(€€€¥˜€¡Ù…±Õ” œÐµ•å•‰É½Üµ•¸œ¤ñðÙ…±Õ” œÐµ•å•‰É½Üµ…Èœ¤¤ÑåÁ”¹•å•‰É½Ü€ô‰¤¡Ù…±Õ” œÐµ•å•‰É½Üµ•¸œ¤°Ù…±Õ” œÐµ•å•‰É½Üµ…Èœ¤¤ì(€€€¥˜€¡Ù…±Õ” œÐµ¡•…‘¥¹œµ•¸œ¤ñðÙ…±Õ” œÐµ¡•…‘¥¹œµ…Èœ¤¤ÑåÁ”¹¡•…‘¥¹œ€ô‰¤¡Ù…±Õ” œÐµ¡•…‘¥¹œµ•¸œ¤°Ù…±Õ” œÐµ¡•…‘¥¹œµ…Èœ¤¤ì(€€€¥˜€¡Ù…±Õ” œÐµ‘•ÍŒµ•¸œ¤ñðÙ…±Õ” œÐµ‘•ÍŒµ…Èœ¤¤ÑåÁ”¹‘•ÍÉ¥ÁÑ¥½¸€ô‰¤¡Ù…±Õ” œÐµ‘•ÍŒµ•¸œ¤°Ù…±Õ” œÐµ‘•ÍŒµ…Èœ¤¤ì(€€€‘…Ñ„¹ÑåÁ•Ì¹ÁÕÍ ¡ÑåÁ”¤ì(€ô(€•‘¥Ñ¥¹QåÁ•%¹‘•à€ô¹Õ±°ì(€±½Í•5½‘…°¡ÑåÁ•5½‘…°¤ì(€µ…É­¥ÉÑä ¤ì(€É•¹‘•É±° ¤ì(€Í¡½ÝQ½…ÍÐ AÉ½©•ÐÑåÁ”Í…Ù•±½…±±ä¸±¥¬M…Ù”Ñ¼¥Ñ!ÕˆÑ¼ÁÕ‰±¥Í ¸œ¤ì)ô((¼¨€´´´´´´´´´´Í­¥±°µ½‘…°€´´´´´´´´´´€¨¼)™Õ¹Ñ¥½¸½Á•¹M­¥±±5½‘…°¡É½ÕÁ%¹‘•à¤ì(€•‘¥Ñ¥¹M­¥±±%¹‘•à€ôÑåÁ•½˜É½ÕÁ%¹‘•à€ôôô€¹Õµ‰•Èœ€üÉ½ÕÁ%¹‘•à€è¹Õ±°ì(€Í­¥±±½É´¹É•Í•Ð ¤ì(€¥˜€¡•‘¥Ñ¥¹M­¥±±%¹‘•à€„ôô¹Õ±°¤ì(€€€½¹ÍÐÉ½ÕÀ€ô‘…Ñ„¹Í­¥±±Ím•‘¥Ñ¥¹M­¥±±%¹‘•átì(€€€¥˜€¡É½ÕÀ¤ì(€€€€€Í•ÑY…±Õ” œÌµÑ¥Ñ±”µ•¸œ°™¥•±‘Q•áÐ¡É½ÕÀ¹Ñ¥Ñ±”°€•¸œ¤¤ì(€€€€€Í•ÑY…±Õ” œÌµÑ¥Ñ±”µ…Èœ°™¥•±‘Q•áÐ¡É½ÕÀ¹Ñ¥Ñ±”°€…Èœ¤¤ì(€€€€€½¹ÍÐ¥Ñ•µÌ€ôÉÉ…ä¹¥ÍÉÉ…ä¡É½ÕÀ¹¥Ñ•µÌ¤€üÉ½ÕÀ¹¥Ñ•µÌ€èmtì(€€€€€Í•ÑY…±Õ” œÌµ¥Ñ•µÌµ•¸œ°¥Ñ•µÌ¹µ…À ¡¥Ñ•´¤€ôø™¥•±‘Q•áÐ¡¥Ñ•´°€•¸œ¤¤¹©½¥¸ q¸œ¤¤ì(€€€€€Í•ÑY…±Õ” œÌµ¥Ñ•µÌµ…Èœ°¥Ñ•µÌ¹µ…À ¡¥Ñ•´¤€ôø™¥•±‘Q•áÐ¡¥Ñ•´°€…Èœ¤¤¹©½¥¸ q¸œ¤¤ì(€€€ô(€ô(€Í­¥±±5½‘…±Q¥Ñ±”¹Ñ•áÑ½¹Ñ•¹Ð€ô•‘¥Ñ¥¹M­¥±±%¹‘•à€„ôô¹Õ±°€ü€‘¥ÐÍ­¥±°É½ÕÀœ€è€‘Í­¥±°É½ÕÀœì(€Í­¥±±5½‘…°¹¡¥‘‘•¸€ô™…±Í”ì(€‘½Õµ•¹Ð¹‰½‘ä¹±…ÍÍ1¥ÍÐ¹…‘ µ½‘…°µ½Á•¸œ¤ì(€½¹ÍÐÑ¥Ñ±•¥•±€ô€ œÌµÑ¥Ñ±”µ•¸œ¤ì(€¥˜€¡Ñ¥Ñ±•¥•±¤Ñ¥Ñ±•¥•±¹™½ÕÌ ¤ì)ô()™Õ¹Ñ¥½¸¡…¹‘±•M­¥±±MÕ‰µ¥Ð¡•Ù•¹Ð¤ì(€•Ù•¹Ð¹ÁÉ•Ù•¹Ñ•™…Õ±Ð ¤ì(€¥˜€ …‘…Ñ„¤É•ÑÕÉ¸ì(€½¹ÍÐÙ…±Õ”€ô€¡Í•±•Ñ½È¤€ôøMÑÉ¥¹œ  ¡Í•±•Ñ½È¤€˜˜€¡Í•±•Ñ½È¤¹Ù…±Õ”¤ñð€œœ¤¹ÑÉ¥´ ¤ì(€½¹ÍÐÑ¥Ñ±•¸€ôÙ…±Õ” œÌµÑ¥Ñ±”µ•¸œ¤ì(€½¹ÍÐÑ¥Ñ±•È€ôÙ…±Õ” œÌµÑ¥Ñ±”µ…Èœ¤ì(€½¹ÍÐ¥Ñ•µÍ¸€ôÁ…ÉÍ•1¥¹•Ì¡Ù…±Õ” œÌµ¥Ñ•µÌµ•¸œ¤¤ì(€½¹ÍÐ¥Ñ•µÍÈ€ôÁ…ÉÍ•1¥¹•Ì¡Ù…±Õ” œÌµ¥Ñ•µÌµ…Èœ¤¤ì(€¥˜€ …Ñ¥Ñ±•¸ñð€…¥Ñ•µÍ¸¹±•¹Ñ ¤É•ÑÕÉ¸ì(€½¹ÍÐ½Õ¹Ð€ô5…Ñ ¹µ…à¡¥Ñ•µÍ¸¹±•¹Ñ °¥Ñ•µÍÈ¹±•¹Ñ ¤ì(€½¹ÍÐ¥Ñ•µÌ€ômtì(€™½È€¡±•Ð¥¹‘•à€ô€Àì¥¹‘•à€ð½Õ¹Ðì¥¹‘•à€¬ô€Ä¤ì(€€€½¹ÍÐ•¸€ô¥Ñ•µÍ¹m¥¹‘•átñð¥Ñ•µÍÉm¥¹‘•átì(€€€½¹ÍÐ…È€ô¥Ñ•µÍÉm¥¹‘•átñð•¸ì(€€€¥Ñ•µÌ¹ÁÕÍ ¡‰¤¡•¸°…È¤¤ì(€ô(€±•ÐÉ½ÕÀì(€¥˜€¡•‘¥Ñ¥¹M­¥±±%¹‘•à€„ôô¹Õ±°€˜˜‘…Ñ„¹Í­¥±±Ím•‘¥Ñ¥¹M­¥±±%¹‘•át¤ì(€€€É½ÕÀ€ô‘…Ñ„¹Í­¥±±Ím•‘¥Ñ¥¹M­¥±±%¹‘•átì(€€€É½ÕÀ¹Ñ¥Ñ±”€ô‰¤¡Ñ¥Ñ±•¸°Ñ¥Ñ±•È¤ì(€€€É½ÕÀ¹¥Ñ•µÌ€ô¥Ñ•µÌì(€€€¥˜€ …É½ÕÀ¹¥¤É½ÕÀ¹¥€ôÕ¹¥ÅÕ•%¡Í±Õ¥™ä¡Ñ¥Ñ±•¸¤°‘…Ñ„¹Í­¥±±Ì¹µ…À ¡¥Ñ•´¤€ôø¥Ñ•´¹¥¤¹™¥±Ñ•È¡	½½±•…¸¤¤ì(€ô•±Í”ì(€€€½¹ÍÐ•á¥ÍÑ¥¹%‘Ì€ô‘…Ñ„¹Í­¥±±Ì¹µ…À ¡¥Ñ•´¤€ôø¥Ñ•´¹¥¤¹™¥±Ñ•È¡	½½±•…¸¤ì(€€€É½ÕÀ€ôì¥èÕ¹¥ÅÕ•%¡Í±Õ¥™ä¡Ñ¥Ñ±•¸¤°•á¥ÍÑ¥¹%‘Ì¤°Ñ¥Ñ±”è‰¤¡Ñ¥Ñ±•¸°Ñ¥Ñ±•È¤°¥Ñ•µÌôì(€€€‘…Ñ„¹Í­¥±±Ì¹ÁÕÍ ¡É½ÕÀ¤ì(€ô(€•‘¥Ñ¥¹M­¥±±%¹‘•à€ô¹Õ±°ì(€±½Í•5½‘…°¡Í­¥±±5½‘…°¤ì(€µ…É­¥ÉÑä ¤ì(€É•¹‘•É±° ¤ì(€Í¡½ÝQ½…ÍÐ M­¥±°É½ÕÀÍ…Ù•±½…±±ä¸±¥¬M…Ù”Ñ¼¥Ñ!ÕˆÑ¼ÁÕ‰±¥Í ¸œ¤ì)ô((¼¨€´´´´´´´´´´µ½‘…°ÕÑ¥±¥Ñ¥•Ì€´´´´´´´´´´€¨¼)™Õ¹Ñ¥½¸±½Í•5½‘…°¡µ½‘…°¤ì(€¥˜€ …µ½‘…°¤É•ÑÕÉ¸ì(€µ½‘…°¹¡¥‘‘•¸€ôÑÉÕ”ì(€¥˜€¡ÁÉ½©•Ñ5½‘…°¹¡¥‘‘•¸€˜˜ÑåÁ•5½‘…°¹¡¥‘‘•¸€˜˜Í­¥±±5½‘…°¹¡¥‘‘•¸¤‘½Õµ•¹Ð¹‰½‘ä¹±…ÍÍ1¥ÍÐ¹É•µ½Ù” µ½‘…°µ½Á•¸œ¤ì)ô((¼¨€´´´´´´´´´´•Ù•¹Ð±¥ÍÑ•¹•ÉÌ€´´´´´´´´´´€¨¼)±½­½É´¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ÍÕ‰µ¥Ðœ°…Íå¹Œ€¡•Ù•¹Ð¤€ôøì(€•Ù•¹Ð¹ÁÉ•Ù•¹Ñ•™…Õ±Ð ¤ì(€½¹ÍÐÁ…ÍÍÁ¡É…Í”€ô±½­A…ÍÍÁ¡É…Í”¹Ù…±Õ”ì(€½¹ÍÐ¡…Í1½¬€ô	½½±•…¸¡É•…‘1½­I•½É ¤¤ì(€±½­	Ñ¸¹‘¥Í…‰±•€ôÑÉÕ”ì(€¥˜€ …¡…Í1½¬¤ì(€€€¥˜€¡Á…ÍÍÁ¡É…Í”¹±•¹Ñ €ð€à¤ì(€€€€€Í•Ñ1½­MÑ…ÑÕÌ UÍ”…Ð±•…ÍÐ€à¡…É…Ñ•ÉÌ™½ÈÑ¡”Á…ÍÍÁ¡É…Í”¸œ°€•ÉÉ½Èœ¤ì(€€€€€±½­	Ñ¸¹‘¥Í…‰±•€ô™…±Í”ì(€€€€€É•ÑÕÉ¸ì(€€€ô(€€€¥˜€¡Á…ÍÍÁ¡É…Í”€„ôô±½­½¹™¥É´¹Ù…±Õ”¤ì(€€€€€Í•Ñ1½­MÑ…ÑÕÌ Q¡”Á…ÍÍÁ¡É…Í•Ì‘¼¹½Ðµ…Ñ ¸œ°€•ÉÉ½Èœ¤ì(€€€€€±½­½¹™¥É´¹Ù…±Õ”€ô€œœì(€€€€€±½­½¹™¥É´¹™½ÕÌ ¤ì(€€€€€±½­	Ñ¸¹‘¥Í…‰±•€ô™…±Í”ì(€€€€€É•ÑÕÉ¸ì(€€€ô(€€€Í•Ñ1½­MÑ…ÑÕÌ M…Ù¥¹œÁ…ÍÍÁ¡É…Í”±½¬¸¸¸œ¤ì(€€€ÑÉäì(€€€€€…Ý…¥ÐÉ•…Ñ•1½¬¡Á…ÍÍÁ¡É…Í”¤ì(€€€ô…Ñ €¡•ÉÉ½È¤ì(€€€€€Í•Ñ1½­MÑ…ÑÕÌ¡•ÉÉ½È€˜˜•ÉÉ½È¹µ•ÍÍ…”€ü•ÉÉ½È¹µ•ÍÍ…”€è€½Õ±¹½ÐÍ…Ù”Ñ¡”Á…ÍÍÁ¡É…Í”±½¬¸œ°€•ÉÉ½Èœ¤ì(€€€€€±½­	Ñ¸¹‘¥Í…‰±•€ô™…±Í”ì(€€€€€É•ÑÕÉ¸ì(€€€ô(€€€Í•ÑM•ÍÍ¥½¹U¹±½­•¡ÑÉÕ”¤ì(€€€Í•Ñ1½­MÑ…ÑÕÌ œœ¤ì(€€€…Ý…¥ÐÍ¡½Ý‘µ¥¹M¡•±° ¤ì(€€€±½­	Ñ¸¹‘¥Í…‰±•€ô™…±Í”ì(€€€É•ÑÕÉ¸ì(€ô(€Í•Ñ1½­MÑ…ÑÕÌ ¡•­¥¹œÁ…ÍÍÁ¡É…Í”¸¸¸œ¤ì(€ÑÉäì(€€€½¹ÍÐÙ…±¥€ô…Ý…¥Ð¡•­A…ÍÍÁ¡É…Í”¡Á…ÍÍÁ¡É…Í”¤ì(€€€¥˜€ …Ù…±¥¤ì(€€€€€Í•Ñ1½­MÑ…ÑÕÌ Q¡…ÐÁ…ÍÍÁ¡É…Í”¥Ì¹½Ð½ÉÉ•Ð¸œ°€•ÉÉ½Èœ¤ì(€€€€€±½­A…ÍÍÁ¡É…Í”¹Ù…±Õ”€ô€œœì(€€€€€±½­A…ÍÍÁ¡É…Í”¹™½ÕÌ ¤ì(€€€€€±½­	Ñ¸¹‘¥Í…‰±•€ô™…±Í”ì(€€€€€É•ÑÕÉ¸ì(€€€ô(€ô…Ñ €¡•ÉÉ½È¤ì(€€€Í•Ñ1½­MÑ…ÑÕÌ¡•ÉÉ½È€˜˜•ÉÉ½È¹µ•ÍÍ…”€ü•ÉÉ½È¹µ•ÍÍ…”€è€½Õ±¹½Ð¡•¬Ñ¡”Á…ÍÍÁ¡É…Í”¸œ°€•ÉÉ½Èœ¤ì(€€€±½­	Ñ¸¹‘¥Í…‰±•€ô™…±Í”ì(€€€É•ÑÕÉ¸ì(€ô(€Í•ÑM•ÍÍ¥½¹U¹±½­•¡ÑÉÕ”¤ì(€Í•Ñ1½­MÑ…ÑÕÌ œœ¤ì(€…Ý…¥ÐÍ¡½Ý‘µ¥¹M¡•±° ¤ì(€±½­	Ñ¸¹‘¥Í…‰±•€ô™…±Í”ì)ô¤ì()±½­9½Ý	Ñ¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôøì(€¥˜€¡‘¥ÉÑä€˜˜€…Ý¥¹‘½Ü¹½¹™¥É´ ¥Í…ÉÕ¹Í…Ù•¡…¹•Ì…¹±½¬Ñ¡”•‘¥Ñ½Èüœ¤¤É•ÑÕÉ¸ì(€Ñ½­•¸€ô€œœì(€‘…Ñ„€ô¹Õ±°ì(€™¥±•M¡„€ô€œœì(€‘¥ÉÑä€ô™…±Í”ì(€•‘¥Ñ¥¹AÉ½©•Ñ%€ô¹Õ±°ì(€•‘¥Ñ¥¹QåÁ•%¹‘•à€ô¹Õ±°ì(€•‘¥Ñ¥¹M­¥±±%¹‘•à€ô¹Õ±°ì(€Í•ÑM•ÍÍ¥½¹U¹±½­•¡™…±Í”¤ì(€Í¡½Ý1½­MÉ••¸ ¤ì)ô¤ì()É•Í•Ñ1½­	Ñ¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôøì(€¥˜€ …Ý¥¹‘½Ü¹½¹™¥É´ I•Í•ÐÑ¡”…‘µ¥¸Á…ÍÍÁ¡É…Í”½¸Ñ¡¥Ì‘•Ù¥”üQ¡”Í…Ù•¥Ñ!ÕˆÑ½­•¸Ý¥±°…±Í¼‰”É•µ½Ù•™É½´Ñ¡¥Ì‰É½ÝÍ•È¸œ¤¤É•ÑÕÉ¸ì(€Í•ÑM•ÍÍ¥½¹U¹±½­•¡™…±Í”¤ì(€ÍÑ½É•Q½­•¸ œœ°™…±Í”¤ì(€ÑÉäì±½…±MÑ½É…”¹É•µ½Ù•%Ñ•´¡1=-}-d¤ìô…Ñ €¡•ÉÉ½È¤ì€¼¨ÍÑ½É…”Õ¹…Ù…¥±…‰±”€¨¼ô(€Ñ½­•¸€ô€œœì(€‘…Ñ„€ô¹Õ±°ì(€™¥±•M¡„€ô€œœì(€‘¥ÉÑä€ô™…±Í”ì(€•‘¥Ñ¥¹AÉ½©•Ñ%€ô¹Õ±°ì(€•‘¥Ñ¥¹QåÁ•%¹‘•à€ô¹Õ±°ì(€•‘¥Ñ¥¹M­¥±±%¹‘•à€ô¹Õ±°ì(€Í¡½Ý1½­MÉ••¸ ¤ì)ô¤ì()½¹¹•Ñ½É´¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ÍÕ‰µ¥Ðœ°€¡•Ù•¹Ð¤€ôøì(€•Ù•¹Ð¹ÁÉ•Ù•¹Ñ•™…Õ±Ð ¤ì(€½¹¹•Ñ]¥Ñ¡Q½­•¸¡Ñ½­•¹%¹ÁÕÐ¹Ù…±Õ”¹ÑÉ¥´ ¤°É•µ•µ‰•ÉQ½­•¸¹¡•­•¤ì)ô¤ì()‘¥Í½¹¹•Ñ	Ñ¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôøì(€¥˜€¡‘¥ÉÑä€˜˜€…Ý¥¹‘½Ü¹½¹™¥É´ ¥Í…ÉÕ¹Í…Ù•¡…¹•Ì…¹‘¥Í½¹¹•Ðüœ¤¤É•ÑÕÉ¸ì(€Ñ½­•¸€ô€œœì(€ÍÑ½É•Q½­•¸ œœ°™…±Í”¤ì(€‘…Ñ„€ô¹Õ±°ì(€™¥±•M¡„€ô€œœì(€‘¥ÉÑä€ô™…±Í”ì(€•‘¥Ñ¥¹AÉ½©•Ñ%€ô¹Õ±°ì(€•‘¥Ñ¥¹QåÁ•%¹‘•à€ô¹Õ±°ì(€•‘¥Ñ¥¹M­¥±±%¹‘•à€ô¹Õ±°ì(€Ñ½­•¹%¹ÁÕÐ¹Ù…±Õ”€ô€œœì(€Í•Ñ½¹¹•ÑMÑ…ÑÕÌ ¥Í½¹¹•Ñ•¸œ¤ì(€½¹¹•ÑA…¹•°¹¡¥‘‘•¸€ô™…±Í”ì(€•‘¥Ñ½È¹¡¥‘‘•¸€ôÑÉÕ”ì(€‘¥Í½¹¹•Ñ	Ñ¸¹¡¥‘‘•¸€ôÑÉÕ”ì(€ÕÁ‘…Ñ•M…Ù•U¤ ¤ì)ô¤ì()Í…Ù•	Ñ¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°Í…Ù•…Ñ…Q½¥Ñ¡Õˆ¤ì)É•±½…‘	Ñ¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°…Íå¹Œ€ ¤€ôøì(€¥˜€¡‘¥ÉÑä€˜˜€…Ý¥¹‘½Ü¹½¹™¥É´ ¥Í…ÉÕ¹Í…Ù•¡…¹•Ì…¹É•±½…™É½´¥Ñ!Õˆüœ¤¤É•ÑÕÉ¸ì(€ÑÉäì(€€€…Ý…¥Ð±½…‘…Ñ…É½µ¥Ñ¡Õˆ ¤ì(€€€‘¥ÉÑä€ô™…±Í”ì(€€€É•¹‘•É±° ¤ì(€€€Í¡½ÝQ½…ÍÐ I•±½…‘•™É½´¥Ñ!Õˆ¸œ¤ì(€ô…Ñ €¡•ÉÉ½È¤ì(€€€Í¡½ÝQ½…ÍÐ¡™É¥•¹‘±åÉÉ½È¡•ÉÉ½È°€É•±½…‘¥¹œœ¤°ÑÉÕ”¤ì(€ô)ô¤ì()Ñ…‰	ÕÑÑ½¹Ì¹™½É…  ¡‰ÕÑÑ½¸¤€ôøì(€‰ÕÑÑ½¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôøÍ•ÑÑ¥Ù•Q…ˆ¡‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹Ñ…ˆ¤¤ì)ô¤ì()…‘‘AÉ½©•Ñ	Ñ¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø½Á•¹AÉ½©•Ñ5½‘…°¡¹Õ±°¤¤ì)…‘‘QåÁ•	Ñ¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø½Á•¹QåÁ•5½‘…°¡¹Õ±°¤¤ì)…‘‘M­¥±±	Ñ¸¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø½Á•¹M­¥±±5½‘…°¡¹Õ±°¤¤ì()Á-¥¹¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ¡…¹”œ°Íå¹-¥¹‘¥•±‘Ì¤ì)Á%µ…”¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ¥¹ÁÕÐœ°ÕÁ‘…Ñ•%µ…•AÉ•Ù¥•Ü¤ì)Á%µ…•¥±”¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ¡…¹”œ°€ ¤€ôøì(€½¹ÍÐ™¥±”€ôÁ%µ…•¥±”¹™¥±•Ì€˜˜Á%µ…•¥±”¹™¥±•ÍlÁtì(€¥˜€¡™¥±”¤ÕÁ±½…‘AÉ½©•Ñ%µ…”¡™¥±”¤ì)ô¤ì)¥˜€¡ÁÉ½©•ÑM•…É ¤ì(€ÁÉ½©•ÑM•…É ¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ¥¹ÁÕÐœ°€ ¤€ôøì(€€€ÁÉ½©•ÑEÕ•Éä€ôÁÉ½©•ÑM•…É ¹Ù…±Õ”ì(€€€É•¹‘•ÉAÉ½©•Ñ1¥ÍÐ ¤ì(€ô¤ì)ô()ÁÉ½©•Ñ½É´¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ÍÕ‰µ¥Ðœ°¡…¹‘±•AÉ½©•ÑMÕ‰µ¥Ð¤ì)ÑåÁ•½É´¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ÍÕ‰µ¥Ðœ°¡…¹‘±•QåÁ•MÕ‰µ¥Ð¤ì)Í­¥±±½É´¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ÍÕ‰µ¥Ðœ°¡…¹‘±•M­¥±±MÕ‰µ¥Ð¤ì(( œ±½Í”µÁÉ½©•Ðµµ½‘…°œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø±½Í•5½‘…°¡ÁÉ½©•Ñ5½‘…°¤¤ì( œ…¹•°µÁÉ½©•Ðµ‰Ñ¸œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø±½Í•5½‘…°¡ÁÉ½©•Ñ5½‘…°¤¤ì( œ±½Í”µÑåÁ”µµ½‘…°œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø±½Í•5½‘…°¡ÑåÁ•5½‘…°¤¤ì( œ…¹•°µÑåÁ”µ‰Ñ¸œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø±½Í•5½‘…°¡ÑåÁ•5½‘…°¤¤ì( œ±½Í”µÍ­¥±°µµ½‘…°œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø±½Í•5½‘…°¡Í­¥±±5½‘…°¤¤ì( œ…¹•°µÍ­¥±°µ‰Ñ¸œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€ ¤€ôø±½Í•5½‘…°¡Í­¥±±5½‘…°¤¤ì()mÁÉ½©•Ñ5½‘…°°ÑåÁ•5½‘…°°Í­¥±±5½‘…±t¹™½É…  ¡µ½‘…°¤€ôøì(€µ½‘…°¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€¡•Ù•¹Ð¤€ôøì(€€€¥˜€¡•Ù•¹Ð¹Ñ…É•Ð€ôôôµ½‘…°¤±½Í•5½‘…°¡µ½‘…°¤ì(€ô¤ì)ô¤ì()‘½Õµ•¹Ð¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ­•å‘½Ý¸œ°€¡•Ù•¹Ð¤€ôøì(€¥˜€¡•Ù•¹Ð¹­•ä€„ôô€Í…Á”œ¤É•ÑÕÉ¸ì(€¥˜€ …ÁÉ½©•Ñ5½‘…°¹¡¥‘‘•¸¤±½Í•5½‘…°¡ÁÉ½©•Ñ5½‘…°¤ì(€¥˜€ …ÑåÁ•5½‘…°¹¡¥‘‘•¸¤±½Í•5½‘…°¡ÑåÁ•5½‘…°¤ì(€¥˜€ …Í­¥±±5½‘…°¹¡¥‘‘•¸¤±½Í•5½‘…°¡Í­¥±±5½‘…°¤ì)ô¤ì()ÁÉ½©•Ñ1¥ÍÐ¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€¡•Ù•¹Ð¤€ôøì(€½¹ÍÐ‰ÕÑÑ½¸€ô•Ù•¹Ð¹Ñ…É•Ð¹±½Í•ÍÐ ‰ÕÑÑ½¹m‘…Ñ„µ…Ñ¥½¹tœ¤ì(€¥˜€ …‰ÕÑÑ½¸ñð€…‘…Ñ„¤É•ÑÕÉ¸ì(€½¹ÍÐ…Ñ¥½¸€ô‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹…Ñ¥½¸ì(€½¹ÍÐ¥€ô‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹¥ì(€½¹ÍÐ¥¹‘•à€ô‘…Ñ„¹ÁÉ½©•ÑÌ¹™¥¹‘%¹‘•à ¡ÁÉ½©•Ð¤€ôøÁÉ½©•Ð¹¥€ôôô¥¤ì(€¥˜€¡¥¹‘•à€ôôô€´Ä¤É•ÑÕÉ¸ì(€¥˜€¡…Ñ¥½¸€ôôô€•‘¥Ðœ¤ì(€€€½Á•¹AÉ½©•Ñ5½‘…°¡‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•át¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€‘ÕÁ±¥…Ñ”œ¤ì(€€€½¹ÍÐÍ½ÕÉ”€ô‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•átì(€€€½¹ÍÐ½Áä€ô)M=8¹Á…ÉÍ”¡)M=8¹ÍÑÉ¥¹¥™ä¡Í½ÕÉ”¤¤ì(€€€½¹ÍÐ•á¥ÍÑ¥¹%‘Ì€ô‘…Ñ„¹ÁÉ½©•ÑÌ¹µ…À ¡ÁÉ½©•Ð¤€ôøÁÉ½©•Ð¹¥¤ì(€€€½Áä¹¥€ôÕ¹¥ÅÕ•%¡€‘íÍ½ÕÉ”¹¥‘ôµ½Áå€°•á¥ÍÑ¥¹%‘Ì¤ì(€€€¥˜€¡½Áä¹Ñ¥Ñ±”¤ì(€€€€€½¹ÍÐ½Áå¸€ô™¥•±‘Q•áÐ¡Í½ÕÉ”¹Ñ¥Ñ±”°€•¸œ¤ì(€€€€€½¹ÍÐ½ÁåÈ€ô™¥•±‘Q•áÐ¡Í½ÕÉ”¹Ñ¥Ñ±”°€…Èœ¤ì(€€€€€½Áä¹Ñ¥Ñ±”€ô‰¤¡½Áå¸€ü€‘í½Áå¹ô€¡½Áä¥€€è€œœ°½ÁåÈ€ü€‘í½ÁåÉô€£fbÏb»b¤¥€€è€œœ¤ì(€€€ô(€€€‘…Ñ„¹ÁÉ½©•ÑÌ¹ÍÁ±¥”¡¥¹‘•à€¬€Ä°€À°½Áä¤ì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€€€Í¡½ÝQ½…ÍÐ AÉ½©•Ð‘ÕÁ±¥…Ñ•±½…±±ä¸±¥¬M…Ù”Ñ¼¥Ñ!ÕˆÑ¼ÁÕ‰±¥Í ¸œ¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€‘•±•Ñ”œ¤ì(€€€½¹ÍÐÑ¥Ñ±”€ô™¥•±‘Q•áÐ¡‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•át¹Ñ¥Ñ±”°€•¸œ¤ñð™¥•±‘Q•áÐ¡‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•át¹Ñ¥Ñ±”°€…Èœ¤ñð€Ñ¡¥ÌÁÉ½©•Ðœì(€€€¥˜€ …Ý¥¹‘½Ü¹½¹™¥É´¡•±•Ñ”€ˆ‘íÑ¥Ñ±•ôˆüQ¡¥ÌÉ•µ½Ù•Ì¥Ð™É½´Ñ¡”ÁÕ‰±¥ŒÁ½ÉÑ™½±¥¼…™Ñ•ÈÍ…Ù¥¹œ¹€¤¤É•ÑÕÉ¸ì(€€€‘…Ñ„¹ÁÉ½©•ÑÌ¹ÍÁ±¥”¡¥¹‘•à°€Ä¤ì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€€€Í¡½ÝQ½…ÍÐ AÉ½©•Ð‘•±•Ñ•±½…±±ä¸±¥¬M…Ù”Ñ¼¥Ñ!ÕˆÑ¼ÁÕ‰±¥Í ¸œ¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€ÕÀœ€˜˜¥¹‘•à€ø€À¤ì(€€€m‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•à€´€Åt°‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•áut€ôm‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•át°‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•à€´€Åutì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€‘½Ý¸œ€˜˜¥¹‘•à€ð‘…Ñ„¹ÁÉ½©•ÑÌ¹±•¹Ñ €´€Ä¤ì(€€€m‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•à€¬€Åt°‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•áut€ôm‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•át°‘…Ñ„¹ÁÉ½©•ÑÍm¥¹‘•à€¬€Åutì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€ô)ô¤ì()ÑåÁ•1¥ÍÐ¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€¡•Ù•¹Ð¤€ôøì(€½¹ÍÐ‰ÕÑÑ½¸€ô•Ù•¹Ð¹Ñ…É•Ð¹±½Í•ÍÐ ‰ÕÑÑ½¹m‘…Ñ„µ…Ñ¥½¹tœ¤ì(€¥˜€ …‰ÕÑÑ½¸ñð€…‘…Ñ„¤É•ÑÕÉ¸ì(€½¹ÍÐ¥¹‘•à€ô9Õµ‰•È¡‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹¥¹‘•à¤ì(€¥˜€ …9Õµ‰•È¹¥Í%¹Ñ••È¡¥¹‘•à¤ñð€…‘…Ñ„¹ÑåÁ•Ím¥¹‘•át¤É•ÑÕÉ¸ì(€½¹ÍÐ…Ñ¥½¸€ô‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹…Ñ¥½¸ì(€¥˜€¡…Ñ¥½¸€ôôô€•‘¥Ðœ¤ì(€€€½Á•¹QåÁ•5½‘…°¡¥¹‘•à¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€‘•±•Ñ”œ¤ì(€€€½¹ÍÐÑåÁ”€ô‘…Ñ„¹ÑåÁ•Ím¥¹‘•átì(€€€¥˜€¡¥Í	Õ¥±Ñ%¹QåÁ”¡ÑåÁ”¤¤É•ÑÕÉ¸ì(€€€½¹ÍÐ…ÍÍ¥¹•€ô‘…Ñ„¹ÁÉ½©•ÑÌ¹™¥±Ñ•È ¡ÁÉ½©•Ð¤€ôøÁÉ½©•Ð¹­¥¹€ôôôÑåÁ”¹¥¤ì(€€€¥˜€¡…ÍÍ¥¹•¹±•¹Ñ ¤ì(€€€€€Í¡½ÝQ½…ÍÐ¡5½Ù”½È‘•±•Ñ”Ñ¡”€‘í…ÍÍ¥¹•¹±•¹Ñ¡ôÁÉ½©•Ð‘í…ÍÍ¥¹•¹±•¹Ñ €ôôô€Ä€ü€œœ€è€Ìô¥¸Ñ¡¥ÌÑåÁ”™¥ÉÍÐ¹€°ÑÉÕ”¤ì(€€€€€É•ÑÕÉ¸ì(€€€ô(€€€½¹ÍÐ±…‰•°€ô™¥•±‘Q•áÐ¡ÑåÁ”¹±…‰•°°€•¸œ¤ñð™¥•±‘Q•áÐ¡ÑåÁ”¹±…‰•°°€…Èœ¤ñðÑåÁ”¹¥ì(€€€¥˜€ …Ý¥¹‘½Ü¹½¹™¥É´¡•±•Ñ”Ñ¡”€ˆ‘í±…‰•±ôˆÁÉ½©•ÐÑåÁ”ý€¤¤É•ÑÕÉ¸ì(€€€‘…Ñ„¹ÑåÁ•Ì¹ÍÁ±¥”¡¥¹‘•à°€Ä¤ì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€€€Í¡½ÝQ½…ÍÐ AÉ½©•ÐÑåÁ”‘•±•Ñ•±½…±±ä¸±¥¬M…Ù”Ñ¼¥Ñ!ÕˆÑ¼ÁÕ‰±¥Í ¸œ¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€ÕÀœ€˜˜¥¹‘•à€ø€À¤ì(€€€m‘…Ñ„¹ÑåÁ•Ím¥¹‘•à€´€Åt°‘…Ñ„¹ÑåÁ•Ím¥¹‘•áut€ôm‘…Ñ„¹ÑåÁ•Ím¥¹‘•át°‘…Ñ„¹ÑåÁ•Ím¥¹‘•à€´€Åutì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€‘½Ý¸œ€˜˜¥¹‘•à€ð‘…Ñ„¹ÑåÁ•Ì¹±•¹Ñ €´€Ä¤ì(€€€m‘…Ñ„¹ÑåÁ•Ím¥¹‘•à€¬€Åt°‘…Ñ„¹ÑåÁ•Ím¥¹‘•áut€ôm‘…Ñ„¹ÑåÁ•Ím¥¹‘•át°‘…Ñ„¹ÑåÁ•Ím¥¹‘•à€¬€Åutì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€ô)ô¤ì()Í­¥±±1¥ÍÐ¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°€¡•Ù•¹Ð¤€ôøì(€½¹ÍÐ‰ÕÑÑ½¸€ô•Ù•¹Ð¹Ñ…É•Ð¹±½Í•ÍÐ ‰ÕÑÑ½¹m‘…Ñ„µ…Ñ¥½¹tœ¤ì(€¥˜€ …‰ÕÑÑ½¸ñð€…‘…Ñ„¤É•ÑÕÉ¸ì(€½¹ÍÐ…Ñ¥½¸€ô‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹…Ñ¥½¸ì(€¥˜€¡…Ñ¥½¸€ôôô€É•µ½Ù”µ¥Ñ•´œ¤ì(€€€½¹ÍÐÉ½ÕÁ%¹‘•à€ô9Õµ‰•È¡‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹É½ÕÀ¤ì(€€€½¹ÍÐ¥Ñ•µ%¹‘•à€ô9Õµ‰•È¡‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹¥Ñ•´¤ì(€€€½¹ÍÐÉ½ÕÀ€ô‘…Ñ„¹Í­¥±±ÍmÉ½ÕÁ%¹‘•átì(€€€¥˜€ …É½ÕÀñð€…ÉÉ…ä¹¥ÍÉÉ…ä¡É½ÕÀ¹¥Ñ•µÌ¤ñð€…É½ÕÀ¹¥Ñ•µÍm¥Ñ•µ%¹‘•át¤É•ÑÕÉ¸ì(€€€½¹ÍÐ±…‰•°€ô™¥•±‘Q•áÐ¡É½ÕÀ¹¥Ñ•µÍm¥Ñ•µ%¹‘•át°€•¸œ¤ñð™¥•±‘Q•áÐ¡É½ÕÀ¹¥Ñ•µÍm¥Ñ•µ%¹‘•át°€…Èœ¤ñð€Ñ¡¥Ì¥Ñ•´œì(€€€¥˜€ …Ý¥¹‘½Ü¹½¹™¥É´¡I•µ½Ù”€ˆ‘í±…‰•±ôˆ™É½´Ñ¡¥ÌÍ­¥±°É½ÕÀý€¤¤É•ÑÕÉ¸ì(€€€É½ÕÀ¹¥Ñ•µÌ¹ÍÁ±¥”¡¥Ñ•µ%¹‘•à°€Ä¤ì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€€€Í¡½ÝQ½…ÍÐ M­¥±°É•µ½Ù•±½…±±ä¸±¥¬M…Ù”Ñ¼¥Ñ!ÕˆÑ¼ÁÕ‰±¥Í ¸œ¤ì(€€€É•ÑÕÉ¸ì(€ô(€½¹ÍÐ¥¹‘•à€ô9Õµ‰•È¡‰ÕÑÑ½¸¹‘…Ñ…Í•Ð¹¥¹‘•à¤ì(€¥˜€ …9Õµ‰•È¹¥Í%¹Ñ••È¡¥¹‘•à¤ñð€…‘…Ñ„¹Í­¥±±Ím¥¹‘•át¤É•ÑÕÉ¸ì(€¥˜€¡…Ñ¥½¸€ôôô€•‘¥Ðœ¤ì(€€€½Á•¹M­¥±±5½‘…°¡¥¹‘•à¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€‘•±•Ñ”œ¤ì(€€€½¹ÍÐÑ¥Ñ±”€ô™¥•±‘Q•áÐ¡‘…Ñ„¹Í­¥±±Ím¥¹‘•át¹Ñ¥Ñ±”°€•¸œ¤ñð™¥•±‘Q•áÐ¡‘…Ñ„¹Í­¥±±Ím¥¹‘•át¹Ñ¥Ñ±”°€…Èœ¤ñð€Ñ¡¥ÌÍ­¥±°É½ÕÀœì(€€€¥˜€ …Ý¥¹‘½Ü¹½¹™¥É´¡•±•Ñ”Ñ¡”€ˆ‘íÑ¥Ñ±•ôˆÍ­¥±°É½ÕÀý€¤¤É•ÑÕÉ¸ì(€€€‘…Ñ„¹Í­¥±±Ì¹ÍÁ±¥”¡¥¹‘•à°€Ä¤ì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€€€Í¡½ÝQ½…ÍÐ M­¥±°É½ÕÀ‘•±•Ñ•±½…±±ä¸±¥¬M…Ù”Ñ¼¥Ñ!ÕˆÑ¼ÁÕ‰±¥Í ¸œ¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€ÕÀœ€˜˜¥¹‘•à€ø€À¤ì(€€€m‘…Ñ„¹Í­¥±±Ím¥¹‘•à€´€Åt°‘…Ñ„¹Í­¥±±Ím¥¹‘•áut€ôm‘…Ñ„¹Í­¥±±Ím¥¹‘•át°‘…Ñ„¹Í­¥±±Ím¥¹‘•à€´€Åutì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€ô•±Í”¥˜€¡…Ñ¥½¸€ôôô€‘½Ý¸œ€˜˜¥¹‘•à€ð‘…Ñ„¹Í­¥±±Ì¹±•¹Ñ €´€Ä¤ì(€€€m‘…Ñ„¹Í­¥±±Ím¥¹‘•à€¬€Åt°‘…Ñ„¹Í­¥±±Ím¥¹‘•áut€ôm‘…Ñ„¹Í­¥±±Ím¥¹‘•át°‘…Ñ„¹Í­¥±±Ím¥¹‘•à€¬€Åutì(€€€µ…É­¥ÉÑä ¤ì(€€€É•¹‘•É±° ¤ì(€ô)ô¤ì()Ý¥¹‘½Ü¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ‰•™½É•Õ¹±½…œ°€¡•Ù•¹Ð¤€ôøì(€¥˜€ …‘¥ÉÑä¤É•ÑÕÉ¸ì(€•Ù•¹Ð¹ÁÉ•Ù•¹Ñ•™…Õ±Ð ¤ì(€•Ù•¹Ð¹É•ÑÕÉ¹Y…±Õ”€ô€œœì)ô¤ì((¼¨€´´´´´´´´´´‰½½Ð€´´´´´´´´´´€¨¼)ÕÁ‘…Ñ•M…Ù•U¤ ¤ì)¥˜€¡¥ÍM•ÍÍ¥½¹U¹±½­• ¤¤ì(€Í¡½Ý‘µ¥¹M¡•±° ¤ì)ô•±Í”ì(€Í¡½Ý1½­MÉ••¸ ¤ì)ô(LbµÊ{
+      if (tone) node.tone = tone;
+      nodes.push(node);
+    }
+    if (nodes.length) rows.push(nodes);
+  }
+  return rows;
+}
+
+function handleProjectSubmit(event) {
+  event.preventDefault();
+  if (!data) return;
+  const value = (selector) => String(($(selector) && $(selector).value) || '').trim();
+  const selectedType = projectType(value('#p-kind')) || (data.types && data.types[0]) || DEFAULT_TYPES[0];
+  const kind = selectedType.id;
+  const layout = selectedType.layout === 'web' ? 'web' : 'engineering';
+  const typeLabelEn = fieldText(selectedType.label, 'en') || selectedType.id;
+  const typeLabelAr = fieldText(selectedType.label, 'ar') || typeLabelEn;
+  const titleEn = value('#p-title-en');
+  const titleAr = value('#p-title-ar');
+  const descEn = value('#p-desc-en');
+  const descAr = value('#p-desc-ar');
+  if (!titleEn || !descEn) return;
+
+  const tagEnList = parseList(value('#p-tags-en'));
+  const tagArList = parseList(value('#p-tags-ar'));
+  const tags = tagEnList.map((en, index) => ({ en, ar: tagArList[index] || en }));
+  const links = [];
+  const githubUrl = value('#p-github');
+  const demoUrl = value('#p-demo');
+  if (githubUrl && !isHttpUrl(githubUrl)) {
+    showToast('GitHub URL must start with http:// or https://', true);
+    $('#p-github').focus();
+    return;
+  }
+  if (demoUrl && !isHttpUrl(demoUrl)) {
+    showToast('Demo URL must start with http:// or https://', true);
+    $('#p-demo').focus();
+    return;
+  }
+  if (githubUrl) links.push({ type: 'github', url: githubUrl });
+  if (demoUrl) links.push({ type: 'demo', url: demoUrl });
+
+  let id = editingProjectId;
+  if (!id) {
+    const existingIds = data.projects.map((project) => project.id);
+    id = uniqueId(slugify(titleEn), existingIds);
+  }
+
+  const project = {
+    id,
+    kind,
+    title: bi(titleEn, titleAr),
+    description: bi(descEn, descAr),
+    tags,
+    image: value('#p-image'),
+    imageAlt: bi(value('#p-alt-en'), value('#p-alt-ar')),
+    links
+  };
+
+  if (layout === 'engineering') {
+    project.visualLabel = bi(value('#p-label-en'), value('#p-label-ar'));
+    project.meta = bi(value('#p-meta-en'), value('#p-meta-ar'));
+    const pillEn = value('#p-pill-en');
+    const pillAr = value('#p-pill-ar');
+    if (pillEn || pillAr) project.pill = bi(pillEn, pillAr);
+    const rows = parseArchitecture(value('#p-arch-en'), value('#p-arch-ar'));
+    if (rows.length) {
+      project.arch = {
+        caption: {
+          en: 'System architecture',
+          ar: 'Ø¨Ù†ÙŠØ© Ø§Ù„Ù†Ø¸Ø§Ù…'
+        },
+        rows
+      };
+    }
+    const detailsEn = value('#p-details-en');
+    const detailsAr = value('#p-details-ar');
+    if (detailsEn || detailsAr) project.details = bi(detailsEn, detailsAr);
+  } else {
+    const badgeFallbackEn = kind === 'web' ? 'WordPress Project' : typeLabelEn;
+    const badgeFallbackAr = kind === 'web' ? 'Ù…Ø´Ø±ÙˆØ¹ ÙˆÙˆØ±Ø¯Ø¨Ø±ÙŠØ³' : typeLabelAr;
+    const categoryFallbackEn = kind === 'web' ? 'WEBSITE DEVELOPMENT' : typeLabelEn.toUpperCase();
+    const categoryFallbackAr = kind === 'web' ? 'ØªØ·ÙˆÙŠØ± Ø§Ù„Ù…ÙˆØ§Ù‚Ø¹' : typeLabelAr;
+    project.badge = bi(value('#p-badge-en') || badgeFallbackEn, value('#p-badge-ar') || badgeFallbackAr);
+    project.category = bi(value('#p-category-en') || categoryFallbackEn, value('#p-category-ar') || categoryFallbackAr);
+  }
+
+  if (editingProjectId) {
+    const index = data.projects.findIndex((item) => item.id === editingProjectId);
+    if (index !== -1) data.projects[index] = project;
+  } else {
+    data.projects.push(project);
+  }
+  editingProjectId = null;
+  closeModal(projectModal);
+  markDirty();
+  renderAll();
+  showToast('Project saved locally. Click Save to GitHub to publish.');
+}
+
+/* ---------- image upload + project type modal ---------- */
+function bytesToBase64Chunked(bytes) {
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let index = 0; index < bytes.length; index += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function uploadProjectImage(file) {
+  if (!file) return;
+  if (!token || !data) {
+    showToast('Connect to GitHub before uploading an image.', true);
+    return;
+  }
+  const allowed = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif' };
+  if (!allowed[file.type]) {
+    showToast('Use a PNG, JPEG, WebP, GIF, or AVIF image.', true);
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    showToast('Image is too large. Keep uploads under 5 MB.', true);
+    return;
+  }
+  pImageStatus.classList.remove('is-error');
+  pImageStatus.textContent = `Uploading ${file.name} to GitHub...`;
+  if (pImageFile) pImageFile.disabled = true;
+  try {
+    const title = String(($('#p-title-en') && $('#p-title-en').value) || 'project').trim();
+    const filename = `${slugify(title)}-${Date.now()}.${allowed[file.type]}`;
+    const path = `assets/images/uploads/${filename}`;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+    const response = await apiFetch(`/repos/${OWNER}/${REPO}/contents/${encodedPath}`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        message: `Upload project image ${filename}`,
+        content: bytesToBase64Chunked(bytes),
+        branch: BRANCH
+      })
+    });
+    const savedPath = response && response.content && response.content.path ? response.content.path : path;
+    if (pImage) pImage.value = savedPath;
+    updateImagePreview();
+    pImageStatus.textContent = `Uploaded to ${savedPath}. Save the project to use it.`;
+    showToast('Image uploaded to GitHub. Save the project to publish it.');
+  } catch (error) {
+    pImageStatus.textContent = friendlyError(error, 'uploading the image');
+    pImageStatus.classList.add('is-error');
+    showToast(friendlyError(error, 'uploading the image'), true);
+  } finally {
+    if (pImageFile) pImageFile.disabled = false;
+  }
+}
+
+function openTypeModal(index) {
+  editingTypeIndex = typeof index === 'number' ? index : null;
+  typeForm.reset();
+  const type = editingTypeIndex !== null && data.types[editingTypeIndex] ? data.types[editingTypeIndex] : null;
+  const layoutSelect = $('#t-layout');
+  layoutSelect.disabled = false;
+  if (type) {
+    setValue('#t-label-en', fieldText(type.label, 'en'));
+    setValue('#t-label-ar', fieldText(type.label, 'ar'));
+    layoutSelect.value = type.layout === 'web' ? 'web' : 'engineering';
+    setValue('#t-eyebrow-en', fieldText(type.eyebrow, 'en'));
+    setValue('#t-eyebrow-ar', fieldText(type.eyebrow, 'ar'));
+    setValue('#t-heading-en', fieldText(type.heading, 'en'));
+    setValue('#t-heading-ar', fieldText(type.heading, 'ar'));
+    setValue('#t-desc-en', fieldText(type.description, 'en'));
+    setValue('#t-desc-ar', fieldText(type.description, 'ar'));
+    if (isBuiltInType(type)) layoutSelect.disabled = true;
+  }
+  typeModalTitle.textContent = type ? 'Edit project type' : 'Add project type';
+  typeModal.hidden = false;
+  document.body.classList.add('modal-open');
+  const labelField = $('#t-label-en');
+  if (labelField) labelField.focus();
+}
+
+function handleTypeSubmit(event) {
+  event.preventDefault();
+  if (!data) return;
+  const value = (selector) => String(($(selector) && $(selector).value) || '').trim();
+  const labelEn = value('#t-label-en');
+  const labelAr = value('#t-label-ar');
+  if (!labelEn) return;
+  if (editingTypeIndex !== null && data.types[editingTypeIndex]) {
+    const type = data.types[editingTypeIndex];
+    type.label = bi(labelEn, labelAr);
+    if (!isBuiltInType(type)) {
+      type.layout = value('#t-layout') === 'web' ? 'web' : 'engineering';
+      if (value('#t-eyebrow-en') || value('#t-eyebrow-ar')) type.eyebrow = bi(value('#t-eyebrow-en'), value('#t-eyebrow-ar'));
+      else delete type.eyebrow;
+      if (value('#t-heading-en') || value('#t-heading-ar')) type.heading = bi(value('#t-heading-en'), value('#t-heading-ar'));
+      else delete type.heading;
+      if (value('#t-desc-en') || value('#t-desc-ar')) type.description = bi(value('#t-desc-en'), value('#t-desc-ar'));
+      else delete type.description;
+    }
+  } else {
+    const existingIds = data.types.map((type) => type.id);
+    const id = uniqueId(slugify(labelEn), existingIds);
+    const type = { id, label: bi(labelEn, labelAr), layout: value('#t-layout') === 'web' ? 'web' : 'engineering' };
+    if (value('#t-eyebrow-en') || value('#t-eyebrow-ar')) type.eyebrow = bi(value('#t-eyebrow-en'), value('#t-eyebrow-ar'));
+    if (value('#t-heading-en') || value('#t-heading-ar')) type.heading = bi(value('#t-heading-en'), value('#t-heading-ar'));
+    if (value('#t-desc-en') || value('#t-desc-ar')) type.description = bi(value('#t-desc-en'), value('#t-desc-ar'));
+    data.types.push(type);
+  }
+  editingTypeIndex = null;
+  closeModal(typeModal);
+  markDirty();
+  renderAll();
+  showToast('Project type saved locally. Click Save to GitHub to publish.');
+}
+
+/* ---------- skill modal ---------- */
+function openSkillModal(groupIndex) {
+  editingSkillIndex = typeof groupIndex === 'number' ? groupIndex : null;
+  skillForm.reset();
+  if (editingSkillIndex !== null) {
+    const group = data.skills[editingSkillIndex];
+    if (group) {
+      setValue('#s-title-en', fieldText(group.title, 'en'));
+      setValue('#s-title-ar', fieldText(group.title, 'ar'));
+      const items = Array.isArray(group.items) ? group.items : [];
+      setValue('#s-items-en', items.map((item) => fieldText(item, 'en')).join('\n'));
+      setValue('#s-items-ar', items.map((item) => fieldText(item, 'ar')).join('\n'));
+    }
+  }
+  skillModalTitle.textContent = editingSkillIndex !== null ? 'Edit skill group' : 'Add skill group';
+  skillModal.hidden = false;
+  document.body.classList.add('modal-open');
+  const titleField = $('#s-title-en');
+  if (titleField) titleField.focus();
+}
+
+function handleSkillSubmit(event) {
+  event.preventDefault();
+  if (!data) return;
+  const value = (selector) => String(($(selector) && $(selector).value) || '').trim();
+  const titleEn = value('#s-title-en');
+  const titleAr = value('#s-title-ar');
+  const itemsEn = parseLines(value('#s-items-en'));
+  const itemsAr = parseLines(value('#s-items-ar'));
+  if (!titleEn || !itemsEn.length) return;
+  const count = Math.max(itemsEn.length, itemsAr.length);
+  const items = [];
+  for (let index = 0; index < count; index += 1) {
+    const en = itemsEn[index] || itemsAr[index];
+    const ar = itemsAr[index] || en;
+    items.push(bi(en, ar));
+  }
+  let group;
+  if (editingSkillIndex !== null && data.skills[editingSkillIndex]) {
+    group = data.skills[editingSkillIndex];
+    group.title = bi(titleEn, titleAr);
+    group.items = items;
+    if (!group.id) group.id = uniqueId(slugify(titleEn), data.skills.map((item) => item.id).filter(Boolean));
+  } else {
+    const existingIds = data.skills.map((item) => item.id).filter(Boolean);
+    group = { id: uniqueId(slugify(titleEn), existingIds), title: bi(titleEn, titleAr), items };
+    data.skills.push(group);
+  }
+  editingSkillIndex = null;
+  closeModal(skillModal);
+  markDirty();
+  renderAll();
+  showToast('Skill group saved locally. Click Save to GitHub to publish.');
+}
+
+/* ---------- modal utilities ---------- */
+function closeModal(modal) {
+  if (!modal) return;
+  modal.hidden = true;
+  if (projectModal.hidden && typeModal.hidden && skillModal.hidden) document.body.classList.remove('modal-open');
+}
+
+/* ---------- event listeners ---------- */
+lockForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const passphrase = lockPassphrase.value;
+  const hasLock = Boolean(readLockRecord());
+  lockBtn.disabled = true;
+  if (!hasLock) {
+    if (passphrase.length < 8) {
+      setLockStatus('Use at least 8 characters for the passphrase.', 'error');
+      lockBtn.disabled = false;
+      return;
+    }
+    if (passphrase !== lockConfirm.value) {
+      setLockStatus('The passphrases do not match.', 'error');
+      lockConfirm.value = '';
+      lockConfirm.focus();
+      lockBtn.disabled = false;
+      return;
+    }
+    setLockStatus('Saving passphrase lock...');
+    try {
+      await createLock(passphrase);
+    } catch (error) {
+      setLockStatus(error && error.message ? error.message : 'Could not save the passphrase lock.', 'error');
+      lockBtn.disabled = false;
+      return;
+    }
+    setSessionUnlocked(true);
+    setLockStatus('');
+    await showAdminShell();
+    lockBtn.disabled = false;
+    return;
+  }
+  setLockStatus('Checking passphrase...');
+  try {
+    const valid = await checkPassphrase(passphrase);
+    if (!valid) {
+      setLockStatus('That passphrase is not correct.', 'error');
+      lockPassphrase.value = '';
+      lockPassphrase.focus();
+      lockBtn.disabled = false;
+      return;
+    }
+  } catch (error) {
+    setLockStatus(error && error.message ? error.message : 'Could not check the passphrase.', 'error');
+    lockBtn.disabled = false;
+    return;
+  }
+  setSessionUnlocked(true);
+  setLockStatus('');
+  await showAdminShell();
+  lockBtn.disabled = false;
+});
+
+lockNowBtn.addEventListener('click', () => {
+  if (dirty && !window.confirm('Discard unsaved changes and lock the editor?')) return;
+  token = '';
+  data = null;
+  fileSha = '';
+  dirty = false;
+  editingProjectId = null;
+  editingTypeIndex = null;
+  editingSkillIndex = null;
+  setSessionUnlocked(false);
+  showLockScreen();
+});
+
+resetLockBtn.addEventListener('click', () => {
+  if (!window.confirm('Reset the admin passphrase on this device? The saved GitHub token will also be removed from this browser.')) return;
+  setSessionUnlocked(false);
+  storeToken('', false);
+  try { localStorage.removeItem(LOCK_KEY); } catch (error) { /* storage unavailable */ }
+  token = '';
+  data = null;
+  fileSha = '';
+  dirty = false;
+  editingProjectId = null;
+  editingTypeIndex = null;
+  editingSkillIndex = null;
+  showLockScreen();
+});
+
+connectForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  connectWithToken(tokenInput.value.trim(), rememberToken.checked);
+});
+
+disconnectBtn.addEventListener('click', () => {
+  if (dirty && !window.confirm('Discard unsaved changes and disconnect?')) return;
+  token = '';
+  storeToken('', false);
+  data = null;
+  fileSha = '';
+  dirty = false;
+  editingProjectId = null;
+  editingTypeIndex = null;
+  editingSkillIndex = null;
+  tokenInput.value = '';
+  setConnectStatus('Disconnected.');
+  connectPanel.hidden = false;
+  editor.hidden = true;
+  disconnectBtn.hidden = true;
+  updateSaveUi();
+});
+
+saveBtn.addEventListener('click', saveDataToGithub);
+reloadBtn.addEventListener('click', async () => {
+  if (dirty && !window.confirm('Discard unsaved changes and reload from GitHub?')) return;
+  try {
+    await loadDataFromGithub();
+    dirty = false;
+    renderAll();
+    showToast('Reloaded from GitHub.');
+  } catch (error) {
+    showToast(friendlyError(error, 'reloading'), true);
+  }
+});
+
+tabButtons.forEach((button) => {
+  button.addEventListener('click', () => setActiveTab(button.dataset.tab));
+});
+
+addProjectBtn.addEventListener('click', () => openProjectModal(null));
+addTypeBtn.addEventListener('click', () => openTypeModal(null));
+addSkillBtn.addEventListener('click', () => openSkillModal(null));
+
+pKind.addEventListener('change', syncKindFields);
+pImage.addEventListener('input', updateImagePreview);
+pImageFile.addEventListener('change', () => {
+  const file = pImageFile.files && pImageFile.files[0];
+  if (file) uploadProjectImage(file);
+});
+if (projectSearch) {
+  projectSearch.addEventListener('input', () => {
+    projectQuery = projectSearch.value;
+    renderProjectList();
+  });
+}
+
+projectForm.addEventListener('submit', handleProjectSubmit);
+typeForm.addEventListener('submit', handleTypeSubmit);
+skillForm.addEventListener('submit', handleSkillSubmit);
+
+$('#close-project-modal').addEventListener('click', () => closeModal(projectModal));
+$('#cancel-project-btn').addEventListener('click', () => closeModal(projectModal));
+$('#close-type-modal').addEventListener('click', () => closeModal(typeModal));
+$('#cancel-type-btn').addEventListener('click', () => closeModal(typeModal));
+$('#close-skill-modal').addEventListener('click', () => closeModal(skillModal));
+$('#cancel-skill-btn').addEventListener('click', () => closeModal(skillModal));
+
+[projectModal, typeModal, skillModal].forEach((modal) => {
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal(modal);
+  });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if (!projectModal.hidden) closeModal(projectModal);
+  if (!typeModal.hidden) closeModal(typeModal);
+  if (!skillModal.hidden) closeModal(skillModal);
+});
+
+projectList.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || !data) return;
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+  const index = data.projects.findIndex((project) => project.id === id);
+  if (index === -1) return;
+  if (action === 'edit') {
+    openProjectModal(data.projects[index]);
+  } else if (action === 'duplicate') {
+    const source = data.projects[index];
+    const copy = JSON.parse(JSON.stringify(source));
+    const existingIds = data.projects.map((project) => project.id);
+    copy.id = uniqueId(`${source.id}-copy`, existingIds);
+    if (copy.title) {
+      const copyEn = fieldText(source.title, 'en');
+      const copyAr = fieldText(source.title, 'ar');
+      copy.title = bi(copyEn ? `${copyEn} (copy)` : '', copyAr ? `${copyAr} (Ù†Ø³Ø®Ø©)` : '');
+    }
+    data.projects.splice(index + 1, 0, copy);
+    markDirty();
+    renderAll();
+    showToast('Project duplicated locally. Click Save to GitHub to publish.');
+  } else if (action === 'delete') {
+    const title = fieldText(data.projects[index].title, 'en') || fieldText(data.projects[index].title, 'ar') || 'this project';
+    if (!window.confirm(`Delete "${title}"? This removes it from the public portfolio after saving.`)) return;
+    data.projects.splice(index, 1);
+    markDirty();
+    renderAll();
+    showToast('Project deleted locally. Click Save to GitHub to publish.');
+  } else if (action === 'up' && index > 0) {
+    [data.projects[index - 1], data.projects[index]] = [data.projects[index], data.projects[index - 1]];
+    markDirty();
+    renderAll();
+  } else if (action === 'down' && index < data.projects.length - 1) {
+    [data.projects[index + 1], data.projects[index]] = [data.projects[index], data.projects[index + 1]];
+    markDirty();
+    renderAll();
+  }
+});
+
+typeList.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || !data) return;
+  const index = Number(button.dataset.index);
+  if (!Number.isInteger(index) || !data.types[index]) return;
+  const action = button.dataset.action;
+  if (action === 'edit') {
+    openTypeModal(index);
+  } else if (action === 'delete') {
+    const type = data.types[index];
+    if (isBuiltInType(type)) return;
+    const assigned = data.projects.filter((project) => project.kind === type.id);
+    if (assigned.length) {
+      showToast(`Move or delete the ${assigned.length} project${assigned.length === 1 ? '' : 's'} in this type first.`, true);
+      return;
+    }
+    const label = fieldText(type.label, 'en') || fieldText(type.label, 'ar') || type.id;
+    if (!window.confirm(`Delete the "${label}" project type?`)) return;
+    data.types.splice(index, 1);
+    markDirty();
+    renderAll();
+    showToast('Project type deleted locally. Click Save to GitHub to publish.');
+  } else if (action === 'up' && index > 0) {
+    [data.types[index - 1], data.types[index]] = [data.types[index], data.types[index - 1]];
+    markDirty();
+    renderAll();
+  } else if (action === 'down' && index < data.types.length - 1) {
+    [data.types[index + 1], data.types[index]] = [data.types[index], data.types[index + 1]];
+    markDirty();
+    renderAll();
+  }
+});
+
+skillList.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || !data) return;
+  const action = button.dataset.action;
+  if (action === 'remove-item') {
+    const groupIndex = Number(button.dataset.group);
+    const itemIndex = Number(button.dataset.item);
+    const group = data.skills[groupIndex];
+    if (!group || !Array.isArray(group.items) || !group.items[itemIndex]) return;
+    const label = fieldText(group.items[itemIndex], 'en') || fieldText(group.items[itemIndex], 'ar') || 'this item';
+    if (!window.confirm(`Remove "${label}" from this skill group?`)) return;
+    group.items.splice(itemIndex, 1);
+    markDirty();
+    renderAll();
+    showToast('Skill removed locally. Click Save to GitHub to publish.');
+    return;
+  }
+  const index = Number(button.dataset.index);
+  if (!Number.isInteger(index) || !data.skills[index]) return;
+  if (action === 'edit') {
+    openSkillModal(index);
+  } else if (action === 'delete') {
+    const title = fieldText(data.skills[index].title, 'en') || fieldText(data.skills[index].title, 'ar') || 'this skill group';
+    if (!window.confirm(`Delete the "${title}" skill group?`)) return;
+    data.skills.splice(index, 1);
+    markDirty();
+    renderAll();
+    showToast('Skill group deleted locally. Click Save to GitHub to publish.');
+  } else if (action === 'up' && index > 0) {
+    [data.skills[index - 1], data.skills[index]] = [data.skills[index], data.skills[index - 1]];
+    markDirty();
+    renderAll();
+  } else if (action === 'down' && index < data.skills.length - 1) {
+    [data.skills[index + 1], data.skills[index]] = [data.skills[index], data.skills[index + 1]];
+    markDirty();
+    renderAll();
+  }
+});
+
+window.addEventListener('beforeunload', (event) => {
+  if (!dirty) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
+
+/* ---------- boot ---------- */
+updateSaveUi();
+if (isSessionUnlocked()) {
+  showAdminShell();
+} else {
+  showLockScreen();
+}
