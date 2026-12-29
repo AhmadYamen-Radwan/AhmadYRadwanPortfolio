@@ -245,7 +245,7 @@ h1 {
 .project-visual { position: relative; overflow: hidden; aspect-ratio: 5 / 4; max-height: 420px; background: #12041d; }
 .project-image {
   display: block; width: 100%; height: 100%;
-  object-fit: contain; object-position: center;
+  object-fit: cover; object-position: center;
   transition: transform .35s ease;
 }
 .project-card:hover .project-image { transform: scale(1.03); }
@@ -479,7 +479,7 @@ h1 {
 }
 .web-project-image img {
   display: block; width: 100%; height: 100%;
-  object-fit: contain; transition: transform 0.4s ease;
+  object-fit: cover; transition: transform 0.4s ease;
 }
 .web-project-card:hover .web-project-image img { transform: scale(1.03); }
 .web-project-overlay {

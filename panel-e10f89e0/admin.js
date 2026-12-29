@@ -25,7 +25,8 @@ const saveBtn = $('#save-btn');
 const reloadBtn = $('#reload-btn');
 const saveStatus = $('#save-status');
 const tabButtons = $$('.tab');
-const tabPanels = { projects: $('#tab-projects'), types: $('#tab-types'), skills: $('#tab-skills') };
+const tabPanels = { projects: $('#tab-projects'), types: $('#tab-types'), skills: $('#tab-skills'), content: $('#tab-content') };
+const contentForm = $('#content-form');
 const projectList = $('#project-list');
 const projectEmpty = $('#project-empty');
 const projectCount = $('#project-count');
@@ -76,6 +77,130 @@ const UNLOCK_KEY = 'portfolio-admin-unlocked';
 const DEFAULT_TYPES = [
   { id: 'engineering', label: { en: 'Engineering', ar: 'هندسة' }, layout: 'engineering', builtin: 'projects' },
   { id: 'web', label: { en: 'Web', ar: 'ويب' }, layout: 'web', builtin: 'web' }
+];
+
+const CONTENT_SCHEMA = [
+  {
+    title: 'Page metadata',
+    fields: [
+      { path: 'meta.title', label: 'Page title (browser tab and social shares)', type: 'bi' },
+      { path: 'meta.description', label: 'Meta description', type: 'bi', multiline: true }
+    ]
+  },
+  {
+    title: 'Profile & links',
+    fields: [
+      { path: 'profile.firstName', label: 'First name', type: 'bi' },
+      { path: 'profile.lastName', label: 'Last name', type: 'bi' },
+      { path: 'profile.role', label: 'Hero subtitle (role)', type: 'bi' },
+      { path: 'profile.status', label: 'Status line on the photo', type: 'bi' },
+      { path: 'profile.hello', label: 'Greeting line', type: 'bi' },
+      { path: 'profile.availability', label: 'Availability badge', type: 'bi' },
+      { path: 'profile.image', label: 'Profile image path', type: 'text' },
+      { path: 'profile.imageAlt', label: 'Profile image alt text', type: 'bi' },
+      { path: 'profile.location', label: 'Location', type: 'bi' },
+      { path: 'profile.disciplines', label: 'Disciplines', type: 'bi' },
+      { path: 'profile.email', label: 'Email address', type: 'text' },
+      { path: 'profile.cvUrl', label: 'CV link', type: 'text' },
+      { path: 'profile.linkedinUrl', label: 'LinkedIn URL', type: 'text' },
+      { path: 'profile.githubUrl', label: 'GitHub URL', type: 'text' }
+    ]
+  },
+  {
+    title: 'Hero',
+    fields: [
+      { path: 'hero.tags', label: 'Hero tags (separate with ·)', type: 'bi' },
+      { path: 'hero.description', label: 'Hero description', type: 'bi', multiline: true },
+      { path: 'hero.signalCaption', label: 'Signal path caption', type: 'bi' },
+      { path: 'hero.focusKicker', label: 'Focus card kicker', type: 'bi' },
+      { path: 'hero.focusHeading', label: 'Focus card heading', type: 'bi' }
+    ],
+    lists: [
+      { path: 'hero.signal', title: 'Signal path steps', itemName: 'Step', fields: [{ path: '', label: 'Step text', type: 'bi' }] },
+      { path: 'hero.focus', title: 'Focus rows', itemName: 'Focus row', fields: [{ path: '', label: 'Row text', type: 'bi' }] }
+    ]
+  },
+  {
+    title: 'Proof strip',
+    lists: [
+      {
+        path: 'proof.stats', title: 'Proof stats', itemName: 'Stat',
+        fields: [
+          { path: 'value', label: 'Value', type: 'text' },
+          { path: 'label', label: 'Label', type: 'bi', multiline: true }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'About',
+    fields: [
+      { path: 'about.eyebrow', label: 'Eyebrow', type: 'bi' },
+      { path: 'about.heading.main', label: 'Heading (first part)', type: 'bi' },
+      { path: 'about.heading.accent', label: 'Heading accent (gradient part)', type: 'bi' },
+      { path: 'about.lead', label: 'Lead paragraph', type: 'bi', multiline: true },
+      { path: 'about.detail', label: 'Detail paragraph', type: 'bi', multiline: true }
+    ],
+    lists: [
+      {
+        path: 'about.education', title: 'Education cards', itemName: 'Card',
+        fields: [
+          { path: 'degree', label: 'Degree / title', type: 'bi' },
+          { path: 'major', label: 'Major / details', type: 'bi' },
+          { path: 'date', label: 'Date range', type: 'bi' },
+          { path: 'icon', label: 'Icon (engineering or wordpress)', type: 'text' }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Background timeline',
+    fields: [
+      { path: 'journey.eyebrow', label: 'Eyebrow', type: 'bi' },
+      { path: 'journey.heading.main', label: 'Heading (first part)', type: 'bi' },
+      { path: 'journey.heading.accent', label: 'Heading accent (gradient part)', type: 'bi' }
+    ],
+    lists: [
+      {
+        path: 'journey.items', title: 'Timeline items', itemName: 'Item',
+        fields: [
+          { path: 'date', label: 'Date', type: 'bi' },
+          { path: 'title', label: 'Title', type: 'bi' },
+          { path: 'detail', label: 'Detail', type: 'bi' }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Section headings',
+    fields: [
+      { path: 'sections.projects.eyebrow', label: 'Engineering projects: eyebrow', type: 'bi' },
+      { path: 'sections.projects.heading.main', label: 'Engineering projects: heading (first part)', type: 'bi' },
+      { path: 'sections.projects.heading.accent', label: 'Engineering projects: heading accent (gradient part)', type: 'bi' },
+      { path: 'sections.web.eyebrow', label: 'Web projects: eyebrow', type: 'bi' },
+      { path: 'sections.web.heading.main', label: 'Web projects: heading (first part)', type: 'bi' },
+      { path: 'sections.web.heading.accent', label: 'Web projects: heading accent (gradient part)', type: 'bi' },
+      { path: 'sections.web.description', label: 'Web projects: description', type: 'bi', multiline: true },
+      { path: 'sections.skills.eyebrow', label: 'Skills: eyebrow', type: 'bi' },
+      { path: 'sections.skills.heading.main', label: 'Skills: heading (first part)', type: 'bi' },
+      { path: 'sections.skills.heading.accent', label: 'Skills: heading accent (gradient part)', type: 'bi' }
+    ]
+  },
+  {
+    title: 'Contact',
+    fields: [
+      { path: 'contact.eyebrow', label: 'Eyebrow', type: 'bi' },
+      { path: 'contact.heading.main', label: 'Heading (first part)', type: 'bi' },
+      { path: 'contact.heading.accent', label: 'Heading accent (gradient part)', type: 'bi' },
+      { path: 'contact.description', label: 'Description', type: 'bi', multiline: true }
+    ]
+  },
+  {
+    title: 'Footer',
+    fields: [
+      { path: 'footer.tagline', label: 'Footer tagline', type: 'bi' }
+    ]
+  }
 ];
 
 let token = '';
@@ -433,6 +558,7 @@ async function loadDataFromGithub() {
   data = parsed;
   if (!data.schema) data.schema = 2;
   ensureTypes();
+  ensureContent();
   fileSha = file.sha;
 }
 
@@ -445,7 +571,7 @@ async function saveDataToGithub() {
     const response = await apiFetch(`/repos/${OWNER}/${REPO}/contents/${DATA_PATH}`, {
       method: 'PUT',
       body: JSON.stringify({
-        message: 'Update portfolio projects and skills',
+        message: 'Update portfolio content',
         content: encodeBase64(content),
         sha: fileSha,
         branch: BRANCH
@@ -473,12 +599,185 @@ function markDirty() {
   updateSaveUi();
 }
 
+/* ---------- page content editor ---------- */
+function getByPath(root, path) {
+  if (!root) return undefined;
+  return String(path || '').split('.').filter(Boolean).reduce((node, key) => (
+    node && typeof node === 'object' ? node[key] : undefined
+  ), root);
+}
+
+function setByPath(root, path, value) {
+  const keys = String(path || '').split('.').filter(Boolean);
+  if (!keys.length) return;
+  let node = root;
+  keys.forEach((key, index) => {
+    if (index === keys.length - 1) {
+      node[key] = value;
+      return;
+    }
+    if (!node[key] || typeof node[key] !== 'object') node[key] = {};
+    node = node[key];
+  });
+}
+
+function ensureContent() {
+  if (!data) return;
+  if (!data.content || typeof data.content !== 'object' || Array.isArray(data.content)) data.content = {};
+}
+
+function findContentList(path) {
+  for (const group of CONTENT_SCHEMA) {
+    const list = (group.lists || []).find((entry) => entry.path === path);
+    if (list) return list;
+  }
+  return null;
+}
+
+function blankContentItem(list) {
+  if (list.fields.length === 1 && !list.fields[0].path) return { en: '', ar: '' };
+  const item = {};
+  list.fields.forEach((field) => {
+    if (!field.path) return;
+    item[field.path] = field.type === 'bi' ? { en: '', ar: '' } : '';
+  });
+  if (list.path === 'about.education') item.icon = 'engineering';
+  return item;
+}
+
+function renderContentField(field, value, path) {
+  const attribute = escapeHtml(path);
+  if (field.type === 'bi') {
+    const source = value && typeof value === 'object' ? value : {};
+    const en = source.en === undefined || source.en === null ? '' : String(source.en);
+    const ar = source.ar === undefined || source.ar === null ? '' : String(source.ar);
+    const inputs = field.multiline
+      ? `<label>English <textarea data-content-path="${attribute}" data-content-lang="en" rows="2">${escapeHtml(en)}</textarea></label>
+         <label>Arabic <textarea data-content-path="${attribute}" data-content-lang="ar" dir="auto" rows="2">${escapeHtml(ar)}</textarea></label>`
+      : `<label>English <input data-content-path="${attribute}" data-content-lang="en" type="text" value="${escapeHtml(en)}"/></label>
+         <label>Arabic <input data-content-path="${attribute}" data-content-lang="ar" dir="auto" type="text" value="${escapeHtml(ar)}"/></label>`;
+    return `<div class="field full content-bi"><span class="content-label">${escapeHtml(field.label)}</span><div class="content-bi-grid">${inputs}</div></div>`;
+  }
+  const text = value === undefined || value === null ? '' : String(value);
+  return `<label class="field full">${escapeHtml(field.label)}<input data-content-path="${attribute}" data-content-type="text" type="text" value="${escapeHtml(text)}"/></label>`;
+}
+
+function renderContentList(list) {
+  const raw = getByPath(data && data.content, list.path);
+  const items = Array.isArray(raw) ? raw : [];
+  const itemName = list.itemName.toLowerCase();
+  const itemsHtml = items.map((item, index) => {
+    const fieldsHtml = list.fields.map((field) => {
+      const path = `${list.path}.${index}${field.path ? `.${field.path}` : ''}`;
+      const value = field.path ? getByPath(item, field.path) : item;
+      return renderContentField(field, value, path);
+    }).join('');
+    return `<div class="content-list-item">
+      <div class="content-list-head">
+        <strong>${escapeHtml(list.itemName)} ${index + 1}</strong>
+        <div class="content-list-actions">
+          <button class="btn btn-ghost btn-small order-btn" type="button" data-content-move="-1" data-content-list-path="${escapeHtml(list.path)}" data-index="${index}" ${index === 0 ? 'disabled' : ''} aria-label="Move ${escapeHtml(itemName)} up">↑</button>
+          <button class="btn btn-ghost btn-small order-btn" type="button" data-content-move="1" data-content-list-path="${escapeHtml(list.path)}" data-index="${index}" ${index === items.length - 1 ? 'disabled' : ''} aria-label="Move ${escapeHtml(itemName)} down">↓</button>
+          <button class="btn btn-danger btn-small" type="button" data-content-remove="${escapeHtml(list.path)}" data-index="${index}" aria-label="Remove ${escapeHtml(itemName)} ${index + 1}">Remove</button>
+        </div>
+      </div>
+      <div class="form-grid">${fieldsHtml}</div>
+    </div>`;
+  }).join('');
+  return `<div class="content-list">
+    <div class="content-list-title">
+      <h4>${escapeHtml(list.title)}</h4>
+      <button class="btn btn-ghost btn-small" type="button" data-content-add="${escapeHtml(list.path)}">+ Add ${escapeHtml(itemName)}</button>
+    </div>
+    ${itemsHtml || '<p class="empty">No items yet.</p>'}
+  </div>`;
+}
+
+function renderContentForm() {
+  if (!contentForm) return;
+  if (!data) {
+    contentForm.innerHTML = '';
+    return;
+  }
+  ensureContent();
+  contentForm.innerHTML = CONTENT_SCHEMA.map((group) => {
+    const fieldsHtml = (group.fields || []).map((field) => renderContentField(field, getByPath(data.content, field.path), field.path)).join('');
+    const listsHtml = (group.lists || []).map((list) => renderContentList(list)).join('');
+    return `<section class="content-group">
+      <h3>${escapeHtml(group.title)}</h3>
+      ${fieldsHtml ? `<div class="form-grid">${fieldsHtml}</div>` : ''}
+      ${listsHtml}
+    </section>`;
+  }).join('');
+}
+
+function handleContentInput(event) {
+  const field = event.target.closest('[data-content-path]');
+  if (!field || !data) return;
+  ensureContent();
+  const path = field.dataset.contentPath;
+  if (field.dataset.contentLang) {
+    let target = getByPath(data.content, path);
+    if (!target || typeof target !== 'object' || Array.isArray(target)) {
+      target = { en: '', ar: '' };
+      setByPath(data.content, path, target);
+    }
+    target[field.dataset.contentLang] = field.value;
+  } else {
+    setByPath(data.content, path, field.value);
+  }
+  markDirty();
+}
+
+function handleContentClick(event) {
+  if (!data) return;
+  ensureContent();
+  const addButton = event.target.closest('[data-content-add]');
+  if (addButton) {
+    const list = findContentList(addButton.dataset.contentAdd);
+    if (!list) return;
+    let items = getByPath(data.content, list.path);
+    if (!Array.isArray(items)) {
+      items = [];
+      setByPath(data.content, list.path, items);
+    }
+    items.push(blankContentItem(list));
+    renderContentForm();
+    markDirty();
+    return;
+  }
+  const removeButton = event.target.closest('[data-content-remove]');
+  if (removeButton) {
+    const items = getByPath(data.content, removeButton.dataset.contentRemove);
+    if (Array.isArray(items)) items.splice(Number(removeButton.dataset.index), 1);
+    renderContentForm();
+    markDirty();
+    return;
+  }
+  const moveButton = event.target.closest('[data-content-move]');
+  if (moveButton) {
+    const items = getByPath(data.content, moveButton.dataset.contentListPath);
+    if (!Array.isArray(items)) return;
+    const index = Number(moveButton.dataset.index);
+    const delta = Number(moveButton.dataset.contentMove);
+    const swapIndex = index + delta;
+    if (swapIndex < 0 || swapIndex >= items.length) return;
+    const moved = items[index];
+    items[index] = items[swapIndex];
+    items[swapIndex] = moved;
+    renderContentForm();
+    markDirty();
+  }
+}
+
 /* ---------- rendering ---------- */
 function renderAll() {
   ensureTypes();
+  ensureContent();
   renderProjectList();
   renderTypeList();
   renderSkillList();
+  if (activeTab === 'content') renderContentForm();
   updateSaveUi();
 }
 
@@ -602,6 +901,7 @@ function setActiveTab(name) {
   Object.entries(tabPanels).forEach(([key, panel]) => {
     if (panel) panel.hidden = key !== name;
   });
+  if (name === 'content') renderContentForm();
 }
 
 /* ---------- project modal ---------- */
@@ -1119,6 +1419,11 @@ reloadBtn.addEventListener('click', async () => {
 tabButtons.forEach((button) => {
   button.addEventListener('click', () => setActiveTab(button.dataset.tab));
 });
+
+if (contentForm) {
+  contentForm.addEventListener('input', handleContentInput);
+  contentForm.addEventListener('click', handleContentClick);
+}
 
 addProjectBtn.addEventListener('click', () => openProjectModal(null));
 addTypeBtn.addEventListener('click', () => openTypeModal(null));

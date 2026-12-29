@@ -90,12 +90,15 @@ function applyLanguage(language) {
     const node = document.querySelector(selector);
     if (node) node.setAttribute('content', value);
   };
-  document.title = t.metaTitle;
-  setMeta('meta[name="description"]', t.metaDescription);
-  setMeta('meta[property="og:title"]', t.metaTitle);
-  setMeta('meta[property="og:description"]', t.metaDescription);
-  setMeta('meta[name="twitter:title"]', t.metaTitle);
-  setMeta('meta[name="twitter:description"]', t.metaDescription);
+  const contentMeta = portfolioData && portfolioData.content && portfolioData.content.meta;
+  const metaTitle = (contentMeta && pickField(contentMeta.title, language)) || t.metaTitle;
+  const metaDescription = (contentMeta && pickField(contentMeta.description, language)) || t.metaDescription;
+  document.title = metaTitle;
+  setMeta('meta[name="description"]', metaDescription);
+  setMeta('meta[property="og:title"]', metaTitle);
+  setMeta('meta[property="og:description"]', metaDescription);
+  setMeta('meta[name="twitter:title"]', metaTitle);
+  setMeta('meta[name="twitter:description"]', metaDescription);
   setMeta('meta[property="og:locale"]', language === 'ar' ? 'ar_AR' : 'en');
   setMeta('meta[property="og:locale:alternate"]', language === 'ar' ? 'en' : 'ar');
   const localizedUrl = `https://ahmadyamen-radwan.github.io/AhmadYRadwanPortfolio/${language === 'ar' ? '?lang=ar' : ''}`;
@@ -381,9 +384,216 @@ function renderCustomTypeSections(projects, types, language) {
   }).join('');
 }
 
+function buildHeadingHtml(field, language) {
+  if (!field || typeof field !== 'object') return '';
+  const main = pickField(field.main, language);
+  const accent = pickField(field.accent, language);
+  const mainHtml = main ? formatText(main, language) : '';
+  const accentHtml = accent ? formatText(accent, language) : '';
+  if (!mainHtml && !accentHtml) return '';
+  if (!accentHtml) return mainHtml;
+  if (!mainHtml) return `<span class="gradient-text">${accentHtml}</span>`;
+  return `${mainHtml} <span class="gradient-text">${accentHtml}</span>`;
+}
+
+function applySiteContent(language) {
+  const content = portfolioData && portfolioData.content;
+  if (!content) return;
+  const setHtml = (selector, value) => {
+    const node = document.querySelector(selector);
+    const text = pickField(value, language);
+    if (!node || !text) return;
+    node.innerHTML = formatText(text, language);
+  };
+  const setParagraph = (selector, value) => {
+    const node = document.querySelector(selector);
+    const text = pickField(value, language);
+    if (!node || !text) return;
+    node.innerHTML = formatText(text, language).replace(/\n/g, '<br/>');
+  };
+  const setHeading = (selector, field) => {
+    const node = document.querySelector(selector);
+    const html = buildHeadingHtml(field, language);
+    if (node && html) node.innerHTML = html;
+  };
+  const meta = content.meta || {};
+  const metaTitle = pickField(meta.title, language);
+  const metaDescription = pickField(meta.description, language);
+  if (metaTitle) document.title = metaTitle;
+  if (metaDescription) {
+    ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'].forEach((selector) => {
+      const node = document.querySelector(selector);
+      if (node) node.setAttribute('content', metaDescription);
+    });
+  }
+  if (metaTitle) {
+    ['meta[property="og:title"]', 'meta[name="twitter:title"]'].forEach((selector) => {
+      const node = document.querySelector(selector);
+      if (node) node.setAttribute('content', metaTitle);
+    });
+  }
+
+  const profile = content.profile || {};
+  const heroName = document.querySelector('#home .hero-copy h1');
+  const firstName = pickField(profile.firstName, language);
+  const lastName = pickField(profile.lastName, language);
+  if (heroName && (firstName || lastName)) {
+    heroName.innerHTML = `${escapeHtml(firstName)}${lastName ? ` <span class="gradient-text">${escapeHtml(lastName)}</span>` : ''}`;
+  }
+  setHtml('[data-i18n="hello"]', profile.hello);
+  setHtml('[data-i18n="heroRole"]', profile.role);
+  const availability = pickField(profile.availability, language);
+  const availabilityNode = document.querySelector('[data-i18n="openToWork"]');
+  if (availabilityNode && availability) {
+    availabilityNode.innerHTML = `<span class="status-dot"></span>${formatText(availability, language)}`;
+  }
+  const profilePicture = document.querySelector('.profile-picture');
+  if (profilePicture && profile.image) profilePicture.src = profile.image;
+  if (profilePicture) {
+    const alt = pickField(profile.imageAlt, language);
+    if (alt) profilePicture.alt = alt;
+  }
+  const profileStatus = document.querySelector('.profile-status');
+  const statusText = pickField(profile.status, language);
+  if (profileStatus && statusText) {
+    profileStatus.innerHTML = `<span class="status-dot"></span>${formatText(statusText, language)}`;
+  }
+  const heroCardFooter = document.querySelector('.hero-card-footer');
+  if (heroCardFooter) {
+    const location = pickField(profile.location, language);
+    const disciplines = pickField(profile.disciplines, language);
+    if (location || disciplines) {
+      heroCardFooter.innerHTML = `<span>${formatText(location, language)}</span><span>${formatText(disciplines, language)}</span>`;
+    }
+  }
+
+  const social = document.querySelector('.social-links');
+  if (social) {
+    social.querySelectorAll('a').forEach((link) => {
+      const label = link.getAttribute('aria-label') || '';
+      const href = link.getAttribute('href') || '';
+      if (label.startsWith('LinkedIn') && profile.linkedinUrl) link.href = safeUrl(profile.linkedinUrl, link.href);
+      else if (label.startsWith('GitHub') && profile.githubUrl) link.href = safeUrl(profile.githubUrl, link.href);
+      else if (href.startsWith('mailto:') && profile.email) link.href = `mailto:${profile.email}`;
+    });
+  }
+  document.querySelectorAll('.cv-link').forEach((link) => {
+    if (profile.cvUrl) link.href = profile.cvUrl;
+  });
+
+  const hero = content.hero || {};
+  const tags = pickField(hero.tags, language);
+  const tagsNode = document.querySelector('.hero-tags');
+  if (tagsNode && tags) {
+    const parts = String(tags).split('·').map((part) => part.trim()).filter(Boolean);
+    tagsNode.innerHTML = parts.map((part) => formatText(part, language)).join(' <span aria-hidden="true">·</span> ');
+  }
+  setParagraph('[data-i18n="heroDescription"]', hero.description);
+  setHtml('[data-i18n="signalCaption"]', hero.signalCaption);
+  if (Array.isArray(hero.signal)) {
+    document.querySelectorAll('.signal-path li').forEach((item, index) => {
+      const value = hero.signal[index];
+      const label = item.lastElementChild;
+      const text = pickField(value, language);
+      if (label && text) label.innerHTML = formatText(text, language);
+    });
+  }
+  setHtml('.card-kicker', hero.focusKicker);
+  setHtml('.hero-card-content h3', hero.focusHeading);
+  if (Array.isArray(hero.focus)) {
+    const firstRow = document.querySelector('.focus-row');
+    if (firstRow) {
+      const container = firstRow.parentElement;
+      container.querySelectorAll('.focus-row').forEach((row) => row.remove());
+      const footer = container.querySelector('.hero-card-footer');
+      const rowsHtml = hero.focus.map((item, index) => {
+        const text = pickField(item, language);
+        if (!text) return '';
+        return `<div class="focus-row"><span class="focus-icon">${String(index + 1).padStart(2, '0')}</span><span>${formatText(text, language)}</span></div>`;
+      }).join('');
+      if (rowsHtml) {
+        if (footer) footer.insertAdjacentHTML('beforebegin', rowsHtml);
+        else container.insertAdjacentHTML('beforeend', rowsHtml);
+      }
+    }
+  }
+
+  const stats = content.proof && content.proof.stats;
+  const proofStrip = document.querySelector('.proof-strip');
+  if (proofStrip && Array.isArray(stats)) {
+    proofStrip.innerHTML = stats.map((stat) => {
+      const label = formatText(pickField(stat.label, language), language).replace(/\n/g, '<br/>');
+      return `<div><strong>${escapeHtml(stat.value)}</strong><span>${label}</span></div>`;
+    }).join('');
+  }
+
+  const about = content.about || {};
+  setHtml('[data-i18n="aboutEyebrow"]', about.eyebrow);
+  setHeading('[data-i18n="aboutHeading"]', about.heading);
+  setParagraph('[data-i18n="aboutLead"]', about.lead);
+  setParagraph('[data-i18n="aboutDetail"]', about.detail);
+  const aboutDetailNode = document.querySelector('.about-detail');
+  if (aboutDetailNode && Array.isArray(about.education)) {
+    aboutDetailNode.querySelectorAll('.education-card').forEach((card) => card.remove());
+    const cardsHtml = about.education.map((card) => {
+      const degree = pickField(card.degree, language);
+      const major = pickField(card.major, language);
+      const date = pickField(card.date, language);
+      if (!degree && !major && !date) return '';
+      const icon = card.icon === 'wordpress'
+        ? '<span class="education-icon wordpress-icon"><img alt="WordPress" decoding="async" height="32" loading="lazy" src="assets/images/wordpress-logo.png" width="32"/></span>'
+        : '<span class="education-icon">⌘</span>';
+      return `<div class="education-card">${icon}<div><strong>${formatText(degree, language)}</strong>${major ? `<p>${formatText(major, language)}</p>` : ''}${date ? `<small>${formatText(date, language)}</small>` : ''}</div></div>`;
+    }).join('');
+    if (cardsHtml) aboutDetailNode.insertAdjacentHTML('beforeend', cardsHtml);
+  }
+
+  const journey = content.journey || {};
+  setHtml('[data-i18n="journeyEyebrow"]', journey.eyebrow);
+  setHeading('[data-i18n="journeyHeading"]', journey.heading);
+  const journeyList = document.querySelector('.journey-list');
+  if (journeyList && Array.isArray(journey.items)) {
+    journeyList.innerHTML = journey.items.map((item) => {
+      const date = pickField(item.date, language);
+      const title = pickField(item.title, language);
+      const detail = pickField(item.detail, language);
+      if (!date && !title && !detail) return '';
+      return `<li class="journey-item">${date ? `<span class="journey-date">${formatText(date, language)}</span>` : ''}${title ? `<h3>${formatText(title, language)}</h3>` : ''}${detail ? `<p>${formatText(detail, language)}</p>` : ''}</li>`;
+    }).join('');
+  }
+
+  const sections = content.sections || {};
+  const projectsSection = sections.projects || {};
+  setHtml('[data-i18n="engineeringEyebrow"]', projectsSection.eyebrow);
+  setHeading('[data-i18n="projectsHeading"]', projectsSection.heading);
+  const webSection = sections.web || {};
+  setHtml('[data-i18n="webEyebrow"]', webSection.eyebrow);
+  setHeading('[data-i18n="webHeading"]', webSection.heading);
+  setParagraph('[data-i18n="webDescription"]', webSection.description);
+  const skillsSection = sections.skills || {};
+  setHtml('[data-i18n="skillsEyebrow"]', skillsSection.eyebrow);
+  setHeading('[data-i18n="skillsHeading"]', skillsSection.heading);
+
+  const contact = content.contact || {};
+  setHtml('[data-i18n="contactEyebrow"]', contact.eyebrow);
+  setHeading('[data-i18n="contactHeading"]', contact.heading);
+  setParagraph('[data-i18n="contactDescription"]', contact.description);
+  if (profile.email) {
+    const contactEmail = document.querySelector('#contact .contact-actions a[href^="mailto:"]');
+    if (contactEmail) contactEmail.href = `mailto:${profile.email}`;
+    const contactAddress = document.querySelector('#contact .contact-actions > span:not(#copy-status)');
+    if (contactAddress) contactAddress.textContent = profile.email;
+    const copyButton = document.querySelector('.copy-email');
+    if (copyButton) copyButton.dataset.copy = profile.email;
+  }
+  const footer = content.footer || {};
+  setHtml('[data-i18n="footerTagline"]', footer.tagline);
+}
+
 function renderPortfolio() {
   if (!portfolioData) return;
   const language = currentLanguage;
+  applySiteContent(language);
   const projects = Array.isArray(portfolioData.projects) ? portfolioData.projects : [];
   const types = portfolioTypes();
   const engineeringType = types.find((type) => type.builtin === 'projects' || type.id === 'engineering') || DEFAULT_TYPES[0];

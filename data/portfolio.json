@@ -20,6 +20,339 @@
       "builtin": "web"
     }
   ],
+  "content": {
+    "meta": {
+      "title": {
+        "en": "Ahmad Yamen Radwan | Mechatronics & Robotics",
+        "ar": "أحمد يامن رضوان | ميكاترونيك وروبوتات"
+      },
+      "description": {
+        "en": "Ahmad Yamen Radwan — Mechatronics Engineer focused on robotics, automation, embedded systems, and WordPress web development.",
+        "ar": "أحمد يامن رضوان — مهندس ميكاترونيك مهتم بالروبوتات والأتمتة والأنظمة المضمنة وتطوير مواقع ووردبريس."
+      }
+    },
+    "profile": {
+      "firstName": {
+        "en": "Ahmad Yamen",
+        "ar": "أحمد يامن"
+      },
+      "lastName": {
+        "en": "Radwan",
+        "ar": "رضوان"
+      },
+      "role": {
+        "en": "Mechatronics Engineer",
+        "ar": "خريج هندسة الميكاترونيك"
+      },
+      "status": {
+        "en": "Mechatronics Engineer",
+        "ar": "مهندس ميكاترونيك"
+      },
+      "hello": {
+        "en": "Hello, I'm",
+        "ar": "مرحباً، أنا"
+      },
+      "availability": {
+        "en": "Open to entry-level opportunities",
+        "ar": "متاح للفرص الوظيفية للمبتدئين"
+      },
+      "image": "assets/images/profile.webp",
+      "imageAlt": {
+        "en": "Ahmad Yamen Radwan",
+        "ar": "أحمد يامن رضوان"
+      },
+      "location": {
+        "en": "Latakia, Syria",
+        "ar": "اللاذقية، سوريا"
+      },
+      "disciplines": {
+        "en": "Mechatronics · Web",
+        "ar": "الميكاترونيك · الويب"
+      },
+      "email": "ahmad.yamen.radwan@gmail.com",
+      "cvUrl": "assets/Ahmad-Yamen-Radwan.pdf",
+      "linkedinUrl": "https://www.linkedin.com/in/ahmad-radwan-85393b20b",
+      "githubUrl": "https://github.com/AhmadYamen-Radwan"
+    },
+    "hero": {
+      "tags": {
+        "en": "Robotics · Automation · Embedded Systems · Web Development",
+        "ar": "الروبوتات · الأتمتة · الأنظمة المضمنة · تطوير الويب"
+      },
+      "description": {
+        "en": "I build practical solutions at the intersection of hardware, software, and intelligent systems, from robotics projects to WordPress websites.",
+        "ar": "أطوّر حلولاً عملية تجمع بين الأجهزة والبرمجيات والأنظمة الذكية، بدءاً من مشاريع الروبوتات وصولاً إلى مواقع ووردبريس."
+      },
+      "signalCaption": {
+        "en": "HOW I BUILD",
+        "ar": "كيف أبني أعمالي"
+      },
+      "signal": [
+        {
+          "en": "Sensors & microcontrollers",
+          "ar": "الحساسات والمتحكمات الدقيقة"
+        },
+        {
+          "en": "Vision & control logic",
+          "ar": "الرؤية ومنطق التحكم"
+        },
+        {
+          "en": "Interfaces & web",
+          "ar": "الواجهات والويب"
+        }
+      ],
+      "focusKicker": {
+        "en": "CURRENT FOCUS",
+        "ar": "مجالات التركيز الحالية"
+      },
+      "focusHeading": {
+        "en": "Turning ideas into working systems.",
+        "ar": "أحوّل الأفكار إلى أنظمة عملية."
+      },
+      "focus": [
+        {
+          "en": "Robotics & computer vision",
+          "ar": "الروبوتات والرؤية الحاسوبية"
+        },
+        {
+          "en": "Controls & industrial automation",
+          "ar": "أنظمة التحكم والأتمتة الصناعية"
+        },
+        {
+          "en": "Websites built with WordPress",
+          "ar": "مواقع مبنية باستخدام ووردبريس"
+        }
+      ]
+    },
+    "proof": {
+      "stats": [
+        {
+          "value": "92%",
+          "label": {
+            "en": "Face recognition accuracy in thesis project",
+            "ar": "دقة التعرّف على الوجوه في مشروع التخرج"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "Robotics projects completed during studies",
+            "ar": "مشاريع روبوتات أُنجزت خلال الدراسة"
+          }
+        },
+        {
+          "value": "50+",
+          "label": {
+            "en": "Computers repaired in hardware support role",
+            "ar": "حاسوب تم إصلاحه ضمن الدعم الفني"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "WordPress sites delivered",
+            "ar": "موقعا ووردبريس تم تسليمهما"
+          }
+        }
+      ]
+    },
+    "about": {
+      "eyebrow": {
+        "en": "A LITTLE ABOUT ME",
+        "ar": "نبذة مختصرة عني"
+      },
+      "heading": {
+        "main": {
+          "en": "Curious by nature.",
+          "ar": "فضولي بطبيعتي."
+        },
+        "accent": {
+          "en": "Practical by design.",
+          "ar": "عملي في تصميم الحلول."
+        }
+      },
+      "lead": {
+        "en": "I'm a Mechatronics Engineer, with hands-on experience in robotics, control systems, embedded development, and automation.",
+        "ar": "أنا خريج هندسة الميكاترونيك من جامعة اللاذقية، وأهتم بالروبوتات وأنظمة التحكم وتطوير الأنظمة المضمنة والأتمتة."
+      },
+      "detail": {
+        "en": "My academic work brought together ESP32-CAM, computer vision, GPS, RFID, and control logic. Alongside engineering, I have experience with WordPress website development and enjoy making digital experiences clear and useful.",
+        "ar": "جمعت مشاريعي الأكاديمية بين ESP32-CAM والرؤية الحاسوبية ونظام تحديد المواقع GPS وتقنية RFID ومنطق التحكم. وإلى جانب الهندسة، لدي خبرة في تطوير مواقع ووردبريس وأستمتع بتصميم تجارب رقمية واضحة ومفيدة."
+      },
+      "education": [
+        {
+          "icon": "engineering",
+          "degree": {
+            "en": "Bachelor in Electrical and Mechanical Engineering",
+            "ar": "بكالوريوس في الهندسة الكهربائية والميكانيكية"
+          },
+          "major": {
+            "en": "Major in Mechatronics Engineering · Latakia University",
+            "ar": "اختصاص هندسة الميكاترونيك · جامعة اللاذقية"
+          },
+          "date": {
+            "en": "October 2021 - June 2026",
+            "ar": "أكتوبر 2021 - يونيو 2026"
+          }
+        },
+        {
+          "icon": "wordpress",
+          "degree": {
+            "en": "WordPress Website Development",
+            "ar": "تطوير مواقع ووردبريس"
+          },
+          "major": {
+            "en": "Dollani Bootcamp · WordPress, Elementor, WooCommerce, ACF and CSS",
+            "ar": "معسكر دولاني التدريبي · WordPress، Elementor، WooCommerce، ACF، CSS"
+          },
+          "date": {
+            "en": "September 2026 - December 2026",
+            "ar": "سبتمبر 2026 - ديسمبر 2026"
+          }
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": {
+        "en": "BACKGROUND",
+        "ar": "الخلفية"
+      },
+      "heading": {
+        "main": {
+          "en": "Education & training",
+          "ar": "التعليم والتدريب"
+        },
+        "accent": {
+          "en": "at a glance.",
+          "ar": "في لمحة."
+        }
+      },
+      "items": [
+        {
+          "date": {
+            "en": "October 2021 - June 2026",
+            "ar": "أكتوبر 2021 - يونيو 2026"
+          },
+          "title": {
+            "en": "Bachelor in Electrical and Mechanical Engineering",
+            "ar": "بكالوريوس في الهندسة الكهربائية والميكانيكية"
+          },
+          "detail": {
+            "en": "Major in Mechatronics Engineering · Latakia University",
+            "ar": "اختصاص هندسة الميكاترونيك · جامعة اللاذقية"
+          }
+        },
+        {
+          "date": {
+            "en": "During studies",
+            "ar": "خلال الدراسة"
+          },
+          "title": {
+            "en": "Robotics projects",
+            "ar": "مشاريع الروبوتات"
+          },
+          "detail": {
+            "en": "Attendance Tracking Robot (thesis) and StoreBot delivery robot",
+            "ar": "روبوت تتبّع الحضور (مشروع التخرج) وروبوت التوصيل StoreBot"
+          }
+        },
+        {
+          "date": {
+            "en": "September 2026 - December 2026",
+            "ar": "سبتمبر 2026 - ديسمبر 2026"
+          },
+          "title": {
+            "en": "WordPress Website Development",
+            "ar": "تطوير مواقع ووردبريس"
+          },
+          "detail": {
+            "en": "Dollani Bootcamp · WordPress, Elementor, WooCommerce, ACF and CSS",
+            "ar": "معسكر دولاني التدريبي · WordPress، Elementor، WooCommerce، ACF، CSS"
+          }
+        }
+      ]
+    },
+    "sections": {
+      "projects": {
+        "eyebrow": {
+          "en": "ENGINEERING WORK",
+          "ar": "المشاريع الهندسية"
+        },
+        "heading": {
+          "main": {
+            "en": "Projects that",
+            "ar": "مشاريع"
+          },
+          "accent": {
+            "en": "move ideas forward.",
+            "ar": "تحوّل الأفكار إلى واقع."
+          }
+        }
+      },
+      "web": {
+        "eyebrow": {
+          "en": "MY WEB DEVELOPMENT WORK",
+          "ar": "أعمالي في تطوير الويب"
+        },
+        "heading": {
+          "main": {
+            "en": "Web",
+            "ar": "مشاريع"
+          },
+          "accent": {
+            "en": "Projects",
+            "ar": "الويب"
+          }
+        },
+        "description": {
+          "en": "Websites and digital experiences built with modern web technologies.",
+          "ar": "مواقع وتجارب رقمية طُوّرت باستخدام تقنيات ويب حديثة."
+        }
+      },
+      "skills": {
+        "eyebrow": {
+          "en": "TOOLKIT",
+          "ar": "مجموعة الأدوات"
+        },
+        "heading": {
+          "main": {
+            "en": "Skills I bring",
+            "ar": "المهارات التي"
+          },
+          "accent": {
+            "en": "to the table.",
+            "ar": "أقدّمها."
+          }
+        }
+      }
+    },
+    "contact": {
+      "eyebrow": {
+        "en": "HAVE A ROLE OR PROJECT IN MIND?",
+        "ar": "هل لديك فرصة عمل أو مشروع؟"
+      },
+      "heading": {
+        "main": {
+          "en": "Let's build something",
+          "ar": "لنبنِ شيئاً"
+        },
+        "accent": {
+          "en": "that works.",
+          "ar": "يعمل بكفاءة."
+        }
+      },
+      "description": {
+        "en": "I'm interested in entry-level opportunities in robotics, controls, and automation, as well as relevant web development projects.",
+        "ar": "أهتم بالفرص الوظيفية للمبتدئين في الروبوتات وأنظمة التحكم والأتمتة، إضافة إلى مشاريع تطوير الويب ذات الصلة."
+      }
+    },
+    "footer": {
+      "tagline": {
+        "en": "Designed to connect engineering with the digital world.",
+        "ar": "تصميم يربط الهندسة بالعالم الرقمي."
+      }
+    }
+  },
   "projects": [
     {
       "id": "attendance-robot",

@@ -87,6 +87,7 @@
       <button class="tab is-active" id="tab-btn-projects" type="button" role="tab" aria-selected="true" aria-controls="tab-projects" data-tab="projects">Projects</button>
       <button class="tab" id="tab-btn-types" type="button" role="tab" aria-selected="false" aria-controls="tab-types" data-tab="types">Project types</button>
       <button class="tab" id="tab-btn-skills" type="button" role="tab" aria-selected="false" aria-controls="tab-skills" data-tab="skills">Skills</button>
+      <button class="tab" id="tab-btn-content" type="button" role="tab" aria-selected="false" aria-controls="tab-content" data-tab="content">Page content</button>
     </div>
 
     <section class="tab-panel" id="tab-projects" role="tabpanel" aria-labelledby="tab-btn-projects">
@@ -126,6 +127,16 @@
       </div>
       <div class="item-list" id="skill-list"></div>
       <p class="empty" id="skill-empty" hidden>No skill groups yet. Add your first one.</p>
+    </section>
+
+    <section class="tab-panel" id="tab-content" role="tabpanel" aria-labelledby="tab-btn-content" hidden>
+      <div class="section-head">
+        <div>
+          <h3>Page content</h3>
+          <p class="hint">Edit the hero, about, section headings, contact, footer, and page metadata in both languages. Empty fields keep the built-in text.</p>
+        </div>
+      </div>
+      <div id="content-form"></div>
     </section>
   </section>
 </div>
