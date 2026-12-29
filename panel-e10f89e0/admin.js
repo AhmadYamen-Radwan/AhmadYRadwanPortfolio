@@ -10,8 +10,8 @@ const DATA_PATH = 'data/portfolio.json';
 const TOKEN_KEY = 'portfolio-admin-token';
 
 /* GitHub OAuth (popup) sign-in. The client ID is public; the client secret lives only in the worker. */
-const OAUTH_CLIENT_ID = '';
-const OAUTH_PROXY_URL = '';
+const OAUTH_CLIENT_ID = 'Ov23lio2fbEqHgaa1163';
+const OAUTH_PROXY_URL = 'https://portfolioworker.radwana423.workers.dev';
 const OAUTH_CALLBACK_PAGE = 'oauth-callback.html';
 const OAUTH_STATE_KEY = 'portfolio-admin-oauth-state';
 const OAUTH_SCOPE = 'public_repo';
