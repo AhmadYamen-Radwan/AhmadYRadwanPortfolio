@@ -3,13 +3,19 @@
   "types": [
     {
       "id": "engineering",
-      "label": { "en": "Engineering", "ar": "هندسة" },
+      "label": {
+        "en": "Engineering",
+        "ar": "هندسة"
+      },
       "layout": "engineering",
       "builtin": "projects"
     },
     {
       "id": "web",
-      "label": { "en": "Web", "ar": "ويب" },
+      "label": {
+        "en": "Web",
+        "ar": "ويب"
+      },
       "layout": "web",
       "builtin": "web"
     }
@@ -39,10 +45,22 @@
         "ar": "روبوت ذاتي الحركة بأربع عجلات يتبع مساراً محدداً بين المكاتب، ويتوقف عند كل مكتب لمسح الوجوه باستخدام ESP32-CAM وOpenFace، ثم يسجّل الحضور مع الطوابع الزمنية."
       },
       "tags": [
-        { "en": "ESP32-CAM", "ar": "ESP32-CAM" },
-        { "en": "Python", "ar": "Python" },
-        { "en": "OpenFace", "ar": "OpenFace" },
-        { "en": "Computer Vision", "ar": "Computer Vision" }
+        {
+          "en": "ESP32-CAM",
+          "ar": "ESP32-CAM"
+        },
+        {
+          "en": "Python",
+          "ar": "Python"
+        },
+        {
+          "en": "OpenFace",
+          "ar": "OpenFace"
+        },
+        {
+          "en": "Computer Vision",
+          "ar": "Computer Vision"
+        }
       ],
       "image": "assets/images/attendance-robot.webp",
       "imageAlt": {
@@ -56,14 +74,47 @@
         },
         "rows": [
           [
-            { "label": { "en": "ESP32-CAM", "ar": "ESP32-CAM" }, "tone": "vis" },
-            { "label": { "en": "SSD + OpenFace", "ar": "SSD + OpenFace" } },
-            { "label": { "en": "JSON attendance log", "ar": "JSON attendance log" } }
+            {
+              "label": {
+                "en": "ESP32-CAM",
+                "ar": "ESP32-CAM"
+              },
+              "tone": "vis"
+            },
+            {
+              "label": {
+                "en": "SSD + OpenFace",
+                "ar": "SSD + OpenFace"
+              }
+            },
+            {
+              "label": {
+                "en": "JSON attendance log",
+                "ar": "JSON attendance log"
+              }
+            }
           ],
           [
-            { "label": { "en": "Arduino Uno", "ar": "Arduino Uno" }, "tone": "hw" },
-            { "label": { "en": "TCRT5000 · HC-SR04", "ar": "TCRT5000 · HC-SR04" } },
-            { "label": { "en": "L298D motors", "ar": "L298D motors" }, "tone": "hw" }
+            {
+              "label": {
+                "en": "Arduino Uno",
+                "ar": "Arduino Uno"
+              },
+              "tone": "hw"
+            },
+            {
+              "label": {
+                "en": "TCRT5000 · HC-SR04",
+                "ar": "TCRT5000 · HC-SR04"
+              }
+            },
+            {
+              "label": {
+                "en": "L298D motors",
+                "ar": "L298D motors"
+              },
+              "tone": "hw"
+            }
           ]
         ]
       },
@@ -102,10 +153,22 @@
         "ar": "روبوت توصيل في مركز تجاري ينقل المنتجات من المتجر إلى العميل، وتنسّق عمله صفحة ويب وقاعدة بيانات، مع ملاحة GPS وتجنّب للعوائق والتحكم في الوصول باستخدام RFID."
       },
       "tags": [
-        { "en": "ESP32", "ar": "ESP32" },
-        { "en": "Arduino Mega", "ar": "Arduino Mega" },
-        { "en": "GPS (NEO)", "ar": "GPS (NEO)" },
-        { "en": "RFID", "ar": "RFID" }
+        {
+          "en": "ESP32",
+          "ar": "ESP32"
+        },
+        {
+          "en": "Arduino Mega",
+          "ar": "Arduino Mega"
+        },
+        {
+          "en": "GPS (NEO)",
+          "ar": "GPS (NEO)"
+        },
+        {
+          "en": "RFID",
+          "ar": "RFID"
+        }
       ],
       "image": "assets/images/delivery-robot.webp",
       "imageAlt": {
@@ -119,14 +182,46 @@
         },
         "rows": [
           [
-            { "label": { "en": "Web page + database", "ar": "Web page + database" }, "tone": "vis" },
-            { "label": { "en": "ESP32", "ar": "ESP32" } },
-            { "label": { "en": "Arduino Mega", "ar": "Arduino Mega" }, "tone": "hw" },
-            { "label": { "en": "Motors & sensors", "ar": "Motors & sensors" } }
+            {
+              "label": {
+                "en": "Web page + database",
+                "ar": "Web page + database"
+              },
+              "tone": "vis"
+            },
+            {
+              "label": {
+                "en": "ESP32",
+                "ar": "ESP32"
+              }
+            },
+            {
+              "label": {
+                "en": "Arduino Mega",
+                "ar": "Arduino Mega"
+              },
+              "tone": "hw"
+            },
+            {
+              "label": {
+                "en": "Motors & sensors",
+                "ar": "Motors & sensors"
+              }
+            }
           ],
           [
-            { "label": { "en": "RFID + servo", "ar": "RFID + servo" } },
-            { "label": { "en": "GPS (NEO)", "ar": "GPS (NEO)" } }
+            {
+              "label": {
+                "en": "RFID + servo",
+                "ar": "RFID + servo"
+              }
+            },
+            {
+              "label": {
+                "en": "GPS (NEO)",
+                "ar": "GPS (NEO)"
+              }
+            }
           ]
         ]
       },
@@ -161,11 +256,26 @@
         "ar": "موقع سياحي طُوّر باستخدام ووردبريس، ويضم قوالب محتوى قابلة لإعادة الاستخدام وأقساماً ديناميكية للدورات وآراء العملاء."
       },
       "tags": [
-        { "en": "WordPress", "ar": "WordPress" },
-        { "en": "Elementor Free", "ar": "Elementor Free" },
-        { "en": "ACF", "ar": "ACF" },
-        { "en": "ACF Views", "ar": "ACF Views" },
-        { "en": "CSS", "ar": "CSS" }
+        {
+          "en": "WordPress",
+          "ar": "WordPress"
+        },
+        {
+          "en": "Elementor Free",
+          "ar": "Elementor Free"
+        },
+        {
+          "en": "ACF",
+          "ar": "ACF"
+        },
+        {
+          "en": "ACF Views",
+          "ar": "ACF Views"
+        },
+        {
+          "en": "CSS",
+          "ar": "CSS"
+        }
       ],
       "image": "assets/images/latakia-travel-agency-website.webp",
       "imageAlt": {
@@ -203,12 +313,30 @@
         "ar": "منصة لتعليم أساسيات التصوير الفوتوغرافي وأهم أدواته، وكيفية إتقانه للوصول إلى مستوى الاحتراف، وتتيح أيضاً طلب إعدادات مسبقة (Presets) مخصصة لتصاميمك."
       },
       "tags": [
-        { "en": "WordPress", "ar": "WordPress" },
-        { "en": "Elementor Free", "ar": "Elementor Free" },
-        { "en": "ACF", "ar": "ACF" },
-        { "en": "ACF Views", "ar": "ACF Views" },
-        { "en": "CSS", "ar": "CSS" },
-        { "en": "Custom Apollo Learning Core Plugin", "ar": "Custom Apollo Learning Core Plugin" }
+        {
+          "en": "WordPress",
+          "ar": "WordPress"
+        },
+        {
+          "en": "Elementor Free",
+          "ar": "Elementor Free"
+        },
+        {
+          "en": "ACF",
+          "ar": "ACF"
+        },
+        {
+          "en": "ACF Views",
+          "ar": "ACF Views"
+        },
+        {
+          "en": "CSS",
+          "ar": "CSS"
+        },
+        {
+          "en": "Custom Apollo Learning Core Plugin",
+          "ar": "Custom Apollo Learning Core Plugin"
+        }
       ],
       "image": "assets/images/apollo-photography-academy-website.webp",
       "imageAlt": {
@@ -235,10 +363,26 @@
         "ar": "البرمجة والأنظمة المضمنة"
       },
       "items": [
-        { "en": "Python", "ar": "Python" },
-        { "en": "C++", "ar": "C++" },
-        { "en": "Arduino / ESP32", "ar": "Arduino / ESP32" },
-        { "en": "Microcontrollers", "ar": "المتحكمات الدقيقة" }
+        {
+          "en": "Python",
+          "ar": "Python"
+        },
+        {
+          "en": "C++",
+          "ar": "C++"
+        },
+        {
+          "en": "Arduino / ESP32",
+          "ar": "Arduino / ESP32"
+        },
+        {
+          "en": "Microcontrollers",
+          "ar": "المتحكمات الدقيقة"
+        },
+        {
+          "en": "PHP",
+          "ar": "PHP"
+        }
       ]
     },
     {
@@ -248,11 +392,26 @@
         "ar": "الروبوتات والأتمتة"
       },
       "items": [
-        { "en": "PLC Ladder Logic", "ar": "برمجة المتحكمات المنطقية PLC" },
-        { "en": "Fuzzy Logic", "ar": "المنطق الضبابي" },
-        { "en": "PID Control", "ar": "التحكم PID" },
-        { "en": "Sensors & Actuators", "ar": "الحساسات والمشغّلات" },
-        { "en": "GPS / RFID", "ar": "GPS / RFID" }
+        {
+          "en": "PLC Ladder Logic",
+          "ar": "برمجة المتحكمات المنطقية PLC"
+        },
+        {
+          "en": "Fuzzy Logic",
+          "ar": "المنطق الضبابي"
+        },
+        {
+          "en": "PID Control",
+          "ar": "التحكم PID"
+        },
+        {
+          "en": "Sensors & Actuators",
+          "ar": "الحساسات والمشغّلات"
+        },
+        {
+          "en": "GPS / RFID",
+          "ar": "GPS / RFID"
+        }
       ]
     },
     {
@@ -262,10 +421,22 @@
         "ar": "الذكاء الاصطناعي والرؤية الحاسوبية"
       },
       "items": [
-        { "en": "OpenFace", "ar": "OpenFace" },
-        { "en": "Computer Vision", "ar": "الرؤية الحاسوبية" },
-        { "en": "PyTorch", "ar": "PyTorch" },
-        { "en": "TensorFlow", "ar": "TensorFlow" }
+        {
+          "en": "OpenFace",
+          "ar": "OpenFace"
+        },
+        {
+          "en": "Computer Vision",
+          "ar": "الرؤية الحاسوبية"
+        },
+        {
+          "en": "PyTorch",
+          "ar": "PyTorch"
+        },
+        {
+          "en": "TensorFlow",
+          "ar": "TensorFlow"
+        }
       ]
     },
     {
@@ -275,11 +446,26 @@
         "ar": "الويب والأدوات التقنية"
       },
       "items": [
-        { "en": "WordPress", "ar": "WordPress" },
-        { "en": "HTML / CSS", "ar": "HTML / CSS" },
-        { "en": "SolidWorks", "ar": "SolidWorks" },
-        { "en": "Linux", "ar": "Linux" },
-        { "en": "Hardware troubleshooting", "ar": "تشخيص أعطال الأجهزة" }
+        {
+          "en": "WordPress",
+          "ar": "WordPress"
+        },
+        {
+          "en": "HTML / CSS",
+          "ar": "HTML / CSS"
+        },
+        {
+          "en": "SolidWorks",
+          "ar": "SolidWorks"
+        },
+        {
+          "en": "Linux",
+          "ar": "Linux"
+        },
+        {
+          "en": "Hardware troubleshooting",
+          "ar": "تشخيص أعطال الأجهزة"
+        }
       ]
     }
   ]
