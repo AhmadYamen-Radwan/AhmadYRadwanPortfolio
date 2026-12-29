@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="noindex, nofollow, noarchive"/>
 <meta name="theme-color" content="#0e0517"/>
-<title>Portfolio Admin | Ahmad Yamen Radwan</title>
+<title>Portfolio Manager | Ahmad Yamen Radwan</title>
 <link rel="icon" type="image/svg+xml" href="../assets/images/ay-logo.svg"/>
 <link rel="stylesheet" href="admin.css"/>
 <script defer src="admin.js"></script>
@@ -21,16 +21,38 @@
         <path d="M62 27h12L63 50v22H52V50z" fill="#f7f3ff" opacity=".95"/>
         <path d="M77 27h5L61 72h-5z" fill="url(#ayGradientAdmin)"/>
       </svg>
-      <span>Portfolio Admin</span>
+      <span>Portfolio Manager</span>
     </a>
     <div class="header-actions">
       <a class="btn btn-ghost btn-small" href="../" target="_blank" rel="noopener">View live site ↗</a>
+      <button class="btn btn-ghost btn-small" id="lock-now-btn" type="button" hidden>Lock</button>
       <button class="btn btn-ghost btn-small" id="disconnect-btn" type="button" hidden>Disconnect</button>
     </div>
   </div>
 </header>
 
-<main class="container admin-main">
+<main class="container admin-main" id="lock-screen" hidden>
+  <section class="panel connect-panel" id="lock-panel">
+    <p class="eyebrow">PRIVATE AREA</p>
+    <h1 id="lock-title">Enter <span class="gradient-text">passphrase.</span></h1>
+    <p class="lede" id="lock-lede">This editor is locked on this browser. The passphrase is checked locally; it is never sent anywhere or saved in the repository.</p>
+    <form id="lock-form" autocomplete="off">
+      <label class="field" id="lock-pass-label"><span id="lock-pass-label-text">Admin passphrase</span>
+        <input id="lock-passphrase" type="password" required minlength="8" autocomplete="current-password"/>
+      </label>
+      <label class="field" id="lock-confirm-label" hidden>Confirm passphrase
+        <input id="lock-confirm" type="password" minlength="8" autocomplete="new-password"/>
+      </label>
+      <div class="connect-actions">
+        <button class="btn btn-primary" id="lock-btn" type="submit">Unlock</button>
+        <button class="btn btn-ghost" id="reset-lock-btn" type="button" hidden>Reset lock on this device</button>
+      </div>
+      <p class="status" id="lock-status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<div class="container admin-main" id="admin-shell" hidden>
   <section class="panel connect-panel" id="connect-panel">
     <p class="eyebrow">ADMIN ONLY</p>
     <h1>Manage <span class="gradient-text">projects &amp; skills.</span></h1>
@@ -40,7 +62,7 @@
         <input id="token-input" type="password" required placeholder="github_pat_..." autocomplete="off" spellcheck="false"/>
       </label>
       <p class="hint">Create a fine-grained token scoped to <code>AhmadYamen-Radwan/AhmadYRadwanPortfolio</code> with <strong>Contents: Read and write</strong>. The token stays in this browser only and is never committed or shown on the public site.</p>
-      <label class="check"><input id="remember-token" type="checkbox"/> Remember this token on this browser</label>
+      <label class="check"><input id="remember-token" type="checkbox" checked/> Remember this token on this browser (recommended)</label>
       <div class="connect-actions">
         <button class="btn btn-primary" id="connect-btn" type="submit">Connect to GitHub</button>
       </div>
@@ -90,7 +112,7 @@
       <p class="empty" id="skill-empty" hidden>No skill groups yet. Add your first one.</p>
     </section>
   </section>
-</main>
+</div>
 
 <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" hidden>
   <div class="modal-card panel">

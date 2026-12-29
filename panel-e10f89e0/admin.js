@@ -44,6 +44,22 @@ const pKind = $('#p-kind');
 const engineeringFields = $('#engineering-fields');
 const webFields = $('#web-fields');
 const toast = $('#toast');
+const lockScreen = $('#lock-screen');
+const adminShell = $('#admin-shell');
+const lockForm = $('#lock-form');
+const lockPassphrase = $('#lock-passphrase');
+const lockConfirm = $('#lock-confirm');
+const lockPassLabelText = $('#lock-pass-label-text');
+const lockConfirmLabel = $('#lock-confirm-label');
+const lockTitle = $('#lock-title');
+const lockLede = $('#lock-lede');
+const lockBtn = $('#lock-btn');
+const lockStatus = $('#lock-status');
+const resetLockBtn = $('#reset-lock-btn');
+const lockNowBtn = $('#lock-now-btn');
+
+const LOCK_KEY = 'portfolio-admin-lock';
+const UNLOCK_KEY = 'portfolio-admin-unlocked';
 
 let token = '';
 let fileSha = '';
@@ -134,6 +150,139 @@ function friendlyError(error, action) {
   if (status === 409) return 'The file changed on GitHub since you loaded it (409). Reload from GitHub before saving again.';
   if (status === 422) return 'GitHub rejected the update (422). Check the repository branch and try again.';
   return (error && error.message) || 'Something went wrong while talking to GitHub.';
+}
+
+/* ---------- local passphrase lock ---------- */
+function bytesToBase64(bytes) {
+  let binary = '';
+  for (let index = 0; index < bytes.length; index += 1) binary += String.fromCharCode(bytes[index]);
+  return btoa(binary);
+}
+
+function base64ToBytes(value) {
+  const binary = atob(String(value || ''));
+  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+function readLockRecord() {
+  try {
+    const raw = localStorage.getItem(LOCK_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.salt || !parsed.hash) return null;
+    return parsed;
+  } catch (error) {
+    return null;
+  }
+}
+
+async function derivePassphrase(passphrase, salt, iterations) {
+  if (!window.crypto || !window.crypto.subtle) {
+    throw new Error('This browser cannot use the local passphrase lock. Open this page over HTTPS in a modern browser.');
+  }
+  const material = await window.crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveBits']
+  );
+  const bits = await window.crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, material, 256
+  );
+  return new Uint8Array(bits);
+}
+
+function timingSafeEqual(first, second) {
+  if (!first || !second || first.length !== second.length) return false;
+  let difference = 0;
+  for (let index = 0; index < first.length; index += 1) difference |= first[index] ^ second[index];
+  return difference === 0;
+}
+
+async function createLock(passphrase) {
+  const salt = window.crypto.getRandomValues(new Uint8Array(16));
+  const iterations = 210000;
+  const hash = await derivePassphrase(passphrase, salt, iterations);
+  const record = { v: 1, iterations, salt: bytesToBase64(salt), hash: bytesToBase64(hash) };
+  localStorage.setItem(LOCK_KEY, JSON.stringify(record));
+}
+
+async function checkPassphrase(passphrase) {
+  const record = readLockRecord();
+  if (!record) return false;
+  const salt = base64ToBytes(record.salt);
+  const expected = base64ToBytes(record.hash);
+  const iterations = Number(record.iterations) || 210000;
+  const actual = await derivePassphrase(passphrase, salt, iterations);
+  return timingSafeEqual(actual, expected);
+}
+
+function isSessionUnlocked() {
+  try { return sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (error) { return false; }
+}
+
+function setSessionUnlocked(value) {
+  try {
+    if (value) sessionStorage.setItem(UNLOCK_KEY, '1');
+    else sessionStorage.removeItem(UNLOCK_KEY);
+  } catch (error) { /* storage unavailable */ }
+}
+
+function setLockStatus(message, type) {
+  if (!lockStatus) return;
+  lockStatus.textContent = message || '';
+  lockStatus.classList.toggle('is-error', type === 'error');
+  lockStatus.classList.toggle('is-success', type === 'success');
+}
+
+function showLockScreen() {
+  const hasLock = Boolean(readLockRecord());
+  const setup = !hasLock;
+  lockScreen.hidden = false;
+  adminShell.hidden = true;
+  lockNowBtn.hidden = true;
+  disconnectBtn.hidden = true;
+  editor.hidden = true;
+  lockConfirmLabel.hidden = !setup;
+  lockConfirm.required = setup;
+  lockTitle.innerHTML = setup ? 'Create <span class="gradient-text">passphrase.</span>' : 'Enter <span class="gradient-text">passphrase.</span>';
+  lockLede.textContent = setup
+    ? 'First visit on this browser. Create a passphrase for the admin editor. It stays on this device and is never sent anywhere.'
+    : 'This editor is locked on this browser. The passphrase is checked locally; it is never sent anywhere or saved in the repository.';
+  lockPassLabelText.textContent = setup ? 'New admin passphrase' : 'Admin passphrase';
+  lockBtn.textContent = setup ? 'Set passphrase' : 'Unlock';
+  resetLockBtn.hidden = setup;
+  lockPassphrase.value = '';
+  lockConfirm.value = '';
+  setLockStatus('');
+  window.setTimeout(() => lockPassphrase.focus(), 0);
+}
+
+async function startAdmin() {
+  token = '';
+  data = null;
+  fileSha = '';
+  dirty = false;
+  editingProjectId = null;
+  editingSkillIndex = null;
+  updateSaveUi();
+  const storedToken = readStoredToken();
+  if (storedToken) {
+    rememberToken.checked = Boolean(localStorage.getItem(TOKEN_KEY));
+    tokenInput.value = storedToken;
+    connectPanel.hidden = true;
+    editor.hidden = true;
+    await connectWithToken(storedToken, rememberToken.checked);
+  } else {
+    rememberToken.checked = true;
+    connectPanel.hidden = false;
+    editor.hidden = true;
+    disconnectBtn.hidden = true;
+  }
+}
+
+async function showAdminShell() {
+  lockScreen.hidden = true;
+  adminShell.hidden = false;
+  lockNowBtn.hidden = false;
+  await startAdmin();
 }
 
 /* ---------- token storage + API ---------- */
@@ -595,6 +744,85 @@ function closeModal(modal) {
 }
 
 /* ---------- event listeners ---------- */
+lockForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const passphrase = lockPassphrase.value;
+  const hasLock = Boolean(readLockRecord());
+  lockBtn.disabled = true;
+  if (!hasLock) {
+    if (passphrase.length < 8) {
+      setLockStatus('Use at least 8 characters for the passphrase.', 'error');
+      lockBtn.disabled = false;
+      return;
+    }
+    if (passphrase !== lockConfirm.value) {
+      setLockStatus('The passphrases do not match.', 'error');
+      lockConfirm.value = '';
+      lockConfirm.focus();
+      lockBtn.disabled = false;
+      return;
+    }
+    setLockStatus('Saving passphrase lock...');
+    try {
+      await createLock(passphrase);
+    } catch (error) {
+      setLockStatus(error && error.message ? error.message : 'Could not save the passphrase lock.', 'error');
+      lockBtn.disabled = false;
+      return;
+    }
+    setSessionUnlocked(true);
+    setLockStatus('');
+    await showAdminShell();
+    lockBtn.disabled = false;
+    return;
+  }
+  setLockStatus('Checking passphrase...');
+  try {
+    const valid = await checkPassphrase(passphrase);
+    if (!valid) {
+      setLockStatus('That passphrase is not correct.', 'error');
+      lockPassphrase.value = '';
+      lockPassphrase.focus();
+      lockBtn.disabled = false;
+      return;
+    }
+  } catch (error) {
+    setLockStatus(error && error.message ? error.message : 'Could not check the passphrase.', 'error');
+    lockBtn.disabled = false;
+    return;
+  }
+  setSessionUnlocked(true);
+  setLockStatus('');
+  await showAdminShell();
+  lockBtn.disabled = false;
+});
+
+lockNowBtn.addEventListener('click', () => {
+  if (dirty && !window.confirm('Discard unsaved changes and lock the editor?')) return;
+  token = '';
+  data = null;
+  fileSha = '';
+  dirty = false;
+  editingProjectId = null;
+  editingSkillIndex = null;
+  setSessionUnlocked(false);
+  showLockScreen();
+});
+
+resetLockBtn.addEventListener('click', () => {
+  if (!window.confirm('Reset the admin passphrase on this device? The saved GitHub token will also be removed from this browser.')) return;
+  setSessionUnlocked(false);
+  storeToken('', false);
+  try { localStorage.removeItem(LOCK_KEY); } catch (error) { /* storage unavailable */ }
+  token = '';
+  data = null;
+  fileSha = '';
+  dirty = false;
+  editingProjectId = null;
+  editingSkillIndex = null;
+  showLockScreen();
+});
+
 connectForm.addEventListener('submit', (event) => {
   event.preventDefault();
   connectWithToken(tokenInput.value.trim(), rememberToken.checked);
@@ -733,12 +961,8 @@ window.addEventListener('beforeunload', (event) => {
 
 /* ---------- boot ---------- */
 updateSaveUi();
-const storedToken = readStoredToken();
-if (storedToken) {
-  rememberToken.checked = Boolean(localStorage.getItem(TOKEN_KEY));
-  tokenInput.value = storedToken;
-  connectWithToken(storedToken, rememberToken.checked);
+if (isSessionUnlocked()) {
+  showAdminShell();
 } else {
-  connectPanel.hidden = false;
-  editor.hidden = true;
+  showLockScreen();
 }

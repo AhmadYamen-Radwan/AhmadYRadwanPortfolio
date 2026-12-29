@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /AhmadYRadwanPortfolio/admin/
 
 Sitemap: https://ahmadyamen-radwan.github.io/AhmadYRadwanPortfolio/sitemap.xml
